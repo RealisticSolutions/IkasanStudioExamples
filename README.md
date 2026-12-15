@@ -21,6 +21,31 @@ Nine Maven projects show how to build, run and test Ikasan flows in the Ikasan S
 
 The saved models use bundled pack revisions `0.1.4-SNAPSHOT` for V3.3.9 and V4.1.6, and `1.0.13` for V5.1.0. The revisions identify the Studio packs. The Ikasan runtime versions are listed in the table.
 
+## Set up SFTP for the consumers-and-producers examples
+
+This applies to **SFTP to JMS** and **JMS to SFTP** in the Ikasan 3, 4 and 5 consumers-and-producers examples. Start the JMS provider configured by the example when exercising either complete flow.
+
+### Use Studio's local SFTP harness
+
+1. In the Studio canvas, right-click an SFTP Consumer or Producer and choose **SFTP test harness…**. Enable the consumer and producer you want to test. Select both if you plan to run both flows locally.
+2. Click **Harness Start**, then launch the module with **Run** or **Debug** from the canvas. If the module is already running, stop it and launch it again to apply the selection.
+3. Use **Show local test SFTP files** or **Browse remote files…** to find the component's directory. The consumer and producer use separate directories.
+
+Studio supplies the local server's host key and temporary credentials. If startup reports a missing file under `C:\home\hidavi\.ikasan-studio-sftp-test`, the module is still using a saved Linux key path from the Ikasan 3 or 4 example. Check that the failing component is enabled for the local harness and that the harness is running before launch.
+
+### Use your own SFTP server with an SSH key
+
+1. Use a dedicated test key approved for the server. If your team allows you to generate one and the server and connector support Ed25519, run this in Windows PowerShell. Choose a different filename if this one already exists.
+
+   ```powershell
+   New-Item -ItemType Directory -Force "$HOME/.ssh" | Out-Null
+   ssh-keygen -t ed25519 -f "$HOME/.ssh/ikasan-studio-sftp-test"
+   ```
+
+2. Have the server administrator authorize the `.pub` file for your test account and provide the trusted host key entry for your `known_hosts` file. Keep the private key (the file without `.pub`) outside the checkout.
+3. In the SFTP component's Studio properties, set the remote host, port, username and directory. Clear the password when using key authentication, and set the private key and known-hosts filenames to absolute paths readable by the module. On Windows use paths such as `C:/Users/YOUR_USER/.ssh/ikasan-studio-sftp-test` and `C:/Users/YOUR_USER/.ssh/known_hosts`. If the key is encrypted, supply its passphrase using the connector's passphrase setting where supported.
+4. Leave the local SFTP harness selection cleared for that component and launch the module again. Keep machine-specific paths and credentials out of commits. The example's `LOCAL_TEST_ENVIRONMENT.md` records setup information for developers and assistants. The running module reads the component configuration and any configured runtime overrides.
+
 ## Build and test with Maven
 
 From the chosen example folder, use Maven with the required JDK. Confirm the active Java version with `mvn -version`.
