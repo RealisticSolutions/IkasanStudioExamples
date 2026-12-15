@@ -13,7 +13,9 @@ harness is not running yet. For FTP, right-click a supported local FTP component
 Producer or its endpoint and choose **Start Test Mail Server**, then **Show Test Mail Server Details**.
 Check the actual addresses and credentials there. FTP paths are relative to the server's visible
 root `/`; a custom directory must exist inside the harness root. Start required harnesses before
-**Run module**. The FTP harness does not provide SFTP; SFTP needs your configured SSH server.
+**Run module**. For SFTP, use Studio's local SFTP harness or configure your own SSH server.
+See [SFTP setup for these examples](../README.md#set-up-sftp-for-the-consumers-and-producers-examples)
+for local harness startup, Windows key paths and external SSH key setup.
 The AI should ask for these startup steps when it cannot operate the IDE, keep flows AUTOMATIC,
 and report verification pending until actual delivery is tested. Do not disable flows to hide an
 unstarted harness, invent credentials, or replace supplied endpoints just because a port is closed.
