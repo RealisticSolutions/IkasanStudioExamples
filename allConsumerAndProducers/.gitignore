@@ -4,6 +4,8 @@ target/
 !**/src/test/**/target/
 
 ### IntelliJ IDEA ###
+.idea/workspace.xml
+.idea/shelf/
 .idea/modules.xml
 .idea/jarRepositories.xml
 .idea/compiler.xml
@@ -36,6 +38,21 @@ build/
 
 ### Mac OS ###
 .DS_Store
+Thumbs.db
 
-# Studio verification-test backups
+# Studio local runtime data and configuration
+/temporary-files/
+/scheduler-recovery/
+/persistence/
+/logs/
+/tomcat-tmp/
+/config/local/
+
+# Studio regeneration backups
 /generated/src/test.bak*/
+*.java.bak*
+*.java.backup*
+*.kt.bak*
+*.kt.backup*
+/generated/src/main/model/*.json.bak*
+/generated/src/main/model/*.json.backup*
