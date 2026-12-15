@@ -519,7 +519,7 @@
           "my local file consumer" : {
             "component" : "Local File Consumer",
             "properties" : {
-              "filenames" : "[myFile\\.txt, anotherFile\\.txt]"
+              "filenames" : "[./myFile\\.txt, ./anotherFile\\.txt]"
             },
             "configurationIdProperty" : "configurationId"
           },
