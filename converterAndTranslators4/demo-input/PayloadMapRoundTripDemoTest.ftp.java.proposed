@@ -1,0 +1,156 @@
+package org.ikasan.studio.flowtests;
+
+import java.nio.charset.Charset;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.TimeUnit;
+import jakarta.jms.MapMessage;
+import org.example.cat4.jmsmaptopayloaddemo.RequireMapMessage;
+import org.ikasan.studio.flowtests.support.utils.LocalFtpTestServer;
+import org.junit.Rule;
+import org.junit.rules.TemporaryFolder;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.LinkedHashMap;
+import org.ikasan.filetransfer.Payload;
+import org.ikasan.spec.flow.Flow;
+import org.ikasan.spec.flow.FlowElement;
+import org.ikasan.spec.flow.FlowEvent;
+import org.ikasan.spec.flow.FlowEventListener;
+import org.ikasan.spec.module.Module;
+import org.springframework.boot.SpringApplication;
+import org.springframework.context.ConfigurableApplicationContext;
+import java.util.ArrayList;
+import java.util.List;
+import org.junit.Test;
+import static org.junit.Assert.*;
+
+/** Runs the two real generated flows together, including the embedded JMS transport. */
+public class PayloadMapRoundTripDemoTest {
+    @Rule public TemporaryFolder files = new TemporaryFolder();
+    @Test(timeout = 90000)
+    @SuppressWarnings("unchecked")
+    public void roundTripPreservesContentIdAndFilenameAndRemainsReady() throws Exception {
+        String broker = "vm://payload-map-test-" + UUID.randomUUID()
+                + "?create=true&broker.persistent=false&broker.useJmx=false";
+        try (var ftp = LocalFtpTestServer.start(Map.of(), files.newFolder("ftp").toPath());
+             var context = openDemoTestApplication(broker, ftp.port())) {
+            Module<Flow> module = context.getBean(Module.class);
+            Flow sender = module.getFlow("Payload To JMS Map Demo");
+            Flow receiver = module.getFlow("JMS Map To Payload Demo");
+            assertNotNull("Apply the payload-map round-trip Studio proposal first", sender);
+            assertNotNull("Apply the payload-map round-trip Studio proposal first", receiver);
+            BlockingQueue<Payload> originals = new ArrayBlockingQueue<>(16);
+            BlockingQueue<Payload> restored = new ArrayBlockingQueue<>(16);
+            BlockingQueue<Boolean> rawMessages = new ArrayBlockingQueue<>(16);
+            FlowEventListener listener = new FlowEventListener() {
+                public void beforeFlowElement(String m, String f, FlowElement element, FlowEvent event) {
+                    if ("Payload To Map".equals(element.getComponentName()) && event.getPayload() instanceof Payload)
+                        originals.offer((Payload) event.getPayload());
+                    if ("Require Map Message".equals(element.getComponentName()))
+                        rawMessages.offer(event.getPayload() instanceof MapMessage);
+                }
+                public void afterFlowElement(String m, String f, FlowElement element, FlowEvent event) {
+                    if ("Log Restored Payload".equals(element.getComponentName())
+                            && event.getPayload() instanceof Payload)
+                        restored.offer((Payload) event.getPayload());
+                }
+            };
+            receiver.addFlowListener(listener);
+            sender.addFlowListener(listener);
+            try {
+                receiver.start();
+                sender.start();
+                publish(ftp.root(), 1);
+                assertPayload(restored.poll(20, TimeUnit.SECONDS), originals.poll(2, TimeUnit.SECONDS), 1);
+                awaitArchived(ftp.root(), 1);
+                assertEquals("Transport must deliver a real JMS MapMessage", Boolean.TRUE,
+                        rawMessages.poll(2, TimeUnit.SECONDS));
+                long idleUntil = System.nanoTime() + TimeUnit.SECONDS.toNanos(1);
+                while (System.nanoTime() < idleUntil) {
+                    assertEquals("Sender remains ready between timer ticks", Flow.RUNNING, sender.getState());
+                    assertEquals("Receiver remains ready between messages", Flow.RUNNING, receiver.getState());
+                    Thread.sleep(50);
+                }
+                assertNull("No busy-loop delivery during the idle interval", restored.poll());
+                publish(ftp.root(), 2);
+                assertPayload(restored.poll(20, TimeUnit.SECONDS), originals.poll(2, TimeUnit.SECONDS), 2);
+                awaitArchived(ftp.root(), 2);
+                assertEquals(Boolean.TRUE, rawMessages.poll(2, TimeUnit.SECONDS));
+                assertEquals(Flow.RUNNING, sender.getState());
+                assertEquals(Flow.RUNNING, receiver.getState());
+            } finally {
+                try {
+                    sender.stop();
+                } finally {
+                    receiver.stop();
+                    receiver.removeFlowListener(listener);
+                    sender.removeFlowListener(listener);
+                }
+                assertEquals("Sender stopped by explicit test teardown", Flow.STOPPED, sender.getState());
+                assertEquals("Receiver stopped by explicit test teardown", Flow.STOPPED, receiver.getState());
+            }
+        }
+    }
+
+    private ConfigurableApplicationContext openDemoTestApplication(String broker, int ftpPort) throws Exception {
+        // Isolated, bounded test only: the saved demo flows retain AUTOMATIC startup.
+        List<String> arguments = new ArrayList<>(List.of(
+                "--payloadtojmsmapdemo.ftp.consumer.remote-port=" + ftpPort,
+                "--payloadtojmsmapdemo.ftp.consumer.remote-host=127.0.0.1",
+                "--payloadtojmsmapdemo.ftp.consumer.clientID=ftp-demo-test-" + UUID.randomUUID(),
+                "--server.port=0",
+                "--datasource.url=jdbc:h2:mem:payload_demo_" + UUID.randomUUID() + ";DB_CLOSE_DELAY=-1",
+                "--ikasan.module.activator.startup.type.defaultStartupType=MANUAL"));
+        for (String endpoint : List.of("createanorderflow.myordergenerator",
+                "movefromjavaobjecttoxmltostringflow.myorderconsumer",
+                "payloadtojmsmapdemo.sendmapmessage", "jmsmaptopayloaddemo.receivemapmessage")) {
+            arguments.add("--jms.converterandtranslators4." + endpoint
+                    + ".connection.factory.jndi.provider.url=" + broker);
+        }
+        return new SpringApplication(Class.forName("org.ikasan.studio.boot.Application"))
+                .run(arguments.toArray(new String[0]));
+    }
+
+    private void publish(Path root, int number) throws Exception {
+        Path temporary = root.resolve("payload-map-demo-" + number + ".upload");
+        Files.writeString(temporary, "Payload/Map round trip " + number, Charset.defaultCharset());
+        Files.move(temporary, root.resolve("payload-map-demo-" + number + ".txt"));
+    }
+
+    private void awaitArchived(Path root, int number) throws Exception {
+        Path input = root.resolve("payload-map-demo-" + number + ".txt");
+        Path archived = root.resolve(input.getFileName().toString() + ".done");
+        long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(10);
+        while ((!Files.exists(archived) || Files.exists(input)) && System.nanoTime() < deadline)
+            Thread.sleep(50);
+        assertTrue("Successful FTP input is retained as .txt.done", Files.exists(archived));
+        assertFalse("Archived input cannot be consumed repeatedly", Files.exists(input));
+    }
+
+    private void assertPayload(Payload actual, Payload original, int number) {
+        assertNotNull("Expected a completed JMS round trip", actual);
+        // Useful breakpoint: expected business values and the real observed payload are together here.
+        assertEquals("Payload/Map round trip " + number,
+                new String(actual.getContent(), Charset.defaultCharset()));
+        assertNotNull("Observed the original FTP Payload before conversion", original);
+        assertNotNull(original.getId());
+        assertEquals(original.getId(), actual.getId());
+        assertEquals("payload-map-demo-" + number + ".txt", actual.getAttribute("fileName"));
+        assertEquals(original.getAttribute("referencePayload"), actual.getAttribute("referencePayload"));
+        assertEquals(original.getAttribute("relativePath"), actual.getAttribute("relativePath"));
+    }
+
+    @Test
+    public void wrongJmsMessageKindProducesAnActionableFailure() {
+        try {
+            new RequireMapMessage().convert(new org.apache.activemq.command.ActiveMQTextMessage());
+            fail("A TextMessage must not reach MapMessageToPayloadConverter");
+        } catch (org.ikasan.spec.component.transformation.TransformationException expected) {
+            assertTrue(expected.getMessage().contains("expects a JMS MapMessage"));
+            assertTrue(expected.getMessage().contains("ActiveMQTextMessage"));
+        }
+    }
+}

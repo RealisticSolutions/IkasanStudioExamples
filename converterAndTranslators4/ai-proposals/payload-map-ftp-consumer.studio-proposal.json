@@ -1,0 +1,41 @@
+{
+  "formatVersion": 1,
+  "baseModelSha256": "06050ef07daeafdc7bd7439fc0beb49d411d664021e446c52653403c183085fb",
+  "operations": [
+    {
+      "type": "replaceComponent",
+      "flow": "Payload To JMS Map Demo",
+      "component": "Every Five Seconds",
+      "key": "FTP Consumer",
+      "name": "Read Demo Files",
+      "properties": {
+        "clientID": "studioPayloadMapDemoFtp",
+        "cronExpression": "0/5 * * * * ?",
+        "filenamePattern": "payload-map-demo-.*\\.txt",
+        "remoteHost": "127.0.0.1",
+        "remotePort": 2121,
+        "username": "ikasan",
+        "password": "ikasan",
+        "sourceDirectory": "/",
+        "minAge": 0,
+        "destructive": false,
+        "renameOnSuccess": true,
+        "renameOnSuccessExtension": ".done"
+      }
+    },
+    {
+      "type": "deleteComponent",
+      "flow": "Payload To JMS Map Demo",
+      "component": "Create File Payload"
+    },
+    {
+      "type": "connect",
+      "flow": "Payload To JMS Map Demo",
+      "order": [
+        "Read Demo Files",
+        "Payload To Map",
+        "Send Map Message"
+      ]
+    }
+  ]
+}

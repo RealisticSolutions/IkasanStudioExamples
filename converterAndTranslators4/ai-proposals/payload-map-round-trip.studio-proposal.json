@@ -1,0 +1,118 @@
+{
+  "formatVersion": 1,
+  "baseModelSha256": "61f038ab211e4efd2190946f48f07b01461eb5065f5f887f14b8821a42077a29",
+  "operations": [
+    {
+      "type": "addFlow",
+      "flow": "Payload To JMS Map Demo"
+    },
+    {
+      "type": "addComponent",
+      "flow": "Payload To JMS Map Demo",
+      "key": "Scheduled Consumer",
+      "name": "Every Five Seconds",
+      "properties": {
+        "cronExpression": "0/5 * * * * ?"
+      }
+    },
+    {
+      "type": "addComponent",
+      "flow": "Payload To JMS Map Demo",
+      "key": "Broker",
+      "name": "Create File Payload",
+      "properties": {
+        "fromType": "org.quartz.JobExecutionContext",
+        "toType": "org.ikasan.filetransfer.Payload",
+        "userImplementedClassName": "CreateDemoFilePayload"
+      }
+    },
+    {
+      "type": "addComponent",
+      "flow": "Payload To JMS Map Demo",
+      "key": "Payload To Map Converter",
+      "name": "Payload To Map",
+      "properties": {}
+    },
+    {
+      "type": "addComponent",
+      "flow": "Payload To JMS Map Demo",
+      "key": "Spring JMS Producer",
+      "name": "Send Map Message",
+      "properties": {
+        "destinationJndiName": "studio.payload.map.demo",
+        "connectionFactoryName": "ConnectionFactory",
+        "connectionFactoryJndiPropertyFactoryInitial": "org.apache.activemq.jndi.ActiveMQInitialContextFactory",
+        "connectionFactoryJndiPropertyProviderUrl": "vm://embedded-broker?create=true&broker.persistent=false&broker.useJmx=false"
+      }
+    },
+    {
+      "type": "connect",
+      "flow": "Payload To JMS Map Demo",
+      "order": [
+        "Every Five Seconds",
+        "Create File Payload",
+        "Payload To Map",
+        "Send Map Message"
+      ]
+    },
+    {
+      "type": "addFlow",
+      "flow": "JMS Map To Payload Demo"
+    },
+    {
+      "type": "addComponent",
+      "flow": "JMS Map To Payload Demo",
+      "key": "Spring JMS Consumer",
+      "name": "Receive Map Message",
+      "properties": {
+        "autoContentConversion": false,
+        "destinationJndiName": "studio.payload.map.demo",
+        "connectionFactoryName": "ConnectionFactory",
+        "connectionFactoryJndiPropertyFactoryInitial": "org.apache.activemq.jndi.ActiveMQInitialContextFactory",
+        "connectionFactoryJndiPropertyProviderUrl": "vm://embedded-broker?create=true&broker.persistent=false&broker.useJmx=false"
+      }
+    },
+    {
+      "type": "addComponent",
+      "flow": "JMS Map To Payload Demo",
+      "key": "Converter",
+      "name": "Require Map Message",
+      "properties": {
+        "fromType": "jakarta.jms.Message",
+        "toType": "jakarta.jms.MapMessage",
+        "userImplementedClassName": "RequireMapMessage"
+      }
+    },
+    {
+      "type": "addComponent",
+      "flow": "JMS Map To Payload Demo",
+      "key": "JMS Map Message To Payload Converter",
+      "name": "Map Message To Payload",
+      "properties": {
+        "contentAttributeName": "content",
+        "idAttributeName": "id",
+        "fileNameAttributeName": "fileName",
+        "configurationId": "studioPayloadMapDemoRestore"
+      }
+    },
+    {
+      "type": "addComponent",
+      "flow": "JMS Map To Payload Demo",
+      "key": "Logging Producer",
+      "name": "Log Restored Payload",
+      "properties": {
+        "logEveryNth": 1
+      }
+    },
+    {
+      "type": "connect",
+      "flow": "JMS Map To Payload Demo",
+      "order": [
+        "Receive Map Message",
+        "Require Map Message",
+        "Map Message To Payload",
+        "Log Restored Payload"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "formatVersion" : 1,
+  "proposalFile" : "payload-map-round-trip.studio-proposal.json",
+  "proposalSha256" : "643cb7f5aa8095df026e50c02832a163bdee0bd4a8bd4c109428b74a395066f4",
+  "status" : "applied",
+  "updatedAt" : "2026-10-25T15:51:16.520576207Z",
+  "message" : "Changes applied and project files generated.",
+  "implementationReadinessReport" : "generated/implementation-readiness.json",
+  "runtimeVerified" : false,
+  "implementationReadiness" : {
+    "checkedAt" : "2026-10-25T15:51:16.759107346Z",
+    "scope" : "Saved model property rules, primary user implementation files and simple saved flow-test expected paths; unsaved edits, external property overrides and provider/helper beans are not inspected. No findings is not proof of working behaviour. Exercise actual components and flow paths.",
+    "runtimeVerified" : false,
+    "findings" : [ ]
+  },
+  "nextStep" : "Read the updated model, generated files and generated/implementation-readiness.json. Resolve or explain findings, exercise actual component implementations and verify delivery through each requested path. Then compile and test. Applied does not mean implemented or runtime-verified. Do not replay this proposal."
+}

@@ -1,0 +1,1 @@
+{"backupName":"flowtest_dfdd4d45-1b89-4279-9fce-d08474cde500","failureMessage":"Database is not persistent; SQL statement:\nBACKUP TO './persistence/ESB/db-backup/flowtest_dfdd4d45-1b89-4279-9fce-d08474cde500-backup-20261025-15-24-13.zip' [90126-240]","retryCount":1,"failureTimestamp":1792941853623}

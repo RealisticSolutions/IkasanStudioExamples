@@ -1,0 +1,16 @@
+{
+  "checkedAt" : "2026-11-06T16:43:18.077281121Z",
+  "scope" : "Saved model property rules, primary user implementation files and simple saved flow-test expected paths; unsaved edits, external property overrides and provider/helper beans are not inspected. No findings is not proof of working behaviour. Exercise actual components and flow paths.",
+  "runtimeVerified" : false,
+  "findings" : [ {
+    "flow" : "Transform The Order",
+    "component" : "Add to Email",
+    "file" : "user/src/main/java/org/ikasan/studio/demo/cat/transformtheorder/AddToEmail.java",
+    "line" : 34,
+    "code" : "REVIEW_SCAFFOLD",
+    "message" : "A TODO marker remains in the implementation. Inspect the method; this warning alone does not prove it is unfinished.",
+    "target" : null,
+    "property" : null,
+    "displayValue" : null
+  } ]
+}

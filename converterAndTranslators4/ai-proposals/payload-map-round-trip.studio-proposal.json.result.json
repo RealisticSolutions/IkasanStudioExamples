@@ -1,0 +1,27 @@
+{
+  "formatVersion" : 1,
+  "proposalFile" : "payload-map-round-trip.studio-proposal.json",
+  "proposalSha256" : "426508875b6a4dbc2f4810abc5d90b900c604d54f90b9e9a9fe742be02da16cf",
+  "status" : "applied",
+  "updatedAt" : "2026-10-25T13:52:19.802774714Z",
+  "message" : "Changes applied and project files generated.",
+  "implementationReadinessReport" : "generated/implementation-readiness.json",
+  "runtimeVerified" : false,
+  "implementationReadiness" : {
+    "checkedAt" : "2026-10-25T13:52:20.229896638Z",
+    "scope" : "Saved model property rules, primary user implementation files and simple saved flow-test expected paths; unsaved edits, external property overrides and provider/helper beans are not inspected. No findings is not proof of working behaviour. Exercise actual components and flow paths.",
+    "runtimeVerified" : false,
+    "findings" : [ {
+      "flow" : "move from Java Object to XML to String flow",
+      "component" : "String to email",
+      "file" : "user/src/main/java/org/example/cat4/movefromjavaobjecttoxmltostringflow/StringToEmail.java",
+      "line" : 33,
+      "code" : "REVIEW_SCAFFOLD",
+      "message" : "A TODO marker remains in the implementation. Inspect the method; this warning alone does not prove it is unfinished.",
+      "target" : null,
+      "property" : null,
+      "displayValue" : null
+    } ]
+  },
+  "nextStep" : "Read the updated model, generated files and generated/implementation-readiness.json. Resolve or explain findings, exercise actual component implementations and verify delivery through each requested path. Then compile and test. Applied does not mean implemented or runtime-verified. Do not replay this proposal."
+}

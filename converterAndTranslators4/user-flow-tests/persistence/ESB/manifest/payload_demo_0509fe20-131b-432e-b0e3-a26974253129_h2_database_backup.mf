@@ -1,0 +1,1 @@
+{"backupName":"payload_demo_0509fe20-131b-432e-b0e3-a26974253129","failureMessage":"Database is not persistent; SQL statement:\nBACKUP TO './persistence/ESB/db-backup/payload_demo_0509fe20-131b-432e-b0e3-a26974253129-backup-20261025-14-08-05.zip' [90126-240]","retryCount":1,"failureTimestamp":1792937285176}
