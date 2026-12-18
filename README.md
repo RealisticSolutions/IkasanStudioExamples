@@ -7,19 +7,17 @@ Nine Maven projects show how to build, run and test Ikasan flows in the Ikasan S
 | Example | Ikasan 3.3.9 · Java 11 | Ikasan 4.1.6 · Java 17 | Ikasan 5.1.0 · Java 25 |
 | --- | --- | --- | --- |
 | **Consumers and producers** — event generation, scheduled input, local files, FTP, SFTP, JMS, email, logging and a discard sink | [allConsumerAndProducers](allConsumerAndProducers/) | [allConsumerAndProducers4](allConsumerAndProducers4/) | [allConsumersAndProducers5](allConsumersAndProducers5/) |
-| **Converters and translators** — create an order, transform it through Java, XML and string representations, and convert payloads to and from JMS map messages | [convertersAndTranslators](convertersAndTranslators/) | [converterAndTranslators4](converterAndTranslators4/) | [converterAndTranslators5](converterAndTranslators5/)¹ |
+| **Converters and translators** — create an order, transform it through Java, XML and string representations, and convert payloads to and from JMS map messages | [convertersAndTranslators](convertersAndTranslators/) | [converterAndTranslators4](converterAndTranslators4/) | [converterAndTranslators5](converterAndTranslators5/) |
 | **Routes and branches** — split a payload, filter messages and route them to different branches | [routesAndBranches](routesAndBranches/) | [routesAndBranches4](routesAndBranches4/) | [routesAndBranches5](routesAndBranches5/) |
-
-¹ The saved `converterAndTranslators5` model targets Ikasan 5.1.0, but its root POM still declares Ikasan 5.0.1-SNAPSHOT and Java 26. Align its Maven build with the model before using it as a 5.1.0 example. For a 5.1.0 starting point with matching model and POM versions, use [routesAndBranches5](routesAndBranches5/).
 
 ## Open and run in IntelliJ IDEA
 
 1. Install **Ikasan Studio Community** from **Settings → Plugins** and install the JDK for your example. See the [supported IDE and runtime versions](https://github.com/RealisticSolutions/IkasanStudio/blob/main/docs/SupportedVersions.md).
-2. Clone or download this repository. In IntelliJ, open the chosen example folder, which contains its own `pom.xml`. Let Maven import finish, then open Studio from the squid icon or **Tools → Ikasan Studio → Open Ikasan Studio**.
+2. Clone or download this repository. In IntelliJ, open the chosen example folder, which contains its own `pom.xml`. If the example was already open before the layout changed, use **Reload All Maven Projects** in the Maven tool window. Let the import finish, then open Studio from the squid icon or **Tools → Ikasan Studio → Open Ikasan Studio**.
 3. If Studio offers a bundled meta-pack revision update, review it before applying it and regenerating the project.
 4. For a first run, try **Scheduled to Logging Flow** in one of the consumers-and-producers examples. Use **Run** in the canvas **Module** toolbar, wait for startup, and watch the Run console for events. For transport examples, review the local test environment guide and start the relevant harnesses before exercising the flow.
 
-The saved models use bundled pack revisions `0.1.4-SNAPSHOT` for V3.3.9 and V4.1.6, and `1.0.13` for V5.1.0. The revisions identify the Studio packs. The Ikasan runtime versions are listed in the table.
+The saved models pin pack revision `0.1.4-SNAPSHOT` for V3.3.9 and V4.1.6, and `1.0.13` for V5.1.0. Newer Studio installations may offer **Adopt Installed Meta-Pack Revision…**. Review that change separately from the project layout. The table lists Ikasan runtime versions.
 
 ## Set up SFTP for the consumers-and-producers examples
 
@@ -69,7 +67,7 @@ From the chosen example folder, use Maven with the required JDK. Confirm the act
 mvn clean verify
 ```
 
-To run the business flow-test module and its prerequisites:
+To run just the application and business flow tests, use the following command.
 
 ```bash
 mvn -pl user-flow-tests -am test
@@ -81,9 +79,15 @@ Each example has a `LOCAL_TEST_ENVIRONMENT.md` and a `user-flow-tests/README.md`
 
 | Path | What it contains |
 | --- | --- |
+| `ikasan-studio.properties` | Shared Studio configuration. Commit it alongside the model. Local history in `.ikasan-studio/` stays out of Git. |
 | `generated/src/main/model/model.json` | Saved Studio module and flow design |
 | `generated/src/main/java/` and `generated/src/main/resources/` | Generated application code and configuration |
-| `user/src/` | Developer-owned implementations and resources |
+| `jar/src/` | Developer-owned implementations, resources and tests |
+| `jar/pom.xml` | Compiles both source trees into one application JAR |
+| `config/<project>.properties` | Settings shared across environments |
+| `jar/src/test/resources/<project>-override.properties` | Test defaults for local runs |
+| `config/local/` | Private overrides for local runs, ignored by Git |
+| `bin/` and `distribution/` | Launcher scripts and Maven packaging. The ZIP is built under `distribution/target/` |
 | `user-flow-tests/src/test/` | Business flow tests, fixtures and test configuration |
 
-These examples use the root-level application layout. For new projects with a `jar/` application reactor and a `distribution/` module, see the [Studio project layout guide](https://github.com/RealisticSolutions/IkasanStudio/blob/main/docs/ProjectLayout.md).
+Open the example root so IntelliJ imports `jar`, `distribution` and `user-flow-tests` together. Studio maintains `generated/` alongside `jar/`. The Ikasan 3 examples use Studio Standalone packaging. The Ikasan 4 and 5 examples use Ikasan Shell. Opening an older checkout preserves its original layout. See the [Studio project layout guide](https://github.com/RealisticSolutions/IkasanStudio/blob/main/docs/ProjectLayout.md).

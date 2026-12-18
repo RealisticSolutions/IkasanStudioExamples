@@ -1,1 +1,0 @@
-{"backupName":"testdb","failureMessage":"Database is not persistent; SQL statement:\nBACKUP TO './persistence/ESB/db-backup/testdb-backup-20261117-10-51-08.zip' [90126-240]","failureTimestamp":1794912668480,"retryCount":4}

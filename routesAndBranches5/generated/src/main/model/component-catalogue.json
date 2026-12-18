@@ -7,25 +7,25 @@
     "repository" : "https://github.com/ikasanEIP/ikasan",
     "versionPolicy" : "Use the exact resolved Ikasan version and dependency overrides. Never substitute the default branch or another major version. If no releaseSource is supplied, verify the release tag or use matching Maven sources.",
     "navigation" : {
+      "implementations" : [ "ikasaneip/component" ],
+      "wiring" : [ "ikasaneip/builder", "ikasaneip/component-factory" ],
       "runtime" : [ "ikasaneip/flow", "ikasaneip/module" ],
       "failures" : [ "ikasaneip/recovery-manager", "ikasaneip/exclusion", "ikasaneip/hospital", "ikasaneip/replay" ],
       "introduction" : [ "README.md", "QuickOverview.md" ],
       "interfaces" : [ "ikasaneip/spec" ],
       "examples" : [ "ikasaneip/sample" ],
-      "documentation" : [ "ikasaneip/documentation", "UpgradePath.md" ],
-      "implementations" : [ "ikasaneip/component" ],
-      "wiring" : [ "ikasaneip/builder", "ikasaneip/component-factory" ]
+      "documentation" : [ "ikasaneip/documentation", "UpgradePath.md" ]
     },
     "flowTesting" : {
+      "guidance" : "https://github.com/ikasanEIP/IkasanStudio/blob/main/docs/IkasanFlowTesting.md",
       "testGeneration" : "Use Studio Generate Flow Test to create a version-appropriate scaffold for the selected flow, then complete its numbered tasks and verify actual delivery.",
       "dependency" : "org.ikasan:ikasan-test:5.1.0",
-      "policy" : "Match the resolved application version. Bundled 3.3.9 and 4.1.6 use JUnit 4 IkasanFlowTestRule; enable Vintage when using JUnit Platform. Test actual final payloads, idle readiness and later delivery, not only invocation counts. Test isolated instances; do not stop the running developer module.",
-      "guidance" : "https://github.com/ikasanEIP/IkasanStudio/blob/main/docs/IkasanFlowTesting.md"
+      "policy" : "Match the resolved application version. Bundled 3.3.9 and 4.1.6 use JUnit 4 IkasanFlowTestRule; enable Vintage when using JUnit Platform. Test actual final payloads, idle readiness and later delivery, not only invocation counts. Test isolated instances; do not stop the running developer module."
     },
     "researchWorkflow" : "Follow the catalogue implementingClass to the matching source. Read its interface, implementation, nearby src/test tests and a sample. Check units, defaults, transaction and lifecycle behaviour; cite the release/path. Layout may vary by release. Keep reference source read-only.",
     "offlineFallback" : "Use IntelliJ-attached or cached Maven sources for the resolved dependency version; inspect dependency overrides and class signatures when sources are unavailable. Source links do not grant network permissions. State uncertainty rather than guessing."
   },
-  "availableComponentKeys" : [ "Broker", "Channel Endpoint", "Converter", "DB Endpoint", "Debug Transition", "Default List Splitter", "Default Message Filter", "Dev Null Producer", "Email Converter", "Email Endpoint", "Email Producer", "Event Generating Consumer", "Exception Resolver", "FTP Consumer", "FTP Endpoint", "FTP Producer", "File Endpoint", "Flow", "Generic Consumer", "Generic Endpoint", "Generic Producer", "JMS Map Message To Payload Converter", "JMS Object Message To Object Converter", "Local File Consumer", "Logging Producer", "Message Filter", "Module", "Multi Recipient Router", "Object To XML String Converter", "Payload To Map Converter", "Router Endpoint", "SFTP Consumer", "SFTP Endpoint", "SFTP Producer", "Scheduled Consumer", "Scheduler Endpoint", "Single Recipient Router", "Splitter", "Spring JMS Consumer", "Spring JMS Producer", "Translator" ],
+  "availableComponentKeys" : [ "Broker", "Channel Endpoint", "Converter", "DB Endpoint", "Debug Flow Event", "Debug Transition", "Default List Splitter", "Default Message Filter", "Dev Null Producer", "Email Converter", "Email Endpoint", "Email Producer", "Event Generating Consumer", "Exception Resolver", "FTP Consumer", "FTP Endpoint", "FTP Producer", "File Endpoint", "Flow", "Generic Consumer", "Generic Endpoint", "Generic Producer", "JMS Map Message To Payload Converter", "JMS Object Message To Object Converter", "Local File Consumer", "Logging Producer", "Message Filter", "Module", "Multi Recipient Router", "Object To XML String Converter", "Payload To Map Converter", "Router Endpoint", "SFTP Consumer", "SFTP Endpoint", "SFTP Producer", "Scheduled Consumer", "Scheduler Endpoint", "Single Recipient Router", "Splitter", "Spring JMS Consumer", "Spring JMS Producer", "Translator" ],
   "components" : [ {
     "key" : "Broker",
     "name" : "Broker",
@@ -34,6 +34,10 @@
     "implementingClass" : "org.ikasan.spec.component.endpoint.Broker",
     "helpText" : "<p>Brokers enrich the contents of the existing message with additional data or structure in a number of different ways.</p><p>Request-response brokers can make calls to other systems such as a database or HTTP(s) RESTful services. Aggregating brokers consume incoming messages until a condition is met, for example after every 10 messages. Resequencing brokers consume incoming messages until a condition is met, then release them as a list of newly ordered events. This can provide a powerful function when combined with a Splitter as the next component.</p>",
     "documentation" : "https://github.com/ikasanEIP/ikasan/blob/ikasaneip-5.1.0/ikasaneip/component/Readme.md",
+    "bundledDocumentation" : {
+      "file" : "Readme.md",
+      "markdown" : "# Broker\n\n## Overview\n\nA Broker enriches or replaces payload data through custom processing. Declare input/output types to match real behaviour; implement the user class or supply your own compatible factory.\n\n## Configuration options\n\n| Property | Meaning |\n| --- | --- |\n| `fromType` | The type of data we expect to come into the broker. This can be any Java class. |\n| `toType` | The type of data we expect to be the output of the broker. This can be any Java class. |\n| `requiresStub` | Does this component require a stub to be generated by Studio, if not, it is assumed the user will provide the instance from its own factory class. |\n| `userImplementedClassName` | The name of the class that contain the broker, the IDE will create a template for this class, the user  must provide the implementation. |\n\n## Example\n\nAn input object can be enriched from a business service and returned as the declared output type. Check failure handling and actual representative values; Studio does not invent service calls.\n"
+    },
     "generatesUserImplementedClass" : true,
     "implementationGuidance" : "Inspect the generated user/ implementation. A class may be only a stub; a recipe may supply behaviour. Complete and test it within the requested scope, preserving existing developer logic.",
     "completionChecks" : [ "Trace a representative input through the component and test the expected output or side effect, including a relevant failure case.", "Locate the generated user/ class and inspect its method bodies. Complete throwing, empty or no-op scaffolds within the requested scope; preserve existing developer logic.", "Implement and test the requested lookup, enrichment or request/response behavior; returning unchanged input is not evidence of enrichment.", "Verify required beans and external resources independently of compilation. Report runtime delivery as unverified until exercised." ],
@@ -178,6 +182,10 @@
     "implementingClass" : "org.ikasan.spec.component.transformation.Converter.Custom",
     "helpText" : "<p>A <b>Converter</b> accepts a source payload and returns a conversion result. Its source and target types may differ, so use it when the Java type or structure must change. A <b>Translator</b>, by contrast, modifies the supplied payload in place and does not replace it.</p><p>Implement the required transformation in the generated converter class. Configure its source and target Java types through the component properties.</p>",
     "documentation" : "https://github.com/ikasanEIP/ikasan/blob/ikasaneip-5.1.0/ikasaneip/component/converter/Readme.md",
+    "bundledDocumentation" : {
+      "file" : "Readme.md",
+      "markdown" : "# Converter\n\n## Overview\n\nImplement the required transformation in the generated converter class. Configure its source and target Java types through the component properties.\n\n## Configuration options\n\n| Property | Meaning |\n| --- | --- |\n| `conversionRecipeId` | Select a recipe to set its source and target types. Leave empty for a custom converter. Recipe and configuration changes require approval before replacing existing implementation code. |\n| `fromType` | The type of data we expect to come into the converter, e.g. java.lang.Object or java.lang.String - enter just the plain class name. If the upstream component's own Output: text ends with an annotation like '(auto-converted)', that's an explanatory note, not part of the type - do not paste it in here. |\n| `toType` | The type of data we expect to be the output of the converter. This can be any Java class. |\n| `recipeCharset` | Charset for text encoding and decoding. Used by recipes only; default UTF-8. Invalid text is rejected. |\n| `recipeFilename` | Filename to use when the incoming payload has no fileName attribute. Leave blank for automatic naming: FTP/SFTP output gets a unique name (flow, converter, timestamp and a UUID) so repeat deliveries never collide with a file already on the server; email attachments use message.dat. Set a value here to use a fixed name instead. If this component already has a value here from before automatic naming existed, it is kept as-is (including message.dat) and used as a fixed name - clear it to switch to automatic naming. |\n| `recipeMediaType` | MIME media type for an email attachment. Default application/octet-stream. |\n| `recipeEmailBody` | Email body accompanying an attachment; the actual filename is appended automatically when left unset (deliberately no static default here - affectsUserImplementedClass properties are auto-filled with their default the moment a component is first configured, and a literal default couldn't contain the real, only-known-at-runtime filename anyway). Not used by the email-body recipe. Deliberately doesn't claim a file is attached - by default the generated attachment code is commented out (see the Email Producer's **hasAttachment** property), so a body implying one always exists would send developers chasing a bug that isn't there. |\n\n## Conversion recipes\n\nSelect a suggested recipe using the declared upstream output and downstream input, then check the proposed Java types and settings. Apply with **Update Code**. A recipe creates one visible component and one user implementation, not a runtime recipe engine. Clear the selection for custom mapping. Type labels alone never transform a payload.\n\nRecipes cover file-transfer payloads, JMS text/bytes/maps, email bodies and attachments. Local-file extraction rejects empty or multi-file batches: split or supply custom batch handling. Text defaults to UTF-8; null/unsupported content and malformed text fail rather than silently changing data. Small JMS/local-file recipes enforce a 16 MiB limit; use custom streaming for larger content.\n\nFor FTP/SFTP, an incoming filename is preserved; otherwise an explicit fallback is honoured or a fresh unique filename is generated per call. For email attachments the fallback is message.dat. To send attachments, enable the Email Producer hasAttachment property and uncomment the generated attachment call together. Existing developer implementations require normal regeneration confirmation.\n\n## Input and output types\n\nStudio compares declared types conservatively, not arbitrary Java execution or inheritance. Inspect and test real payloads; no warning does not prove compatibility.\n\n## Custom Java example\n\nFor a custom converter with source and target type java.lang.String, complete the generated method. This example uppercases a non-null text payload without changing the generated factory:\n\n```java\npublic String convert(String payload) {\n    return payload.toUpperCase(java.util.Locale.ROOT);\n}\n```\n\nDefine and test your actual null-handling and business conversion requirements. A configured recipe instead supplies its own generated implementation.\n"
+    },
     "generatesUserImplementedClass" : true,
     "implementationGuidance" : "Inspect the generated user/ implementation. A class may be only a stub; a recipe may supply behaviour. Complete and test it within the requested scope, preserving existing developer logic.",
     "completionChecks" : [ "Trace a representative input through the component and test the expected output or side effect, including a relevant failure case.", "Locate the generated user/ class and inspect its method bodies. Complete throwing, empty or no-op scaffolds within the requested scope; preserve existing developer logic.", "Implement the declared source-to-target transformation or verify the selected recipe. Test real output values and unsupported input; do not leave UnsupportedOperationException.", "Verify required beans and external resources independently of compilation. Report runtime delivery as unverified until exercised." ],
@@ -475,121 +483,121 @@
       "configurationProperties" : [ ]
     } ],
     "recipeConfigurations" : [ {
+      "conversionRecipeId" : "string-to-file-transfer-payload",
       "fromType" : "java.lang.String",
-      "toType" : "org.ikasan.filetransfer.Payload",
-      "conversionRecipeId" : "string-to-file-transfer-payload"
+      "toType" : "org.ikasan.filetransfer.Payload"
     }, {
+      "conversionRecipeId" : "string-to-email-payload",
       "fromType" : "java.lang.String",
-      "toType" : "org.ikasan.component.endpoint.email.producer.EmailPayload",
-      "conversionRecipeId" : "string-to-email-payload"
+      "toType" : "org.ikasan.component.endpoint.email.producer.EmailPayload"
     }, {
+      "conversionRecipeId" : "string-to-email-attachment",
       "fromType" : "java.lang.String",
-      "toType" : "org.ikasan.component.endpoint.email.producer.EmailPayload",
-      "conversionRecipeId" : "string-to-email-attachment"
+      "toType" : "org.ikasan.component.endpoint.email.producer.EmailPayload"
     }, {
+      "conversionRecipeId" : "string-to-bytes",
       "fromType" : "java.lang.String",
-      "toType" : "byte[]",
-      "conversionRecipeId" : "string-to-bytes"
+      "toType" : "byte[]"
     }, {
+      "conversionRecipeId" : "bytes-to-file-transfer-payload",
       "fromType" : "byte[]",
-      "toType" : "org.ikasan.filetransfer.Payload",
-      "conversionRecipeId" : "bytes-to-file-transfer-payload"
+      "toType" : "org.ikasan.filetransfer.Payload"
     }, {
+      "conversionRecipeId" : "bytes-to-email-payload",
       "fromType" : "byte[]",
-      "toType" : "org.ikasan.component.endpoint.email.producer.EmailPayload",
-      "conversionRecipeId" : "bytes-to-email-payload"
+      "toType" : "org.ikasan.component.endpoint.email.producer.EmailPayload"
     }, {
+      "conversionRecipeId" : "bytes-to-email-attachment",
       "fromType" : "byte[]",
-      "toType" : "org.ikasan.component.endpoint.email.producer.EmailPayload",
-      "conversionRecipeId" : "bytes-to-email-attachment"
+      "toType" : "org.ikasan.component.endpoint.email.producer.EmailPayload"
     }, {
+      "conversionRecipeId" : "bytes-to-string",
       "fromType" : "byte[]",
-      "toType" : "java.lang.String",
-      "conversionRecipeId" : "bytes-to-string"
+      "toType" : "java.lang.String"
     }, {
+      "conversionRecipeId" : "file-transfer-payload-to-email-payload",
       "fromType" : "org.ikasan.filetransfer.Payload",
-      "toType" : "org.ikasan.component.endpoint.email.producer.EmailPayload",
-      "conversionRecipeId" : "file-transfer-payload-to-email-payload"
+      "toType" : "org.ikasan.component.endpoint.email.producer.EmailPayload"
     }, {
+      "conversionRecipeId" : "file-transfer-payload-to-email-attachment",
       "fromType" : "org.ikasan.filetransfer.Payload",
-      "toType" : "org.ikasan.component.endpoint.email.producer.EmailPayload",
-      "conversionRecipeId" : "file-transfer-payload-to-email-attachment"
+      "toType" : "org.ikasan.component.endpoint.email.producer.EmailPayload"
     }, {
+      "conversionRecipeId" : "file-transfer-payload-to-bytes",
       "fromType" : "org.ikasan.filetransfer.Payload",
-      "toType" : "byte[]",
-      "conversionRecipeId" : "file-transfer-payload-to-bytes"
+      "toType" : "byte[]"
     }, {
+      "conversionRecipeId" : "file-transfer-payload-to-string",
       "fromType" : "org.ikasan.filetransfer.Payload",
-      "toType" : "java.lang.String",
-      "conversionRecipeId" : "file-transfer-payload-to-string"
+      "toType" : "java.lang.String"
     }, {
+      "conversionRecipeId" : "auto-converted-jms-content-to-file-transfer-payload",
       "fromType" : "java.lang.Object",
-      "toType" : "org.ikasan.filetransfer.Payload",
-      "conversionRecipeId" : "auto-converted-jms-content-to-file-transfer-payload"
+      "toType" : "org.ikasan.filetransfer.Payload"
     }, {
+      "conversionRecipeId" : "auto-converted-jms-content-to-email-payload",
       "fromType" : "java.lang.Object",
-      "toType" : "org.ikasan.component.endpoint.email.producer.EmailPayload",
-      "conversionRecipeId" : "auto-converted-jms-content-to-email-payload"
+      "toType" : "org.ikasan.component.endpoint.email.producer.EmailPayload"
     }, {
+      "conversionRecipeId" : "auto-converted-jms-content-to-email-attachment",
       "fromType" : "java.lang.Object",
-      "toType" : "org.ikasan.component.endpoint.email.producer.EmailPayload",
-      "conversionRecipeId" : "auto-converted-jms-content-to-email-attachment"
+      "toType" : "org.ikasan.component.endpoint.email.producer.EmailPayload"
     }, {
+      "conversionRecipeId" : "auto-converted-jms-content-to-bytes",
       "fromType" : "java.lang.Object",
-      "toType" : "byte[]",
-      "conversionRecipeId" : "auto-converted-jms-content-to-bytes"
+      "toType" : "byte[]"
     }, {
+      "conversionRecipeId" : "auto-converted-jms-content-to-string",
       "fromType" : "java.lang.Object",
-      "toType" : "java.lang.String",
-      "conversionRecipeId" : "auto-converted-jms-content-to-string"
+      "toType" : "java.lang.String"
     }, {
+      "conversionRecipeId" : "jms-message-to-file-transfer-payload",
       "fromType" : "jakarta.jms.Message",
-      "toType" : "org.ikasan.filetransfer.Payload",
-      "conversionRecipeId" : "jms-message-to-file-transfer-payload"
+      "toType" : "org.ikasan.filetransfer.Payload"
     }, {
+      "conversionRecipeId" : "jms-message-to-email-payload",
       "fromType" : "jakarta.jms.Message",
-      "toType" : "org.ikasan.component.endpoint.email.producer.EmailPayload",
-      "conversionRecipeId" : "jms-message-to-email-payload"
+      "toType" : "org.ikasan.component.endpoint.email.producer.EmailPayload"
     }, {
+      "conversionRecipeId" : "jms-message-to-email-attachment",
       "fromType" : "jakarta.jms.Message",
-      "toType" : "org.ikasan.component.endpoint.email.producer.EmailPayload",
-      "conversionRecipeId" : "jms-message-to-email-attachment"
+      "toType" : "org.ikasan.component.endpoint.email.producer.EmailPayload"
     }, {
+      "conversionRecipeId" : "jms-message-to-bytes",
       "fromType" : "jakarta.jms.Message",
-      "toType" : "byte[]",
-      "conversionRecipeId" : "jms-message-to-bytes"
+      "toType" : "byte[]"
     }, {
+      "conversionRecipeId" : "jms-message-to-string",
       "fromType" : "jakarta.jms.Message",
-      "toType" : "java.lang.String",
-      "conversionRecipeId" : "jms-message-to-string"
+      "toType" : "java.lang.String"
     }, {
+      "conversionRecipeId" : "jms-message-to-map",
       "fromType" : "jakarta.jms.Message",
-      "toType" : "java.util.Map",
-      "conversionRecipeId" : "jms-message-to-map"
+      "toType" : "java.util.Map"
     }, {
+      "conversionRecipeId" : "single-local-file-to-email-payload",
       "fromType" : "java.util.List<java.io.File>",
-      "toType" : "org.ikasan.component.endpoint.email.producer.EmailPayload",
-      "conversionRecipeId" : "single-local-file-to-email-payload"
+      "toType" : "org.ikasan.component.endpoint.email.producer.EmailPayload"
     }, {
+      "conversionRecipeId" : "single-local-file-to-email-attachment",
       "fromType" : "java.util.List<java.io.File>",
-      "toType" : "org.ikasan.component.endpoint.email.producer.EmailPayload",
-      "conversionRecipeId" : "single-local-file-to-email-attachment"
+      "toType" : "org.ikasan.component.endpoint.email.producer.EmailPayload"
     }, {
+      "conversionRecipeId" : "single-local-file-to-bytes",
       "fromType" : "java.util.List<java.io.File>",
-      "toType" : "byte[]",
-      "conversionRecipeId" : "single-local-file-to-bytes"
+      "toType" : "byte[]"
     }, {
+      "conversionRecipeId" : "single-local-file-to-string",
       "fromType" : "java.util.List<java.io.File>",
-      "toType" : "java.lang.String",
-      "conversionRecipeId" : "single-local-file-to-string"
+      "toType" : "java.lang.String"
     }, {
+      "conversionRecipeId" : "single-local-file-to-file-transfer-payload",
       "fromType" : "java.util.List<java.io.File>",
-      "toType" : "org.ikasan.filetransfer.Payload",
-      "conversionRecipeId" : "single-local-file-to-file-transfer-payload"
+      "toType" : "org.ikasan.filetransfer.Payload"
     }, {
+      "conversionRecipeId" : "auto-converted-jms-content-to-map",
       "fromType" : "java.lang.Object",
-      "toType" : "java.util.Map",
-      "conversionRecipeId" : "auto-converted-jms-content-to-map"
+      "toType" : "java.util.Map"
     } ],
     "properties" : [ {
       "name" : "conversionRecipeId",
@@ -790,6 +798,49 @@
       "editGuidance" : "Use a supported structural operation rather than setProperty."
     } ]
   }, {
+    "key" : "Debug Flow Event",
+    "name" : "Debug Flow Event",
+    "role" : "Debug",
+    "componentType" : "org.ikasan.spec.component.transformation.Converter",
+    "implementingClass" : "org.ikasan.studio.ui.component.debug.DebugComponent",
+    "helpText" : "<p>These transient components help you inspect data while running the application in debug mode.</p><p>Set a breakpoint to inspect a read-only snapshot of the flow event and its payload. Payload types pass through automatically.</p>",
+    "documentation" : "Readme.md",
+    "bundledDocumentation" : {
+      "file" : "Readme.md",
+      "markdown" : "# Debug Flow Event\n\n## Overview\n\nInsert this probe before or after the component you are investigating. Regenerate and start the module in Debug mode. Set a breakpoint in the generated `debug(EventSnapshot snapshot)` method opened by **Jump to Code**.\n\nThe snapshot shows the identifier, related identifier, timestamp and payload type. It retains immutable scalar values and copies bounded primitive arrays into immutable lists. Other values are described by type with a reason their contents are unavailable. Inspect the snapshot in the breakpoint frame.\n\nStudio infers the payload type from the preceding component when available. Ikasan forwards the original event and payload. The probe does not send snapshot contents to the application log.\n"
+    },
+    "generatesUserImplementedClass" : true,
+    "implementationGuidance" : "Inspect the generated user/ implementation. A class may be only a stub; a recipe may supply behaviour. Complete and test it within the requested scope, preserving existing developer logic.",
+    "completionChecks" : [ "Trace a representative input through the component and test the expected output or side effect, including a relevant failure case.", "Locate the generated user/ class and inspect its method bodies. Complete throwing, empty or no-op scaffolds within the requested scope; preserve existing developer logic.", "Check the selected version's interfaces and component help for its behavior and configuration contract.", "Verify required beans and external resources independently of compilation. Report runtime delivery as unverified until exercised." ],
+    "proposalOperations" : [ "addComponent", "setProperty", "renameComponent", "deleteComponent", "replaceComponent", "connect" ],
+    "proposalSupport" : "Supported in root and named branch routes; routers terminate their parent route. Use route paths for addComponent/connect.",
+    "additionalKey" : "DebugFlowEvent",
+    "properties" : [ {
+      "name" : "componentName",
+      "required" : true,
+      "helpText" : "For a debug element, this will be the name of the component into which the debug flows.",
+      "userSuppliedClass" : false,
+      "protectFromOverwrite" : false,
+      "noStubRequired" : false,
+      "affectsUserImplementedClass" : false,
+      "type" : "java.lang.String",
+      "default" : "setByIDEEndingInDebug",
+      "setPropertySupported" : false,
+      "editGuidance" : "Use a supported structural operation rather than setProperty."
+    }, {
+      "name" : "userImplementedClassName",
+      "required" : true,
+      "userSuppliedClass" : false,
+      "protectFromOverwrite" : false,
+      "noStubRequired" : false,
+      "affectsUserImplementedClass" : true,
+      "type" : "java.lang.String",
+      "defaultExpression" : "__flow__component",
+      "defaultGuidance" : "Studio resolves this expression when creating a component. Omit the property or supply a concrete value; never copy the expression into a proposal as a literal.",
+      "setPropertySupported" : false,
+      "editGuidance" : "Choose this value in addComponent/replaceComponent properties. Existing implementation changes require Studio; preserve developer-owned code. A userImplementedClassName containing an unresolved __fieldName: expression can be repaired with setProperty and a concrete Java class name."
+    } ]
+  }, {
     "key" : "Debug Transition",
     "name" : "Debug Transition",
     "role" : "Debug",
@@ -797,6 +848,10 @@
     "implementingClass" : "org.ikasan.studio.ui.component.debug.DebugComponent",
     "helpText" : "<p>These transient components help you inspect data while running the application in debug mode.</p><p>Set a breakpoint on data as it moves between components.</p><p><strong>Note:</strong> debug elements are not saved when the project closes.</p>",
     "documentation" : "Readme.md",
+    "bundledDocumentation" : {
+      "file" : "Readme.md",
+      "markdown" : "# Debug Payload\n\n## Overview\n\nSet a breakpoint on data as it moves between components.\n\n**Note:** debug elements are not saved when the project closes.\n\n## When to use\n\nSet a breakpoint at a transition and run the module under IntelliJ Debug. Inspect the observed payload; do not treat debugging as guaranteed deep-copy isolation.\n"
+    },
     "generatesUserImplementedClass" : true,
     "implementationGuidance" : "Inspect the generated user/ implementation. A class may be only a stub; a recipe may supply behaviour. Complete and test it within the requested scope, preserving existing developer logic.",
     "completionChecks" : [ "Trace a representative input through the component and test the expected output or side effect, including a relevant failure case.", "Locate the generated user/ class and inspect its method bodies. Complete throwing, empty or no-op scaffolds within the requested scope; preserve existing developer logic.", "Check the selected version's interfaces and component help for its behavior and configuration contract.", "Verify required beans and external resources independently of compilation. Report runtime delivery as unverified until exercised." ],
@@ -847,8 +902,12 @@
     "role" : "Splitter",
     "componentType" : "org.ikasan.spec.component.splitting.Splitter",
     "implementingClass" : "org.ikasan.component.splitter.DefaultListSplitter",
-    "helpText" : "<p>Splitters typically take in a single payload and split it into a number of smaller payloads that are sent to the downstream consumer one by one.</p><p>A ready-made, no-code splitter for the common case where the incoming payload is already a <code>java.util.List</code>. It performs no transformation; it unwraps the list into one message per item.</p><ul><li><strong>Input:</strong> A single payload that is itself a list of 1 to n objects</li><li><strong>Output:</strong> 1 to n separate messages, each message containing one of the objects from that list, in the same order</li></ul><table border=\"1\"><tbody><tr><td>Input</td><td>&nbsp;</td><td>&nbsp;</td><td>Output</td><td>&nbsp;</td></tr><tr><td>Message</td><td>Payload</td><td>&nbsp;</td><td>Message</td><td>Payload</td></tr><tr><td>1</td><td>“AA”, “BB”, “CC”</td><td>&nbsp;</td><td>1</td><td>“AA”</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>2</td><td>“BB”</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>3</td><td>“CC”</td></tr></tbody></table><p>If you need to derive the split items rather than just unwrap an existing list (for example, splitting a String on a delimiter, or splitting one object into several different objects), use the Splitter component instead; it lets you write that logic yourself.</p>",
+    "helpText" : "<p>Splitters typically take in a single payload and split it into a number of smaller payloads that are sent to the downstream consumer one by one.</p><p>Unwraps a java.util.List into one message per item in order, without transformation. Use the custom Splitter to derive items.</p>",
     "documentation" : "https://github.com/ikasanEIP/ikasan/blob/ikasaneip-5.1.0/ikasaneip/component/splitter/DefaultSplitter.md",
+    "bundledDocumentation" : {
+      "file" : "Readme.md",
+      "markdown" : "# Default List Splitter\n\n## Overview\n\nA ready-made, no-code splitter for the common case where the incoming payload is already a `java.util.List`. It performs no transformation; it unwraps the list into one message per item.\n\n- **Input:** A single payload that is itself a list of 1 to n objects\n\n- **Output:** 1 to n separate messages, each message containing one of the objects from that list, in the same order\n\nIf you need to derive the split items rather than just unwrap an existing list (for example, splitting a String on a delimiter, or splitting one object into several different objects), use the Splitter component instead; it lets you write that logic yourself.\n\n## Configuration options\n\n| Property | Meaning |\n| --- | --- |\n| `componentName` | The name of the component as displayed on diagrams. The name should be unique for the flow. The name will be used internally to reflect the bean created. |\n\n## Example\n\n| Incoming message | Outgoing message | Payload |\n| --- | --- | --- |\n| List containing AA, BB, CC | 1 | AA |\n| Same list | 2 | BB |\n| Same list | 3 | CC |\n\nEach downstream component must accept an individual list item, not the original list.\n"
+    },
     "generatesUserImplementedClass" : false,
     "implementationGuidance" : "Configure the component using its property help. Check userSuppliedClass properties for required implementation or bean references.",
     "completionChecks" : [ "Trace a representative input through the component and test the expected output or side effect, including a relevant failure case.", "Return meaningful records in the intended order. Test multiple records and empty/invalid input; returning an empty list for every input is not an implementation.", "Verify required beans and external resources independently of compilation. Report runtime delivery as unverified until exercised." ],
@@ -885,6 +944,10 @@
     "implementingClass" : "org.ikasan.filter.DefaultMessageFilter",
     "helpText" : "<p>Filters decide whether each payload continues to the next component or is discarded.</p><p>Implement a small <b>FilterRule</b> (<code>accept(message): boolean</code>), which Ikasan's <b>DefaultMessageFilter</b> wraps for you.</p><p>Prefer this over plain <b>Message Filter</b> if you already have a reusable FilterRule to plug in, or you'd rather return a boolean than remember whether to hand back the message or null yourself.</p>",
     "documentation" : "https://github.com/ikasanEIP/ikasan/blob/ikasaneip-5.1.0/ikasaneip/component/Readme.md",
+    "bundledDocumentation" : {
+      "file" : "Readme.md",
+      "markdown" : "# Default Message Filter\n\n## Overview\n\nImplement a small **FilterRule** (`accept(message): boolean`), which Ikasan's **DefaultMessageFilter** wraps for you.\n\nPrefer this over plain **Message Filter** if you already have a reusable FilterRule to plug in, or you'd rather return a boolean than remember whether to hand back the message or null yourself.\n\n## Configuration options\n\n| Property | Meaning |\n| --- | --- |\n| `userImplementedClassName` | The name of the class that will contain the custom filter rule (implementing org.ikasan.spec.component.filter.FilterRule), the IDE will create a template for this class, the user must provide the implementation. |\n| `fromType` | The type of data we expect to come into the filter. This can be any Java class. |\n\n## Testing\n\nImplement the rule in the user class and test true and false outcomes. Use the Message Filter for a custom implementation of the full Filter interface.\n\n## Custom rule example\n\nWith fromType set to java.lang.String, the generated FilterRule can accept only nonblank text:\n\n```java\npublic boolean accept(String payload) {\n    return payload != null && !payload.isBlank();\n}\n```\n\nThis is an example method for the generated user class, not a complete standalone class.\n"
+    },
     "generatesUserImplementedClass" : true,
     "implementationGuidance" : "Inspect the generated user/ implementation. A class may be only a stub; a recipe may supply behaviour. Complete and test it within the requested scope, preserving existing developer logic.",
     "completionChecks" : [ "Trace a representative input through the component and test the expected output or side effect, including a relevant failure case.", "Locate the generated user/ class and inspect its method bodies. Complete throwing, empty or no-op scaffolds within the requested scope; preserve existing developer logic.", "Implement an explicit acceptance rule and test accepted and rejected inputs. An unconditional pass-through does not demonstrate filtering.", "Verify required beans and external resources independently of compilation. Report runtime delivery as unverified until exercised." ],
@@ -1002,6 +1065,10 @@
     "implementingClass" : "org.ikasan.builder.component.endpoint.DevNullProducerBuilderImpl",
     "helpText" : "<p>Producers end flows or routes by sending the payload to its final destination.</p><p>Discards every payload without further processing.</p>",
     "documentation" : "https://github.com/ikasanEIP/ikasan/blob/ikasaneip-5.1.0/ikasaneip/component/Readme.md",
+    "bundledDocumentation" : {
+      "file" : "Readme.md",
+      "markdown" : "# Dev Null Producer\n\n## Overview\n\nDiscards every payload without further processing.\n\n## Configuration options\n\n| Property | Meaning |\n| --- | --- |\n| `componentName` | The name of the component as displayed on diagrams. The name should be unique for the flow. The name will be used internally to reflect the bean created. |\n\n## When to use\n\nUse this terminal component to deliberately discard messages, for example while testing an upstream transformation. It does not verify delivery to an external system.\n"
+    },
     "generatesUserImplementedClass" : false,
     "implementationGuidance" : "Configure the component using its property help. Check userSuppliedClass properties for required implementation or bean references.",
     "completionChecks" : [ "Trace a representative input through the component and test the expected output or side effect, including a relevant failure case.", "Verify the actual destination or observable output, payload compatibility and error handling. An empty invoke method is not a working producer. For file output, test interrupted publication and retry; idempotent filenames alone do not prevent partial files.", "Verify required beans and external resources independently of compilation. Report runtime delivery as unverified until exercised." ],
@@ -1048,6 +1115,10 @@
     "implementingClass" : "org.ikasan.spec.component.transformation.Converter.Custom",
     "helpText" : "<p>A <b>Converter</b> accepts a source payload and returns a conversion result. Its source and target types may differ, so use it when the Java type or structure must change. A <b>Translator</b>, by contrast, modifies the supplied payload in place and does not replace it.</p><p>Builds the <code>org.ikasan.component.endpoint.email.producer.EmailPayload</code> required by an <strong>Email Producer</strong>, including the email body and any attachments. Place an Email Producer immediately downstream.</p>",
     "documentation" : "https://github.com/ikasanEIP/ikasan/blob/ikasaneip-5.1.0/ikasaneip/component/converter/Readme.md",
+    "bundledDocumentation" : {
+      "file" : "Readme.md",
+      "markdown" : "# Email Converter\n\n## Overview\n\nBuilds the `org.ikasan.component.endpoint.email.producer.EmailPayload` required by an **Email Producer**, including the email body and any attachments. Place an Email Producer immediately downstream.\n\n## Configuration options\n\n| Property | Meaning |\n| --- | --- |\n| `fromType` | The type of data coming into this converter from the previous component in the flow, e.g. java.lang.Object or java.lang.String - enter just the plain class name. If the upstream component's own Output: text ends with an annotation like '(auto-converted)', that's an explanatory note, not part of the type - do not paste it in here. |\n| `userImplementedClassName` | The name of the class that will build the EmailPayload, the IDE will create a template for this class, the user must fill in the email body/attachment logic. |\n\n## Example\n\nPlace before Email Producer to build an EmailPayload. If using a generic Converter attachment recipe instead, enable hasAttachment on the Email Producer and uncomment the generated attachment call together. Verify the resulting email and attachments in a test inbox.\n"
+    },
     "generatesUserImplementedClass" : true,
     "implementationGuidance" : "Inspect the generated user/ implementation. A class may be only a stub; a recipe may supply behaviour. Complete and test it within the requested scope, preserving existing developer logic.",
     "completionChecks" : [ "Trace a representative input through the component and test the expected output or side effect, including a relevant failure case.", "Locate the generated user/ class and inspect its method bodies. Complete throwing, empty or no-op scaffolds within the requested scope; preserve existing developer logic.", "Implement the declared source-to-target transformation or verify the selected recipe. Test real output values and unsupported input; do not leave UnsupportedOperationException.", "Verify required beans and external resources independently of compilation. Report runtime delivery as unverified until exercised." ],
@@ -1179,6 +1250,10 @@
     "implementingClass" : "org.ikasan.component.endpoint.email.producer.EmailProducer",
     "helpText" : "<p>Producers end flows or routes by sending the payload to its final destination.</p><p>Sends an email from an incoming EmailPayload. Place an <strong>Email Converter</strong> upstream to build that EmailPayload from the preceding payload.</p>",
     "documentation" : "https://github.com/ikasanEIP/ikasan/blob/ikasaneip-5.1.0/ikasaneip/component/Readme.md",
+    "bundledDocumentation" : {
+      "file" : "Readme.md",
+      "markdown" : "# Email Producer\n\n## Overview\n\nSends an email from an incoming EmailPayload. Place an **Email Converter** upstream to build that EmailPayload from the preceding payload.\n\n## Configuration options\n\n| Property | Meaning |\n| --- | --- |\n| `toRecipient` | A single To recipient. At least one recipient must be provided across To, CC or BCC. |\n| `mailSubject` | Email subject line. |\n| `hasAttachment` | Default: false. Set to true if the email includes attachments. This only opens the gate to send them - the attachment bytes themselves must be added to the EmailPayload by the upstream **Email Converter** (via addAttachment), this flag does not attach anything by itself. |\n| `mailSmtpHost` | The host name of the mail server for the SMTP protocol. Overrides mailhost. |\n| `mailSmtpPort` | Default(25). The port number of the mail server for the SMTP protocol. If not specified the protocol's default port number is used. |\n\n## Local testing\n\nUse the local mail harness with a disposable test project. Select the per-component Harness override, start the harness, and launch the module. Verify the inbox; the override applies on the next launch and does not rewrite the configured endpoint.\n\nFor an attachment recipe, both the producer hasAttachment flag and the converter attachment call must be enabled. Otherwise the attachment may be ignored.\n"
+    },
     "endpointKey" : "Email Endpoint",
     "generatesUserImplementedClass" : false,
     "implementationGuidance" : "Configure the component using its property help. Check userSuppliedClass properties for required implementation or bean references.",
@@ -1582,8 +1657,12 @@
     "role" : "Consumer",
     "componentType" : "org.ikasan.spec.component.endpoint.Consumer",
     "implementingClass" : "org.ikasan.component.endpoint.consumer.EventGeneratingConsumer",
-    "helpText" : "<p>Consumers are always at the start of a flow. They are the entry point for the payload into the flow.</p><p>The endpointEventProvider supplies payloads; Studio cannot infer their type. Returning null from getEvent() terminates this consumer; it is not an idle signal. A short finite list is unsuitable for a normal ESB demonstration.</p><p>ESB flows, including demos, must remain running and ready for later input after the initial sample batch. Prefer correctly scheduled, polling or listener-based input. Use the Event Generating Consumer built-in provider unless the requested payload behaviour requires a custom provider. Add a paced provider only when the developer explicitly requests one; component coverage alone does not require it. Custom sources must honour cancellation, rollback and stop/start against the selected framework version. Do not fake isRunning, busy-spin, suppress failures or flood output.</p><p>Verify first delivery, continued readiness during idle time, and a later batch in the same running application without bean reset or flow/application restart. Finite completion is only appropriate for explicitly requested batch examples or bounded tests; a README or completion message does not excuse an unexpectedly Stopped ESB flow.</p>",
+    "helpText" : "<p>Consumers are always at the start of a flow. They are the entry point for the payload into the flow.</p><p>Supplies payloads through endpointEventProvider. Returning null from getEvent() terminates this consumer, not an idle signal. Prefer the built-in provider and keep the flow ready for later input. Verify first delivery, idle readiness and later delivery without restart; do not use finite sample sources for normal ESB flows.</p>",
     "documentation" : "https://github.com/ikasanEIP/ikasan/blob/ikasaneip-5.1.0/ikasaneip/component/Readme.md",
+    "bundledDocumentation" : {
+      "file" : "Readme.md",
+      "markdown" : "# Event Generating Consumer\n\n## Overview\n\nThe endpointEventProvider supplies payloads; Studio cannot infer their type. Returning null from getEvent() terminates this consumer; it is not an idle signal. A short finite list is unsuitable for a normal ESB demonstration.\n\nESB flows, including demos, must remain running and ready for later input after the initial sample batch. Prefer correctly scheduled, polling or listener-based input. Use the Event Generating Consumer built-in provider unless the requested payload behaviour requires a custom provider. Add a paced provider only when the developer explicitly requests one; component coverage alone does not require it. Custom sources must honour cancellation, rollback and stop/start against the selected framework version. Do not fake isRunning, busy-spin, suppress failures or flood output.\n\nVerify first delivery, continued readiness during idle time, and a later batch in the same running application without bean reset or flow/application restart. Finite completion is only appropriate for explicitly requested batch examples or bounded tests; a README or completion message does not excuse an unexpectedly Stopped ESB flow.\n\n## Configuration options\n\n| Property | Meaning |\n| --- | --- |\n| `endpointEventProvider` | Provide the class that supplies the events this consumer generates: implement getEvent() to return each event in turn and rollback() to handle retry of the current event. EventGeneratingConsumer is typically used to provision test or demonstration flows quickly, so this is usually a small bespoke class you write yourself - there is no meaningful pre-built implementation to reuse. |\n| `managedEventIdentifierService` | Optional, and safe to leave unset for most flows. Ikasan gives every message a tracking ID as it processes it - used to correlate a message in the audit trail/dashboard, and to recognise the same message again if a flow error 'parks' it for later retry. By default this ID is just a raw hash of the message content (functional, but not human-readable). Setting this property lets you supply your own class to derive a more meaningful ID instead, e.g. from a business key in the message payload. |\n\n## Choosing an input\n\nFor a periodic sample prefer Scheduled Consumer with the default provider and a Converter that constructs the business payload. An Event Generating Consumer with its default provider is suitable for component coverage; do not replace it with a finite list for a long-lived flow.\n"
+    },
     "generatesUserImplementedClass" : false,
     "implementationGuidance" : "Configure the component using its property help. Check userSuppliedClass properties for required implementation or bean references.",
     "completionChecks" : [ "Trace a representative input through the component and test the expected output or side effect, including a relevant failure case.", "Verify emitted payload type, listener/event-factory wiring, required provider beans and start/stop lifecycle. A sample source must emit usable sample events. Verify owned workers terminate and stop/start does not duplicate delivery. ESB flows must remain running after sample delivery and accept later input without restart. Test idle readiness and a second batch. Finite sources are only for explicitly requested batch examples or bounded tests; null terminates an Event Generating Consumer, it is not an idle signal.", "Verify required beans and external resources independently of compilation. Report runtime delivery as unverified until exercised." ],
@@ -1648,6 +1727,10 @@
     "implementingClass" : "org.ikasan.exceptionResolver.MatchingExceptionResolver",
     "helpText" : "<p>Exception resolvers determine what action to take when an error occurs, such as retrying, excluding the event and continuing, or stopping the flow.</p>",
     "documentation" : "https://github.com/ikasanEIP/ikasan/blob/ikasaneip-5.1.0/ikasaneip/hospital/Readme.md",
+    "bundledDocumentation" : {
+      "file" : "Readme.md",
+      "markdown" : "# Exception Resolver\n\n## Overview\n\nException resolvers determine the action on a flow error, such as retrying, excluding the event and continuing, or stopping the flow.\n\n## Testing\n\nExercise the configured failure policy deliberately and inspect the module-local Blue Console. Unexpected stopped/error states are not successful delivery. Distinguish expected business rejection from an unexpected runtime failure.\n"
+    },
     "generatesUserImplementedClass" : false,
     "implementationGuidance" : "Configure the component using its property help. Check userSuppliedClass properties for required implementation or bean references.",
     "completionChecks" : [ "Trace a representative input through the component and test the expected output or side effect, including a relevant failure case.", "Check the selected version's interfaces and component help for its behavior and configuration contract.", "Verify required beans and external resources independently of compilation. Report runtime delivery as unverified until exercised." ],
@@ -1734,6 +1817,10 @@
     "implementingClass" : "org.ikasan.component.endpoint.quartz.consumer.ScheduledConsumer",
     "helpText" : "<p>Consumers are always at the start of a flow. They are the entry point for the payload into the flow.</p><p>This scheduled consumer uses an FTP message provider and supports absolute or relative schedules.</p>",
     "documentation" : "https://github.com/ikasanEIP/ikasan/blob/ikasaneip-5.1.0/ikasaneip/component/endpoint/filetransfer/ftp/consumer.md",
+    "bundledDocumentation" : {
+      "file" : "Readme.md",
+      "markdown" : "# FTP Consumer\n\n## Overview\n\nThis scheduled consumer uses an FTP message provider and supports absolute or relative schedules.\n\n## Configuration options\n\n| Property | Meaning |\n| --- | --- |\n| `remoteHost` | Default('127.0.0.1') host name of the remote (S)FTP server where consumer needs to connect. |\n| `remotePort` | Default(2121) port of the remote (S)FTP server where consumer needs to connect, matching the bundled test FTP server. A production (S)FTP server almost always uses 21 instead. |\n| `sourceDirectory` | Existing remote directory visible to the FTP login. Default / matches the bundled Studio test FTP server root; it is not the host operating-system root. Start the harness and use Show Test FTP Server Details / Show Test FTP Directory to confirm its files. For a paired local demo, use / on both producer and consumer unless a subdirectory has actually been created under the harness root. A missing or inaccessible directory can fail the scan with ClientCommandCdException. Verify directory listing and read/rename permissions before starting the consumer; do not depend on a scheduled producer creating the directory first. |\n| `filenamePattern` | A full Java regular expression (not a shell glob) matched against candidate filenames on the remote server - e.g. '.*\\.csv' matches any CSV file. A shell-style glob like '*.tmp' will fail at runtime with a PatternSyntaxException (a bare '*' has nothing to repeat) - use '.*\\.tmp' instead. To match a literal filename, escape any regex-significant characters in it, particularly '.', e.g. 'invoice\\.txt' (an unescaped 'invoice.txt' would also match 'invoiceXtxt', since '.' means \"any character\" in a regex). Defaults to '.*\\.txt' (any .txt file), matching the bundled test FTP server's sample content. |\n| `cronExpression` | Cron based expression dictating the invocation schedule for this component. Example, '*/5 * * * * ?' will fire every 5 seconds. |\n| `destructive` | Deletes the file after successful consumption. Default is false. |\n| `moveOnSuccess` | Default: false. Indicates indicating whether to move the processed file after successful consumption to different location defined by moveOnSuccessNewPath configuration. |\n| `renameOnSuccess` | Default: false. Indicates indicating whether to rename the processed file after successful consumption. |\n| `messageProvider` | Override the MessageProvider implementation only when needed; the provider determines the payload. See component documentation for supported providers and usage. |\n\n## Detailed configuration\n\n### messageProvider\n\nProvide the classname that overrides and implements the default MessageProvider interface. The message provider is responsible for providing the message payload. Pre-built implementations you can wire in instead of writing your own: org.ikasan.component.endpoint.quartz.consumer.QuartzMessageProvider, org.ikasan.component.endpoint.quartz.consumer.CallBackMessageProvider, org.ikasan.component.endpoint.filesystem.messageprovider.FileMessageProvider, org.ikasan.component.endpoint.filesystem.messageprovider.CorrelatingFileMessageProvider, org.ikasan.component.endpoint.db.messageprovider.DbMessageProvider, org.ikasan.endpoint.sftp.consumer.SftpMessageProvider, org.ikasan.endpoint.ftp.consumer.FtpMessageProvider.\n\n## Local testing\n\nUse disposable files and the corresponding local harness. Select the individual component override, start the harness, then launch the module; overrides take effect on the next launch and do not change the saved endpoint. Verify actual file contents, first delivery and later delivery without restarting the flow. Retain normal connection settings for other endpoints.\n\nReview source directory, file pattern and success handling; use disposable input because move/delete settings affect source files.\n"
+    },
     "endpointKey" : "FTP Endpoint",
     "generatesUserImplementedClass" : false,
     "implementationGuidance" : "Configure the component using its property help. Check userSuppliedClass properties for required implementation or bean references.",
@@ -2148,7 +2235,7 @@
     }, {
       "name" : "messageProvider",
       "required" : false,
-      "helpText" : "Provide the classname that overrides and implements the default MessageProvider interface. The message provider is responsible for providing the message payload. Pre-built implementations you can wire in instead of writing your own: org.ikasan.component.endpoint.quartz.consumer.QuartzMessageProvider, org.ikasan.component.endpoint.quartz.consumer.CallBackMessageProvider, org.ikasan.component.endpoint.filesystem.messageprovider.FileMessageProvider, org.ikasan.component.endpoint.filesystem.messageprovider.CorrelatingFileMessageProvider, org.ikasan.component.endpoint.db.messageprovider.DbMessageProvider, org.ikasan.endpoint.sftp.consumer.SftpMessageProvider, org.ikasan.endpoint.ftp.consumer.FtpMessageProvider.",
+      "helpText" : "Override the MessageProvider implementation only when needed; the provider determines the payload. See component documentation for supported providers and usage.",
       "userSuppliedClass" : true,
       "beanRequirement" : "Locate the implementation and Spring registration, verify the required interface and injection name/qualifier, and check component scanning. Do not assume a model reference generated a class. If missing, implement/register it in user/ within the requested scope after checking the selected version's API; preserve existing beans.",
       "protectFromOverwrite" : false,
@@ -2391,6 +2478,10 @@
     "implementingClass" : "org.ikasan.component.endpoint.quartz.producer",
     "helpText" : "<p>Producers end flows or routes by sending the payload to its final destination.</p><p>Delivers files to a remote FTP or SFTP server. A persistent store records metadata about delivered files.</p>",
     "documentation" : "https://github.com/ikasanEIP/ikasan/blob/ikasaneip-5.1.0/ikasaneip/component/Readme.md",
+    "bundledDocumentation" : {
+      "file" : "Readme.md",
+      "markdown" : "# FTP Producer\n\n## Overview\n\nDelivers files to a remote FTP or SFTP server. A persistent store records metadata about delivered files.\n\n## Configuration options\n\n| Property | Meaning |\n| --- | --- |\n| `remoteHost` | Default('127.0.0.1') host name of the remote (S)FTP server where producer needs to deliver the file, matching the bundled test FTP server. |\n| `remotePort` | Default(2121) port of the remote (S)FTP server where producer needs to deliver the file, matching the bundled test FTP server. A production (S)FTP server almost always uses 21 instead. |\n| `outputDirectory` | Remote directory visible to the FTP login. Default / matches the bundled Studio test FTP server root, not the host filesystem root. Pair it with the consumer sourceDirectory. Use Show Test FTP Server Details / Show Test FTP Directory to confirm the directory exists and is writable. Provision a custom subdirectory before either flow starts; producer createParentDirectory does not ensure it exists before the consumer first polls. |\n| `overwrite` | Default(false) Flag indicating whether the remote file can be overwritten on remote server. |\n| `tempFileName` | Temporary filename to use for incomplete transfer. |\n\n## Local testing\n\nUse disposable files and the corresponding local harness. Select the individual component override, start the harness, then launch the module; overrides take effect on the next launch and do not change the saved endpoint. Verify actual file contents, first delivery and later delivery without restarting the flow. Retain normal connection settings for other endpoints.\n\nThe standard file-transfer input is a Payload. A generic Converter file recipe preserves an incoming filename, honours an explicit fallback or generates a fresh unique name on each call. Avoid filename collisions when overwrite is disabled.\n"
+    },
     "endpointKey" : "FTP Endpoint",
     "generatesUserImplementedClass" : false,
     "implementationGuidance" : "Configure the component using its property help. Check userSuppliedClass properties for required implementation or bean references.",
@@ -2805,6 +2896,10 @@
     "implementingClass" : "",
     "helpText" : "<p>The flow is the container for components and generally represents an atomic action.</p>",
     "documentation" : "https://github.com/ikasanEIP/ikasan/blob/ikasaneip-5.1.0/ikasaneip/component/Readme.md",
+    "bundledDocumentation" : {
+      "file" : "Readme.md",
+      "markdown" : "# Flow\n\n## Overview\n\nContains the components that form an integration flow.\n\n## Configuration options\n\n| Property | Meaning |\n| --- | --- |\n| `flowStartupType` | AUTOMATIC starts the flow on activation; MANUAL waits for an operator; DISABLED prevents start. Persisted runtime controls can take precedence. Preserve operator choices. |\n\n## Detailed configuration\n\n### flowStartupType\n\nControls this flow on module activation: AUTOMATIC starts it, MANUAL waits for an explicit operator start, and DISABLED prevents starting it. Use Studio or the module-local Blue Console and supported runtime controls to manage flows.\n\nStudio generates a per-flow ikasan.module.activator.startup.type.flowStartupTypes[index]=Flow Name,AUTOMATIC entry; the module property sets defaultStartupType separately. Through AI proposals use setFlowProperty with property flowStartupType.\n\n**DEMO ACCEPTANCE RULE: DO NOT LEAVE DEMO FLOWS STOPPED. While the module is running, every requested normal demo flow must remain running and ready. A stopped flow does no work; quietly disabling it hides missing setup and makes developers waste time tracing why nothing happens. A visible startup error exposes the fault, but is still incomplete. Fix the cause and verify delivery and continued readiness, or report BLOCKED/INCOMPLETE with the exact remaining action. A README explanation or successful build does not make a stopped demo complete.**\n\nKeep normal ESB flows AUTOMATIC. Missing services or configuration are blockers to resolve, not reasons to set MANUAL or DISABLED and hide startup failures. Report the prerequisites and verify delivery after setup is resolved. Do not invent credentials or destinations. Use MANUAL or DISABLED only when the developer explicitly requests it; preserve existing operator choices.\n\nPersisted database startup controls can take precedence over new properties. Check the effective runtime setting; allowDbOverwrite defaults to false. Do not globally enable overwrite or erase operator settings just to make a demo pass. MANUAL does not bypass Spring bean creation or validate missing implementations.\n\n## Runtime behaviour\n\nA flow is a long-lived integration service. Running without new input is normal. Start and stop it with the module-local Blue Console; the Ikasan Dashboard is a separate central administration product. Verify the effective startup policy rather than assuming a changed generated property overrides persisted runtime configuration.\n"
+    },
     "generatesUserImplementedClass" : false,
     "implementationGuidance" : "Configure the component using its property help. Check userSuppliedClass properties for required implementation or bean references.",
     "completionChecks" : [ "Verify the configured components and transport relationships; this container or endpoint is not an independent processor implementation.", "Verify normal Studio Run module startup and effective per-flow startup controls, not only a custom test launcher. Keep normal flows AUTOMATIC; report unavailable services as blockers without disabling flows. Use MANUAL or DISABLED only when explicitly requested by the developer. Check observed state and replay after sample delivery." ],
@@ -2838,7 +2933,7 @@
     }, {
       "name" : "flowStartupType",
       "required" : false,
-      "helpText" : "<p>Controls this flow on module activation: AUTOMATIC starts it, MANUAL waits for an explicit operator start, and DISABLED prevents starting it. Use Studio or the module-local Blue Console and supported runtime controls to manage flows.</p><p>Studio generates a per-flow ikasan.module.activator.startup.type.flowStartupTypes[index]=Flow Name,AUTOMATIC entry; the module property sets defaultStartupType separately. Through AI proposals use setFlowProperty with property flowStartupType.</p><p><b>DEMO ACCEPTANCE RULE: DO NOT LEAVE DEMO FLOWS STOPPED. While the module is running, every requested normal demo flow must remain running and ready. A stopped flow does no work; quietly disabling it hides missing setup and makes developers waste time tracing why nothing happens. A visible startup error exposes the fault, but is still incomplete. Fix the cause and verify delivery and continued readiness, or report BLOCKED/INCOMPLETE with the exact remaining action. A README explanation or successful build does not make a stopped demo complete.</b></p><p>Keep normal ESB flows AUTOMATIC. Missing services or configuration are blockers to resolve, not reasons to set MANUAL or DISABLED and hide startup failures. Report the prerequisites and verify delivery after setup is resolved. Do not invent credentials or destinations. Use MANUAL or DISABLED only when the developer explicitly requests it; preserve existing operator choices.</p><p>Persisted database startup controls can take precedence over new properties. Check the effective runtime setting; allowDbOverwrite defaults to false. Do not globally enable overwrite or erase operator settings just to make a demo pass. MANUAL does not bypass Spring bean creation or validate missing implementations.</p>",
+      "helpText" : "AUTOMATIC starts the flow on activation; MANUAL waits for an operator; DISABLED prevents start. Persisted runtime controls can take precedence. Preserve operator choices. Normal ESB/demo flows must remain AUTOMATIC, running and ready for later input. Resolve missing prerequisites instead of quietly disabling flows; verify actual delivery and continued readiness.",
       "userSuppliedClass" : false,
       "protectFromOverwrite" : false,
       "noStubRequired" : false,
@@ -2924,8 +3019,12 @@
     "role" : "Consumer",
     "componentType" : "org.ikasan.spec.component.endpoint.Consumer",
     "implementingClass" : "",
-    "helpText" : "<p>Consumers are always at the start of a flow. They are the entry point for the payload into the flow.</p><p>Implement the Consumer interface to connect a custom source. The downstream payload type depends on your implementation; Studio cannot infer it.</p><p>Newly generated sample implementations default to a one-minute initial delay and repeat delay. Tests can override the per-class studio.sample-consumer properties shown in the generated @Value annotations, or call setSampleInitialDelayMillis and setSamplePollDelayMillis before starting. New sample implementations provide submitNow(String) whenever the consumer is running, through the real event factory and transactional dispatch. The optional fixture-input-enabled=true setting disables automatic polling when tests need to control all input. These settings control the sample implementation only; existing developer implementations are preserved.</p><p>ESB flows, including demos, must remain running and ready for later input after the initial sample batch. Prefer correctly scheduled, polling or listener-based input. Use the Event Generating Consumer built-in provider unless the requested payload behaviour requires a custom provider. Add a paced provider only when the developer explicitly requests one; component coverage alone does not require it. Custom sources must honour cancellation, rollback and stop/start against the selected framework version. Do not fake isRunning, busy-spin, suppress failures or flood output.</p><p>Verify first delivery, continued readiness during idle time, and a later batch in the same running application without bean reset or flow/application restart. Finite completion is only appropriate for explicitly requested batch examples or bounded tests; a README or completion message does not excuse an unexpectedly Stopped ESB flow.</p>",
+    "helpText" : "<p>Consumers are always at the start of a flow. They are the entry point for the payload into the flow.</p><p>Implement the Consumer interface to connect a custom source. Keep the ESB flow running and ready for later input; honour cancellation, rollback and stop/start. Studio cannot infer the output type. Verify first delivery, idle readiness and later delivery without restart; do not use finite sample sources for normal ESB flows.</p>",
     "documentation" : "https://github.com/ikasanEIP/ikasan/blob/ikasaneip-5.1.0/ikasaneip/component/Readme.md",
+    "bundledDocumentation" : {
+      "file" : "Readme.md",
+      "markdown" : "# Generic Consumer\n\n## Overview\n\nImplement the Consumer interface to connect a custom source. The downstream payload type depends on your implementation; Studio cannot infer it.\n\nNewly generated sample implementations default to a one-minute initial delay and repeat delay. Tests can override the per-class studio.sample-consumer properties shown in the generated @Value annotations, or call setSampleInitialDelayMillis and setSamplePollDelayMillis before starting. New sample implementations provide submitNow(String) whenever the consumer is running, through the real event factory and transactional dispatch. The optional fixture-input-enabled=true setting disables automatic polling when tests need to control all input. These settings control the sample implementation only; existing developer implementations are preserved.\n\nESB flows, including demos, must remain running and ready for later input after the initial sample batch. Prefer correctly scheduled, polling or listener-based input. Use the Event Generating Consumer built-in provider unless the requested payload behaviour requires a custom provider. Add a paced provider only when the developer explicitly requests one; component coverage alone does not require it. Custom sources must honour cancellation, rollback and stop/start against the selected framework version. Do not fake isRunning, busy-spin, suppress failures or flood output.\n\nVerify first delivery, continued readiness during idle time, and a later batch in the same running application without bean reset or flow/application restart. Finite completion is only appropriate for explicitly requested batch examples or bounded tests; a README or completion message does not excuse an unexpectedly Stopped ESB flow.\n\n## Configuration options\n\n| Property | Meaning |\n| --- | --- |\n| `requiresStub` | Does this component require a stub to be generated by Studio, if not, it is assumed the user will provide the instance from its own factory class. |\n| `userImplementedClassName` | The name of the class that that implements the interface for this generic component. |\n| `configuration` | Provide the bean type that contains bespoke configurations for this component. |\n| `configurationId` | By default, the configuration ID is moduleName + flowName + componentName + componentType. Override it when multiple flows should share a configuration, or when renaming a flow without changing configuration already stored in the override-properties database. |\n\n## Testing a custom source\n\nUse a real disposable test source and verify initial delivery, idle readiness and later delivery in the same running flow. A generated stub is a starting point, not production business logic. Inspect the actual generated annotations for test timing properties. Keep developer implementations in user-owned sources.\n"
+    },
     "endpointKey" : "Generic Endpoint",
     "generatesUserImplementedClass" : true,
     "implementationGuidance" : "Inspect the generated user/ implementation. A class may be only a stub; a recipe may supply behaviour. Complete and test it within the requested scope, preserving existing developer logic.",
@@ -3042,6 +3141,10 @@
     "implementingClass" : "",
     "helpText" : "<p>Producers end flows or routes by sending the payload to its final destination.</p><p>This generic variant uses the component interface and requires you to supply its concrete implementation, for example a subclassed Ikasan component or a reusable framework component.</p>",
     "documentation" : "https://github.com/ikasanEIP/ikasan/blob/ikasaneip-5.1.0/ikasaneip/component/Readme.md",
+    "bundledDocumentation" : {
+      "file" : "Readme.md",
+      "markdown" : "# Generic Producer\n\n## Overview\n\nThis generic variant uses the component interface and requires you to supply its concrete implementation, for example a subclassed Ikasan component or a reusable framework component.\n\n## Configuration options\n\n| Property | Meaning |\n| --- | --- |\n| `fromType` | The type of data this producer expects to push to its protocol endpoint. This can be any Java class. |\n| `requiresStub` | Does this component require a stub to be generated by Studio, if not, it is assumed the user will provide the instance from its own factory class. |\n| `userImplementedClassName` | The name of the class that that implements the interface for this generic component. |\n\n## Example\n\nUse a custom Producer when no standard endpoint satisfies the delivery contract. Declare the accepted input type, complete the generated implementation or supply a compatible factory, and test delivery and failure behaviour. A producer is terminal.\n"
+    },
     "endpointKey" : "Generic Endpoint",
     "generatesUserImplementedClass" : true,
     "implementationGuidance" : "Inspect the generated user/ implementation. A class may be only a stub; a recipe may supply behaviour. Complete and test it within the requested scope, preserving existing developer logic.",
@@ -3144,8 +3247,12 @@
     "role" : "Converter",
     "componentType" : "org.ikasan.spec.component.transformation.Converter",
     "implementingClass" : "org.ikasan.component.converter.filetransfer.MapMessageToPayloadConverter",
-    "helpText" : "<p>A <b>Converter</b> accepts a source payload and returns a conversion result. Its source and target types may differ, so use it when the Java type or structure must change. A <b>Translator</b>, by contrast, modifies the supplied payload in place and does not replace it.</p><p>Converts a JMS MapMessage into an FTP/SFTP Payload. This accepts a JMS message, not a plain Java Map. Content may be String (encoded with the runtime JVM default charset) or byte[] (preserved unchanged); missing or other content types fail conversion. By default content is read from content, and both payload ID and filename from fileName. Configure the ID field as id when using a sender that provides that key. Also reads referencePayload and relativePath; arbitrary message fields are not copied.</p>",
+    "helpText" : "<p>A <b>Converter</b> accepts a source payload and returns a conversion result. Its source and target types may differ, so use it when the Java type or structure must change. A <b>Translator</b>, by contrast, modifies the supplied payload in place and does not replace it.</p><p>Converts a JMS MapMessage (not a plain Java Map) into a file-transfer Payload. Configure the content, ID and filename keys.</p>",
     "documentation" : "https://github.com/ikasanEIP/ikasan/blob/ikasaneip-5.1.0/ikasaneip/component/converter/src/main/java/org/ikasan/component/converter/filetransfer/MapMessageToPayloadConverter.java",
+    "bundledDocumentation" : {
+      "file" : "Readme.md",
+      "markdown" : "# JMS Map Message To Payload Converter\n\n## Overview\n\nConverts a JMS MapMessage into an FTP/SFTP Payload. This accepts a JMS message, not a plain Java Map. Content may be String (encoded with the runtime JVM default charset) or byte[] (preserved unchanged); missing or other content types fail conversion. By default content is read from content, and both payload ID and filename from fileName. Configure the ID field as id when using a sender that provides that key. Also reads referencePayload and relativePath; arbitrary message fields are not copied.\n\n## Configuration options\n\n| Property | Meaning |\n| --- | --- |\n| `contentAttributeName` | Name of the JMS map entry holding String or byte[] content. |\n| `idAttributeName` | Name of the JMS map entry used as the payload ID. Use id to read an explicit ID field. |\n| `fileNameAttributeName` | Name of the JMS map entry used as the output fileName attribute. |\n\n## Example\n\nUse contentAttributeName=content, idAttributeName=fileName and fileNameAttributeName=fileName for the default contract. When the sender uses the id key produced by Payload To Map Converter, set idAttributeName=id. The input must still be transported as a JMS MapMessage. Byte content is retained; missing or unsupported content fails conversion.\n\n## Runtime API\n\nThis pack uses `jakarta.jms` for JMS.\n"
+    },
     "generatesUserImplementedClass" : false,
     "implementationGuidance" : "Configure the component using its property help. Check userSuppliedClass properties for required implementation or bean references.",
     "completionChecks" : [ "Trace a representative input through the component and test the expected output or side effect, including a relevant failure case.", "Implement the declared source-to-target transformation or verify the selected recipe. Test real output values and unsupported input; do not leave UnsupportedOperationException.", "Verify required beans and external resources independently of compilation. Report runtime delivery as unverified until exercised." ],
@@ -3230,8 +3337,12 @@
     "role" : "Converter",
     "componentType" : "org.ikasan.spec.component.transformation.Converter",
     "implementingClass" : "org.ikasan.component.converter.jms.ObjectMessageToObjectConverter",
-    "helpText" : "<p>A <b>Converter</b> accepts a source payload and returns a conversion result. Its source and target types may differ, so use it when the Java type or structure must change. A <b>Translator</b>, by contrast, modifies the supplied payload in place and does not replace it.</p><p>Unwraps a JMS ObjectMessage into the plain Java object serialised inside it by calling ObjectMessage.getObject() and passing that object on to the rest of the flow. Use this directly after a JMS consumer when the upstream sender put a serialized Java object on the queue (via ObjectMessage) rather than text/XML/JSON, so the flow works with the real object instead of the JMS message wrapper.</p>",
+    "helpText" : "<p>A <b>Converter</b> accepts a source payload and returns a conversion result. Its source and target types may differ, so use it when the Java type or structure must change. A <b>Translator</b>, by contrast, modifies the supplied payload in place and does not replace it.</p><p>Unwraps a JMS ObjectMessage into its Java object. Keep autoContentConversion off upstream and ensure compatible classes and permitted packages.</p>",
     "documentation" : "https://github.com/ikasanEIP/ikasan/blob/ikasaneip-5.1.0/ikasaneip/component/converter/ObjectMessageToObjectConverter.md",
+    "bundledDocumentation" : {
+      "file" : "Readme.md",
+      "markdown" : "# JMS Object Message To Object Converter\n\n## Overview\n\nUnwraps a JMS ObjectMessage into the plain Java object serialised inside it by calling ObjectMessage.getObject() and passing that object on to the rest of the flow. Use this directly after a JMS consumer when the upstream sender put a serialized Java object on the queue (via ObjectMessage) rather than text/XML/JSON, so the flow works with the real object instead of the JMS message wrapper.\n\n## Configuration options\n\n| Property | Meaning |\n| --- | --- |\n| `componentName` | The name of the component as displayed on diagrams. The name should be unique for the flow. The name will be used internally to reflect the bean created. |\n\n## Example\n\nSpring JMS Consumer (autoContentConversion=false) → JMS Object Message To Object Converter → a component accepting the actual object type. Both applications need compatible serialized class definitions. For ordinary text or JSON use an appropriate text conversion instead.\n\n## Runtime API\n\nThis pack uses `jakarta.jms` for JMS.\n"
+    },
     "generatesUserImplementedClass" : false,
     "implementationGuidance" : "Configure the component using its property help. Check userSuppliedClass properties for required implementation or bean references.",
     "completionChecks" : [ "Trace a representative input through the component and test the expected output or side effect, including a relevant failure case.", "Implement the declared source-to-target transformation or verify the selected recipe. Test real output values and unsupported input; do not leave UnsupportedOperationException.", "Verify required beans and external resources independently of compilation. Report runtime delivery as unverified until exercised." ],
@@ -3268,6 +3379,10 @@
     "implementingClass" : "org.ikasan.component.endpoint.quartz.consumer.ScheduledConsumer",
     "helpText" : "<p>Consumers are always at the start of a flow. They are the entry point for the payload into the flow.</p><p>Looks for files on this host in the configured directory. The cron expression controls how often it checks.</p><p>Set the optional <code>logMatchedFilenames</code> property to log the full path of each matched file. Move or remove processed files; otherwise, the same files will be processed repeatedly.</p>",
     "documentation" : "https://github.com/ikasanEIP/ikasan/blob/ikasaneip-5.1.0/ikasaneip/component/Readme.md",
+    "bundledDocumentation" : {
+      "file" : "Readme.md",
+      "markdown" : "# Local File Consumer\n\n## Overview\n\nLooks for files on this host in the configured directory. The cron expression controls how often it checks.\n\nSet the optional `logMatchedFilenames` property to log the full path of each matched file. Move or remove processed files; otherwise, the same files will be processed repeatedly.\n\n## Configuration options\n\n| Property | Meaning |\n| --- | --- |\n| `filenames` | A comma-separated list where each entry is compiled as a full Java regular expression (not a literal filename or a shell glob) and matched against candidate filenames - e.g. '.*\\.csv' matches any CSV file. To match a literal filename, escape any regex-significant characters in it, particularly '.', e.g. 'invoice\\.txt' (an unescaped 'invoice.txt' would also match 'invoiceXtxt', since '.' means \"any character\" in a regex). Files are assumed to be in the same directory as the running ikasan application, or one of its subdirectories (see directoryDepth), unless overridden via configuration. |\n| `cronExpression` | Cron based expression dictating the invocation schedule for this component. Example, '*/5 * * * * ?' will fire every 5 seconds. |\n| `logMatchedFilenames` | Default: false. Write any matching filenames found to the log files as additional information. |\n| `messageProvider` | Override the MessageProvider implementation only when needed; the provider determines the payload. See component documentation for supported providers and usage. |\n\n## Detailed configuration\n\n### messageProvider\n\nProvide the classname that overrides and implements the default MessageProvider interface. The message provider is responsible for providing the message payload. Pre-built implementations you can wire in instead of writing your own: org.ikasan.component.endpoint.quartz.consumer.QuartzMessageProvider, org.ikasan.component.endpoint.quartz.consumer.CallBackMessageProvider, org.ikasan.component.endpoint.filesystem.messageprovider.FileMessageProvider, org.ikasan.component.endpoint.filesystem.messageprovider.CorrelatingFileMessageProvider, org.ikasan.component.endpoint.db.messageprovider.DbMessageProvider, org.ikasan.endpoint.sftp.consumer.SftpMessageProvider, org.ikasan.endpoint.ftp.consumer.FtpMessageProvider.\n\n## Local testing\n\nUse a disposable input directory and test the filename pattern. Verify first delivery, idle readiness and a later file without restarting the flow. A batch may contain multiple files: split before a single-file recipe or supply explicit batch handling.\n"
+    },
     "endpointKey" : "File Endpoint",
     "generatesUserImplementedClass" : false,
     "implementationGuidance" : "Configure the component using its property help. Check userSuppliedClass properties for required implementation or bean references.",
@@ -3484,7 +3599,7 @@
     }, {
       "name" : "messageProvider",
       "required" : false,
-      "helpText" : "Provide the classname that overrides and implements the default MessageProvider interface. The message provider is responsible for providing the message payload. Pre-built implementations you can wire in instead of writing your own: org.ikasan.component.endpoint.quartz.consumer.QuartzMessageProvider, org.ikasan.component.endpoint.quartz.consumer.CallBackMessageProvider, org.ikasan.component.endpoint.filesystem.messageprovider.FileMessageProvider, org.ikasan.component.endpoint.filesystem.messageprovider.CorrelatingFileMessageProvider, org.ikasan.component.endpoint.db.messageprovider.DbMessageProvider, org.ikasan.endpoint.sftp.consumer.SftpMessageProvider, org.ikasan.endpoint.ftp.consumer.FtpMessageProvider.",
+      "helpText" : "Override the MessageProvider implementation only when needed; the provider determines the payload. See component documentation for supported providers and usage.",
       "userSuppliedClass" : true,
       "beanRequirement" : "Locate the implementation and Spring registration, verify the required interface and injection name/qualifier, and check component scanning. Do not assume a model reference generated a class. If missing, implement/register it in user/ within the requested scope after checking the selected version's API; preserve existing beans.",
       "protectFromOverwrite" : false,
@@ -3561,8 +3676,12 @@
     "role" : "Producer",
     "componentType" : "org.ikasan.spec.component.endpoint.Producer",
     "implementingClass" : "org.ikasan.component.endpoint.util.producer.LogProducer",
-    "helpText" : "<p>Producers end flows or routes by sending the payload to its final destination.</p><p>Logs the result of calling <code>toString()</code> on any Java object. It produces no downstream payload.</p><p>Use this producer to log at a step in the flow. Your own Consumers, Converters, Brokers and Producers can also log directly through SLF4J; new custom component stubs include a logger and commented examples. See the project Readme.txt for log levels and enabling debug output.</p>",
+    "helpText" : "<p>Producers end flows or routes by sending the payload to its final destination.</p><p>Logs the result of toString() on any Java object. Produces no downstream payload. Custom implementations can also use SLF4J.</p>",
     "documentation" : "https://github.com/ikasanEIP/ikasan/blob/ikasaneip-5.1.0/ikasaneip/component/Readme.md",
+    "bundledDocumentation" : {
+      "file" : "Readme.md",
+      "markdown" : "# Logging Producer\n\n## Overview\n\nLogs the result of calling `toString()` on any Java object. It produces no downstream payload.\n\nUse this producer to log at a step in the flow. Your own Consumers, Converters, Brokers and Producers can also log directly through SLF4J; new custom component stubs include a logger and commented examples. See the project Readme.txt for log levels and enabling debug output.\n\n## Configuration options\n\n| Property | Meaning |\n| --- | --- |\n| `logEveryNth` | Only display every 'nth' log message. |\n| `regExpPattern` | Used in conjunction with replacementText, anything matching this regexp pattern will be replace by replacementText. |\n| `replacementText` | Used in conjunction with regExpPattern, anything that matches regExpPattern will be replace with this replacementText. |\n\n## Example flow\n\nScheduled Consumer → Converter → Logging Producer. Use the Converter to construct a meaningful payload from the timer signal. Logging Producer is terminal; use logging within a custom component when processing must continue. Avoid logging sensitive payload contents.\n"
+    },
     "generatesUserImplementedClass" : false,
     "implementationGuidance" : "Configure the component using its property help. Check userSuppliedClass properties for required implementation or bean references.",
     "completionChecks" : [ "Trace a representative input through the component and test the expected output or side effect, including a relevant failure case.", "Verify the actual destination or observable output, payload compatibility and error handling. An empty invoke method is not a working producer. For file output, test interrupted publication and retry; idempotent filenames alone do not prevent partial files.", "Verify required beans and external resources independently of compilation. Report runtime delivery as unverified until exercised." ],
@@ -3639,8 +3758,12 @@
     "role" : "Filter",
     "componentType" : "org.ikasan.spec.component.filter.Filter",
     "implementingClass" : "org.ikasan.spec.component.filter.Filter.Custom",
-    "helpText" : "<p>Filters decide whether each payload continues to the next component or is discarded.</p><p>Implement Ikasan's <b>Filter</b> interface directly and decide whether to pass or discard each payload.</p><p>Prefer this over <b>Default Message Filter</b> unless you specifically want a small, reusable <b>FilterRule</b> instead (see that component) - the two behave almost identically once generated, so pick whichever building block you'd rather write to.</p>",
+    "helpText" : "<p>Filters decide whether each payload continues to the next component or is discarded.</p><p>Implement Ikasan’s Filter interface to pass or discard each payload; use Default Message Filter for a simple reusable FilterRule.</p>",
     "documentation" : "https://github.com/ikasanEIP/ikasan/blob/ikasaneip-5.1.0/ikasaneip/component/Readme.md",
+    "bundledDocumentation" : {
+      "file" : "Readme.md",
+      "markdown" : "# Message Filter\n\n## Overview\n\nImplement Ikasan's **Filter** interface directly and decide whether to pass or discard each payload.\n\nPrefer this over **Default Message Filter** unless you specifically want a small, reusable **FilterRule** instead (see that component) - the two behave almost identically once generated, so pick whichever building block you'd rather write to.\n\n## Configuration options\n\n| Property | Meaning |\n| --- | --- |\n| `userImplementedClassName` | The name of the class that contain the custom filter, the IDE will create a template for this class, the user  must provide the implementation. |\n| `fromType` | The type of data we expect to come into the filter. This can be any Java class. |\n\n## Testing\n\nExercise both accepted and rejected payloads and evaluation failure. Rejection is normal filtering, not an evaluation exception.\n"
+    },
     "generatesUserImplementedClass" : true,
     "implementationGuidance" : "Inspect the generated user/ implementation. A class may be only a stub; a recipe may supply behaviour. Complete and test it within the requested scope, preserving existing developer logic.",
     "completionChecks" : [ "Trace a representative input through the component and test the expected output or side effect, including a relevant failure case.", "Locate the generated user/ class and inspect its method bodies. Complete throwing, empty or no-op scaffolds within the requested scope; preserve existing developer logic.", "Implement an explicit acceptance rule and test accepted and rejected inputs. An unconditional pass-through does not demonstrate filtering.", "Verify required beans and external resources independently of compilation. Report runtime delivery as unverified until exercised." ],
@@ -3758,6 +3881,10 @@
     "implementingClass" : "",
     "helpText" : "<p>Modules contain the flows that make up an Ikasan integration application.</p>",
     "documentation" : "Readme.md",
+    "bundledDocumentation" : {
+      "file" : "Readme.md",
+      "markdown" : "# Module\n\n## Overview\n\nContains the flows that make up an Ikasan integration application.\n\n## Configuration options\n\n| Property | Meaning |\n| --- | --- |\n| `protocol` | HTTP scheme advertised by the module (http or https). Normally leave unset; public.service.protocol can advertise HTTPS behind a TLS-terminating proxy. |\n| `host` | The host attribute is the hostname or IP address the module advertises to the Dashboard. Defaults to localhost if left unset:  - public.service.address — externally advertised hostname (e.g. behind a proxy)  - server.address — Spring Boot’s bind address  - Defaults to “localhost” if neither is set  So for a deployed module reachable at a real hostname:  public.service.address=my-module.example.com |\n| `port` | The port attribute is the HTTP port number the module is listening on — used by the Dashboard to construct the module’s REST URL.  It is resolved in this order:  - public.service.port — the externally advertised port (useful behind a reverse proxy/load balancer)  - server.port — Spring Boot’s own port  - Defaults to 8080 if neither is set  So if your module runs internally on port 8443 but is exposed publicly on port 443 via a proxy, you’d set:  public.service.port=443  and the module will advertise port 443 to the Dashboard. |\n| `applicationPackageName` | The java package name for the new module. |\n\n## Detailed configuration\n\n### protocol\n\nThis is typically left as default / unset.\n\nThe protocol attribute on a Module is the HTTP scheme used to reach the module’s REST endpoint — i.e., “http” or “https”.\n\nTogether with host, port, and context, it forms the full base URL of the module so that the Ikasan Dashboard and other services know how to communicate with it.\n\nHow it gets set (in ModuleBuilder):\n\n- First checks the Spring property public.service.protocol (useful when behind a reverse proxy/load balancer that terminates TLS).\n\n- Falls back to server.protocol (Spring Boot’s own SSL setting).\n\n- Defaults to “http” if neither is set.\n\nSo in practice, if your module is deployed behind HTTPS you’d set:\n\npublic.service.protocol=https\n\nand the module will advertise itself as HTTPS to the Dashboard, even if the internal Spring Boot server is still plain HTTP.\n\n## Deployment and operation\n\nUse the application package and HTTP port appropriate to your project. The Blue Console is local to the module; the Ikasan Dashboard aggregates remote modules. Studio generates application files; keep user implementations in user-owned sources. Use the JDK required by the selected pack.\n"
+    },
     "generatesUserImplementedClass" : true,
     "implementationGuidance" : "Inspect the generated user/ implementation. A class may be only a stub; a recipe may supply behaviour. Complete and test it within the requested scope, preserving existing developer logic.",
     "completionChecks" : [ "Verify the configured components and transport relationships; this container or endpoint is not an independent processor implementation.", "Verify normal Studio Run module startup and effective per-flow startup controls, not only a custom test launcher. Keep normal flows AUTOMATIC; report unavailable services as blockers without disabling flows. Use MANUAL or DISABLED only when explicitly requested by the developer. Check observed state and replay after sample delivery." ],
@@ -3833,7 +3960,7 @@
     }, {
       "name" : "protocol",
       "required" : false,
-      "helpText" : "<p>This is typically left as default / unset.</p><p>The protocol attribute on a Module is the HTTP scheme used to reach the module’s REST endpoint — i.e., “http” or “https”.</p><p>Together with host, port, and context, it forms the full base URL of the module so that the Ikasan Dashboard and other services know how to communicate with it.</p><p>How it gets set (in ModuleBuilder):</p><ol type=\"1\"><li>First checks the Spring property public.service.protocol (useful when behind a reverse proxy/load balancer that terminates TLS).</li><li>Falls back to server.protocol (Spring Boot’s own SSL setting).</li><li>Defaults to “http” if neither is set.</li></ol><p>So in practice, if your module is deployed behind HTTPS you’d set:</p><p>public.service.protocol=https</p><p>and the module will advertise itself as HTTPS to the Dashboard, even if the internal Spring Boot server is still plain HTTP.</p>",
+      "helpText" : "HTTP scheme advertised by the module (http or https). Normally leave unset; public.service.protocol can advertise HTTPS behind a TLS-terminating proxy.",
       "userSuppliedClass" : false,
       "protectFromOverwrite" : false,
       "noStubRequired" : false,
@@ -3893,8 +4020,12 @@
     "role" : "Router",
     "componentType" : "org.ikasan.spec.component.routing.MultiRecipientRouter",
     "implementingClass" : "org.ikasan.component.router.multirecipient.RecipientListRouter",
-    "helpText" : "<p>Routers choose which downstream route or routes receive each payload.</p><p>Use this router to send a payload to one or more routes, such as both routeA and routeB.</p><p>Unlike the Single Recipient Router there is no \"default\" fallback - the router must always return at least one route name, it can never return zero.</p><p>Each matched route runs to completion, in order, before the next one starts. By default, the payload is cloned before being sent down each route (except the last) so routes cannot affect each other by mutating a shared payload.</p>",
+    "helpText" : "<p>Routers choose which downstream route or routes receive each payload.</p><p>Routes a payload to one or more named routes, in order. It must return at least one route; there is no default fallback.</p>",
     "documentation" : "https://github.com/ikasanEIP/ikasan/blob/ikasaneip-5.1.0/ikasaneip/component/Readme.md",
+    "bundledDocumentation" : {
+      "file" : "Readme.md",
+      "markdown" : "# Multi Recipient Router\n\n## Overview\n\nUse this router to send a payload to one or more routes, such as both routeA and routeB.\n\nUnlike the Single Recipient Router there is no \"default\" fallback - the router must always return at least one route name, it can never return zero.\n\nEach matched route runs to completion, in order, before the next one starts. By default, the payload is cloned before being sent down each route (except the last) so routes cannot affect each other by mutating a shared payload.\n\n## Configuration options\n\n| Property | Meaning |\n| --- | --- |\n| `routeNames` | A comma-separated list of route names your router logic (see the generated class) selects from per message - it must choose at least one, but may choose several (e.g. return two of them together to fan the payload out to both). |\n| `fromType` | The type of data we expect to come into the converter. This can be any Java class. |\n\n## Example\n\nConfigure routeA and routeB, then implement the router to return the selected route names. Verify both selected routes and their ordering with representative input; do not assume route payload mutation is shared.\n"
+    },
     "endpointKey" : "Router Endpoint",
     "generatesUserImplementedClass" : true,
     "implementationGuidance" : "Inspect the generated user/ implementation. A class may be only a stub; a recipe may supply behaviour. Complete and test it within the requested scope, preserving existing developer logic.",
@@ -4038,8 +4169,12 @@
     "role" : "Converter",
     "componentType" : "org.ikasan.spec.component.transformation.Converter",
     "implementingClass" : "org.ikasan.component.converter.xml.ObjectToXMLStringConverter",
-    "helpText" : "<p>A <b>Converter</b> accepts a source payload and returns a conversion result. Its source and target types may differ, so use it when the Java type or structure must change. A <b>Translator</b>, by contrast, modifies the supplied payload in place and does not replace it.</p><p><strong>Ikasan class:</strong> ObjectToXMLStringConverter</p><p>Marshals a plain Java object into an XML string using JAXB. The object's class must be JAXB-annotated (or otherwise buildable into a JAXBContext) - any nested/referenced types it needs must be reachable from its own annotations, since only one root class is supplied here.</p><p><strong>Note:</strong> this expects the payload to already be the plain object, not a raw JMS message - if the upstream component is a JMS consumer, place a JMS Object Message To Object Converter directly before this one to unwrap the ObjectMessage first.</p>",
+    "helpText" : "<p>A <b>Converter</b> accepts a source payload and returns a conversion result. Its source and target types may differ, so use it when the Java type or structure must change. A <b>Translator</b>, by contrast, modifies the supplied payload in place and does not replace it.</p><p>Marshals a Java object into XML using JAXB. The object must have suitable JAXB mappings; configure objectClass.</p>",
     "documentation" : "https://github.com/ikasanEIP/ikasan/blob/ikasaneip-5.1.0/ikasaneip/component/converter/ObjectToXmlStringConverter.md",
+    "bundledDocumentation" : {
+      "file" : "Readme.md",
+      "markdown" : "# Object To XML String Converter\n\n## Overview\n\n**Ikasan class:** ObjectToXMLStringConverter\n\nMarshals a plain Java object into an XML string using JAXB. The object's class must be JAXB-annotated (or otherwise buildable into a JAXBContext) - any nested/referenced types it needs must be reachable from its own annotations, since only one root class is supplied here.\n\n**Note:** this expects the payload to already be the plain object, not a raw JMS message - if the upstream component is a JMS consumer, place a JMS Object Message To Object Converter directly before this one to unwrap the ObjectMessage first.\n\n## Configuration options\n\n| Property | Meaning |\n| --- | --- |\n| `objectClass` | The fully qualified, JAXB-annotated class to marshal. JAXBContext is built from this one class, so any other types it references must be reachable from its own JAXB annotations. |\n\n## Example\n\nSpring JMS Consumer → JMS Object Message To Object Converter → Object To XML String Converter → Logging Producer. Set objectClass to the full Java class name and use the JAXB namespace for this runtime. Verify actual XML with representative objects.\n\n## Runtime API\n\nThis pack uses `jakarta.jms` for JMS. Use `jakarta.xml.bind` JAXB annotations.\n"
+    },
     "generatesUserImplementedClass" : false,
     "implementationGuidance" : "Configure the component using its property help. Check userSuppliedClass properties for required implementation or bean references.",
     "completionChecks" : [ "Trace a representative input through the component and test the expected output or side effect, including a relevant failure case.", "Implement the declared source-to-target transformation or verify the selected recipe. Test real output values and unsupported input; do not leave UnsupportedOperationException.", "Verify required beans and external resources independently of compilation. Report runtime delivery as unverified until exercised." ],
@@ -4250,8 +4385,12 @@
     "role" : "Converter",
     "componentType" : "org.ikasan.spec.component.transformation.Converter",
     "implementingClass" : "org.ikasan.component.converter.filetransfer.PayloadToMapConverter",
-    "helpText" : "<p>A <b>Converter</b> accepts a source payload and returns a conversion result. Its source and target types may differ, so use it when the Java type or structure must change. A <b>Translator</b>, by contrast, modifies the supplied payload in place and does not replace it.</p><p>Uses Ikasan PayloadToMapConverter to convert an FTP/SFTP file-transfer Payload into a Map&lt;String, Object&gt;. The map contains content as text, id, and all payload attributes. Content is decoded using the runtime JVM default charset; this converter has no charset setting. Attributes named content or id override those entries. Use a custom converter when you need explicit character decoding, binary content or different field mappings.</p>",
+    "helpText" : "<p>A <b>Converter</b> accepts a source payload and returns a conversion result. Its source and target types may differ, so use it when the Java type or structure must change. A <b>Translator</b>, by contrast, modifies the supplied payload in place and does not replace it.</p><p>Converts a file-transfer Payload to a Java Map containing content, ID and attributes. Uses the JVM default charset; attributes can override entries.</p>",
     "documentation" : "https://github.com/ikasanEIP/ikasan/blob/ikasaneip-5.1.0/ikasaneip/component/converter/src/main/java/org/ikasan/component/converter/filetransfer/PayloadToMapConverter.java",
+    "bundledDocumentation" : {
+      "file" : "Readme.md",
+      "markdown" : "# Payload To Map Converter\n\n## Overview\n\nUses Ikasan PayloadToMapConverter to convert an FTP/SFTP file-transfer Payload into a `Map<String, Object>`. The map contains content as text, id, and all payload attributes. Content is decoded using the runtime JVM default charset; this converter has no charset setting. Attributes named content or id override those entries. Use a custom converter when you need explicit character decoding, binary content or different field mappings.\n\n## Configuration options\n\n| Property | Meaning |\n| --- | --- |\n| `componentName` | The component name displayed on the canvas. It must be unique within the flow. |\n\n## Example\n\nPlace after an FTP or SFTP Consumer. The map has content (text), id and payload attributes. Use a custom Converter for binary data or explicit charset decoding. A Java Map is not a JMS MapMessage or JSON string; configure later transport conversion separately.\n"
+    },
     "generatesUserImplementedClass" : false,
     "implementationGuidance" : "Configure the component using its property help. Check userSuppliedClass properties for required implementation or bean references.",
     "completionChecks" : [ "Trace a representative input through the component and test the expected output or side effect, including a relevant failure case.", "Implement the declared source-to-target transformation or verify the selected recipe. Test real output values and unsupported input; do not leave UnsupportedOperationException.", "Verify required beans and external resources independently of compilation. Report runtime delivery as unverified until exercised." ],
@@ -4314,6 +4453,10 @@
     "implementingClass" : "org.ikasan.component.endpoint.quartz.consumer.ScheduledConsumer",
     "helpText" : "<p>Consumers are always at the start of a flow. They are the entry point for the payload into the flow.</p><p>This is a variation of the Scheduled Consumer, backed by an SFTP message provider and configured with either an absolute or relative schedule.</p>",
     "documentation" : "https://github.com/ikasanEIP/ikasan/blob/ikasaneip-5.1.0/ikasaneip/component/endpoint/filetransfer/sftp/consumer.md",
+    "bundledDocumentation" : {
+      "file" : "Readme.md",
+      "markdown" : "# SFTP Consumer\n\n## Overview\n\nThis is a variation of the Scheduled Consumer, backed by an SFTP message provider and configured with either an absolute or relative schedule.\n\n## Configuration options\n\n| Property | Meaning |\n| --- | --- |\n| `remoteHost` | Default('127.0.0.1') host name of the remote (S)FTP server where consumer needs to connect. |\n| `remotePort` | Default(22) port of the remote (S)FTP server where consumer needs to connect. |\n| `sourceDirectory` | Remote directory from which to discover files, e.g. /home/myuser/inbound. Unless the SFTP server is explicitly configured to chroot the session to the account's home directory, this path resolves against the server's real filesystem root, NOT the home directory - a value like '/inbound' will not automatically mean '/inbound'. If in doubt, use the full absolute path on the server rather than assuming home-relative resolution: a wrong path here causes the consumer to silently find zero files, with no error logged. |\n| `filenamePattern` | A full Java regular expression (not a shell glob) matched against candidate filenames on the remote server - e.g. '.*\\.csv' matches any CSV file. A shell-style glob like '*.tmp' will fail at runtime with a PatternSyntaxException (a bare '*' has nothing to repeat) - use '.*\\.tmp' instead. To match a literal filename, escape any regex-significant characters in it, particularly '.', e.g. 'invoice\\.txt' (an unescaped 'invoice.txt' would also match 'invoiceXtxt', since '.' means \"any character\" in a regex). |\n| `cronExpression` | Cron based expression dictating the invocation schedule for this component. Example, '*/5 * * * * ?' will fire every 5 seconds. |\n| `knownHostsFilename` | Known-hosts file used for SFTP server identity verification with key-based authentication. A common location is ~/.ssh/known_hosts; select an existing readable file and use its resolved absolute path rather than assuming Java expands ~. Verify the host and port entry and fingerprint through a trusted source. ssh-keyscan can collect a key but does not authenticate it. Do not blindly trust a scanned key or disable verification to make a demonstration work. Password-based connections do not read this field in this connector. |\n| `destructive` | Default: false. Deletes the file after successful consumption. |\n| `moveOnSuccess` | When true, move files to moveOnSuccessNewPath after successful consumption. Cannot be combined with destructive or renameOnSuccess. Leave unset to use the runtime default, false. |\n| `messageProvider` | Override the MessageProvider implementation only when needed; the provider determines the payload. See component documentation for supported providers and usage. |\n\n## Detailed configuration\n\n### messageProvider\n\nProvide the classname that overrides and implements the default MessageProvider interface. The message provider is responsible for providing the message payload. Pre-built implementations you can wire in instead of writing your own: org.ikasan.component.endpoint.quartz.consumer.QuartzMessageProvider, org.ikasan.component.endpoint.quartz.consumer.CallBackMessageProvider, org.ikasan.component.endpoint.filesystem.messageprovider.FileMessageProvider, org.ikasan.component.endpoint.filesystem.messageprovider.CorrelatingFileMessageProvider, org.ikasan.component.endpoint.db.messageprovider.DbMessageProvider, org.ikasan.endpoint.sftp.consumer.SftpMessageProvider, org.ikasan.endpoint.ftp.consumer.FtpMessageProvider.\n\n## Local testing\n\nUse disposable files and the corresponding local harness. Select the individual component override, start the harness, then launch the module; overrides take effect on the next launch and do not change the saved endpoint. Verify actual file contents, first delivery and later delivery without restarting the flow. Retain normal connection settings for other endpoints.\n\nReview source directory, file pattern and success handling; use disposable input because move/delete settings affect source files.\n"
+    },
     "endpointKey" : "SFTP Endpoint",
     "generatesUserImplementedClass" : false,
     "implementationGuidance" : "Configure the component using its property help. Check userSuppliedClass properties for required implementation or bean references.",
@@ -4643,7 +4786,7 @@
     }, {
       "name" : "messageProvider",
       "required" : false,
-      "helpText" : "Provide the classname that overrides and implements the default MessageProvider interface. The message provider is responsible for providing the message payload. Pre-built implementations you can wire in instead of writing your own: org.ikasan.component.endpoint.quartz.consumer.QuartzMessageProvider, org.ikasan.component.endpoint.quartz.consumer.CallBackMessageProvider, org.ikasan.component.endpoint.filesystem.messageprovider.FileMessageProvider, org.ikasan.component.endpoint.filesystem.messageprovider.CorrelatingFileMessageProvider, org.ikasan.component.endpoint.db.messageprovider.DbMessageProvider, org.ikasan.endpoint.sftp.consumer.SftpMessageProvider, org.ikasan.endpoint.ftp.consumer.FtpMessageProvider.",
+      "helpText" : "Override the MessageProvider implementation only when needed; the provider determines the payload. See component documentation for supported providers and usage.",
       "userSuppliedClass" : true,
       "beanRequirement" : "Locate the implementation and Spring registration, verify the required interface and injection name/qualifier, and check component scanning. Do not assume a model reference generated a class. If missing, implement/register it in user/ within the requested scope after checking the selected version's API; preserve existing beans.",
       "protectFromOverwrite" : false,
@@ -4873,6 +5016,10 @@
     "implementingClass" : "org.ikasan.component.endpoint.quartz.producer",
     "helpText" : "<p>Producers end flows or routes by sending the payload to its final destination.</p><p>Delivers files to a remote FTP or SFTP server. A persistent store records metadata about delivered files.</p>",
     "documentation" : "https://github.com/ikasanEIP/ikasan/blob/ikasaneip-5.1.0/ikasaneip/component/Readme.md",
+    "bundledDocumentation" : {
+      "file" : "Readme.md",
+      "markdown" : "# SFTP Producer\n\n## Overview\n\nDelivers files to a remote FTP or SFTP server. A persistent store records metadata about delivered files.\n\n## Configuration options\n\n| Property | Meaning |\n| --- | --- |\n| `remoteHost` | Default('127.0.0.1') host name of the remote (S)FTP server where producer needs to deliver the file. |\n| `remotePort` | Default(22) port of the remote (S)FTP server where consumer needs to connect. |\n| `outputDirectory` | Remote directory where to deliver the file. |\n| `knownHostsFilename` | Known-hosts file used for SFTP server identity verification with key-based authentication. A common location is ~/.ssh/known_hosts; select an existing readable file and use its resolved absolute path rather than assuming Java expands ~. Verify the host and port entry and fingerprint through a trusted source. ssh-keyscan can collect a key but does not authenticate it. Do not blindly trust a scanned key or disable verification to make a demonstration work. Password-based connections do not read this field in this connector. |\n| `overwrite` | Default: false. When enabled, an existing remote file with the same name may be replaced. The remote SFTP server must permit deletion or replacement of the destination. |\n| `tempFileName` | Temporary filename to use for incomplete transfer. |\n\n## Local testing\n\nUse disposable files and the corresponding local harness. Select the individual component override, start the harness, then launch the module; overrides take effect on the next launch and do not change the saved endpoint. Verify actual file contents, first delivery and later delivery without restarting the flow. Retain normal connection settings for other endpoints.\n\nThe standard file-transfer input is a Payload. A generic Converter file recipe preserves an incoming filename, honours an explicit fallback or generates a fresh unique name on each call. Avoid filename collisions when overwrite is disabled.\n"
+    },
     "endpointKey" : "SFTP Endpoint",
     "generatesUserImplementedClass" : false,
     "implementationGuidance" : "Configure the component using its property help. Check userSuppliedClass properties for required implementation or bean references.",
@@ -5163,8 +5310,12 @@
     "role" : "Consumer",
     "componentType" : "org.ikasan.spec.component.endpoint.Consumer",
     "implementingClass" : "org.ikasan.component.endpoint.quartz.consumer.ScheduledConsumer",
-    "helpText" : "<p>Consumers are always at the start of a flow. They are the entry point for the payload into the flow.</p><p>This time-based consumer supports absolute or relative schedules.</p><p>By default, <code>messageProvider</code> uses QuartzMessageProvider and sends the raw Quartz JobExecutionContext downstream: a timer signal rather than business data. Local File, FTP and SFTP Consumers configure more specialised providers. Override <code>messageProvider</code> when those components do not fit; the selected provider determines the downstream payload type.</p>",
+    "helpText" : "<p>Consumers are always at the start of a flow. They are the entry point for the payload into the flow.</p><p>Triggers a flow on a schedule. By default, sends a Quartz JobExecutionContext timer signal, not business data; use a specialised or custom provider if needed.</p>",
     "documentation" : "https://github.com/ikasanEIP/ikasan/blob/ikasaneip-5.1.0/ikasaneip/component/endpoint/quartz-schedule/Readme.md",
+    "bundledDocumentation" : {
+      "file" : "Readme.md",
+      "markdown" : "# Scheduled Consumer\n\n## Overview\n\nThis time-based consumer supports absolute or relative schedules.\n\nBy default, `messageProvider` uses QuartzMessageProvider and sends the raw Quartz JobExecutionContext downstream: a timer signal rather than business data. Local File, FTP and SFTP Consumers configure more specialised providers. Override `messageProvider` when those components do not fit; the selected provider determines the downstream payload type.\n\n## Configuration options\n\n| Property | Meaning |\n| --- | --- |\n| `cronExpression` | Cron based expression dictating the invocation schedule for this component. Example, '*/5 * * * * ?' will fire every 5 seconds. |\n| `timezone` | Optional. The timezone the cronExpression schedule is evaluated in, e.g. 'America/New_York' or 'Europe/London'. If left unset, the JVM's own default timezone is used — only set this if the schedule needs to run consistently in a specific timezone regardless of where the module is deployed. |\n| `eager` | Default: false. When true, immediately re-invoke this consumer after a successful run instead of waiting for the next cron fire, capped by maxEagerCallbacks. Only useful once messageProvider is overridden with a custom implementation that signals 'no more work' by returning null from invoke() - as the file-based consumers' providers do (e.g. FileMessageProvider, FtpMessageProvider). The default QuartzMessageProvider never returns null, so leaving eager enabled without also overriding messageProvider will make the consumer re-fire continuously instead of following the cron schedule. |\n| `messageProvider` | Default QuartzMessageProvider emits a timer signal. Override for a custom payload; complete the generated invoke(JobExecutionContext) implementation. See full documentation. |\n\n## Detailed configuration\n\n### messageProvider\n\nProvide the classname that overrides and implements the default MessageProvider interface. The message provider is responsible for providing the message payload. Studio creates a protected implementation in user/ with invoke(JobExecutionContext); complete that method to return your payload. For simple periodic samples, leave messageProvider unset and use a Converter after the default timer signal. Pre-built implementations you can wire in instead of writing your own: org.ikasan.component.endpoint.quartz.consumer.QuartzMessageProvider, org.ikasan.component.endpoint.quartz.consumer.CallBackMessageProvider, org.ikasan.component.endpoint.filesystem.messageprovider.FileMessageProvider, org.ikasan.component.endpoint.filesystem.messageprovider.CorrelatingFileMessageProvider, org.ikasan.component.endpoint.db.messageprovider.DbMessageProvider, org.ikasan.endpoint.sftp.consumer.SftpMessageProvider, org.ikasan.endpoint.ftp.consumer.FtpMessageProvider.\n\n## Example\n\nFor a five-second timer, configure:\n\n```properties\ncronExpression=*/5 * * * * ?\n```\n\nThis is the component setting, not the generated fully qualified property key. Leave messageProvider unset and eager false for a simple periodic timer. To create business data, add a Converter after the timer. Confirm initial and subsequent delivery in the same running application.\n"
+    },
     "endpointKey" : "Scheduler Endpoint",
     "generatesUserImplementedClass" : false,
     "implementationGuidance" : "Configure the component using its property help. Check userSuppliedClass properties for required implementation or bean references.",
@@ -5301,7 +5452,7 @@
     }, {
       "name" : "messageProvider",
       "required" : false,
-      "helpText" : "Provide the classname that overrides and implements the default MessageProvider interface. The message provider is responsible for providing the message payload. Studio creates a protected implementation in user/ with invoke(JobExecutionContext); complete that method to return your payload. For simple periodic samples, leave messageProvider unset and use a Converter after the default timer signal. Pre-built implementations you can wire in instead of writing your own: org.ikasan.component.endpoint.quartz.consumer.QuartzMessageProvider, org.ikasan.component.endpoint.quartz.consumer.CallBackMessageProvider, org.ikasan.component.endpoint.filesystem.messageprovider.FileMessageProvider, org.ikasan.component.endpoint.filesystem.messageprovider.CorrelatingFileMessageProvider, org.ikasan.component.endpoint.db.messageprovider.DbMessageProvider, org.ikasan.endpoint.sftp.consumer.SftpMessageProvider, org.ikasan.endpoint.ftp.consumer.FtpMessageProvider.",
+      "helpText" : "Default QuartzMessageProvider emits a timer signal. Override for a custom payload; complete the generated invoke(JobExecutionContext) implementation. See full documentation.",
       "userSuppliedClass" : true,
       "beanRequirement" : "Locate the implementation and Spring registration, verify the required interface and injection name/qualifier, and check component scanning. Do not assume a model reference generated a class. If missing, implement/register it in user/ within the requested scope after checking the selected version's API; preserve existing beans.",
       "protectFromOverwrite" : true,
@@ -5367,6 +5518,10 @@
     "implementingClass" : "org.ikasan.spec.component.routing.SingleRecipientRouter",
     "helpText" : "<p>Routers choose which downstream route or routes receive each payload.</p><p>Use this router to select at most one route, such as routeA or routeB, but not both.</p><p>Configure at least two route names; with only one, there is no choice to make.</p>",
     "documentation" : "https://github.com/ikasanEIP/ikasan/blob/ikasaneip-5.1.0/ikasaneip/component/Readme.md",
+    "bundledDocumentation" : {
+      "file" : "Readme.md",
+      "markdown" : "# Single Recipient Router\n\n## Overview\n\nUse this router to select at most one route, such as routeA or routeB, but not both.\n\nConfigure at least two route names; with only one, there is no choice to make.\n\n## Configuration options\n\n| Property | Meaning |\n| --- | --- |\n| `routeNames` | A comma-separated list of route names your router logic (see the generated class) picks exactly one from per message. At least two are required - with only one, there would be nothing to actually route between. |\n| `fromType` | The type of data we expect to come into the router. This can be any Java class. |\n\n## Example\n\nConfigure routeA and routeB and implement the choice in the generated user class. Test each route using representative input. Use Multi Recipient Router for delivery down multiple routes.\n"
+    },
     "endpointKey" : "Router Endpoint",
     "generatesUserImplementedClass" : true,
     "implementationGuidance" : "Inspect the generated user/ implementation. A class may be only a stub; a recipe may supply behaviour. Complete and test it within the requested scope, preserving existing developer logic.",
@@ -5512,6 +5667,10 @@
     "implementingClass" : "org.ikasan.component.splitter.Custom",
     "helpText" : "<p>Splitters typically take in a single payload and split it into a number of smaller payloads that are sent to the downstream consumer one by one.</p><p>Implement the split operation from <code>fromType</code> to multiple <code>toType</code> payloads.</p><p>The splitter must return at least one payload. A null or empty list causes the flow to fail at runtime.</p>",
     "documentation" : "https://github.com/ikasanEIP/ikasan/blob/ikasaneip-5.1.0/ikasaneip/component/splitter/Readme.md",
+    "bundledDocumentation" : {
+      "file" : "Readme.md",
+      "markdown" : "# Splitter\n\n## Overview\n\nImplement the split operation from `fromType` to multiple `toType` payloads.\n\nThe splitter must return at least one payload. A null or empty list causes the flow to fail at runtime.\n\n## Configuration options\n\n| Property | Meaning |\n| --- | --- |\n| `fromType` | The input parameter type of split(fromType payload). This can be a single value or a collection, such as java.lang.String or `java.util.List<java.lang.String>`. The method returns `java.util.List<toType>`. |\n| `toType` | The type of each element in the list returned by split(). For string outputs, use java.lang.String; Studio generates a `java.util.List<java.lang.String>` return type. By default, each element is sent separately to the next component. |\n| `userImplementedClassName` | The name of the class that contain the custom conversion, the IDE will create a template for this class, the user  must provide the implementation. |\n\n## Example\n\nUse a custom Splitter to derive multiple items from a single payload. Test the resulting count, order and expected values. Use Default List Splitter when the input is already a list.\n\n## Custom Java example\n\nFor source and target type java.lang.String, the generated split method can derive one item per comma-separated field:\n\n```java\npublic java.util.List<String> split(String payload) {\n    return java.util.Arrays.asList(payload.split(\",\", -1));\n}\n```\n\nThis is a simple delimiter example, not a CSV parser. Choose and test the error policy for null or malformed inputs.\n"
+    },
     "generatesUserImplementedClass" : true,
     "implementationGuidance" : "Inspect the generated user/ implementation. A class may be only a stub; a recipe may supply behaviour. Complete and test it within the requested scope, preserving existing developer logic.",
     "completionChecks" : [ "Trace a representative input through the component and test the expected output or side effect, including a relevant failure case.", "Locate the generated user/ class and inspect its method bodies. Complete throwing, empty or no-op scaffolds within the requested scope; preserve existing developer logic.", "Return meaningful records in the intended order. Test multiple records and empty/invalid input; returning an empty list for every input is not an implementation.", "Verify required beans and external resources independently of compilation. Report runtime delivery as unverified until exercised." ],
@@ -5631,6 +5790,10 @@
     "implementingClass" : "org.ikasan.component.endpoint.jms.spring.consumer.JmsContainerConsumer",
     "helpText" : "<p>Consumers are always at the start of a flow. They are the entry point for the payload into the flow.</p><p>This event-driven JMS consumer connects to vendor-specific brokers such as ActiveMQ, HornetQ and IBM MQ. Add the libraries required by the selected broker to the integration module.</p>",
     "documentation" : "https://github.com/ikasanEIP/ikasan/blob/ikasaneip-5.1.0/ikasaneip/component/endpoint/jms-spring-arjuna/consumer.md",
+    "bundledDocumentation" : {
+      "file" : "Readme.md",
+      "markdown" : "# Spring JMS Consumer\n\n## Overview\n\nThis event-driven JMS consumer connects to vendor-specific brokers such as ActiveMQ, HornetQ and IBM MQ. Add the libraries required by the selected broker to the integration module.\n\n## Configuration options\n\n| Property | Meaning |\n| --- | --- |\n| `destinationJndiName` | Destination(Topic/Queue) name, which could refer as well to JNDI name. |\n| `connectionFactoryName` | The JNDI name the ConnectionFactory is registered under, looked up via the connectionFactoryJndiProperty* settings below. Default('ConnectionFactory') matches the fixed name ActiveMQ's embedded broker auto-binds its connection factory under - only change this if you're pointing at a different/remote broker or JNDI provider that registers it under another name. |\n| `autoContentConversion` | Default: false. Extracts the content of the JMS message and present this to the next component (true); or leave as a JMS message payload (false). This option can save extracting the JMS message body in subsequent components if it is only the JMS content that is of interest. For instance, you are not interested in the JMS headers. |\n| `trustedObjectPackages` | ActiveMQ Classic ObjectMessage only: enter explicit comma-separated Java package names, not class names. Leave empty for other messages. Keep auto content conversion off when using ObjectMessage To Object; regenerate and restart. Custom factories configure their own trust. |\n| `messageProvider` | Provide the classname that overrides and implements the default MessageProvider interface (a lifecycle contract - start()/stop()/isRunning() - for the underlying Spring message listener container, not a source of message payloads despite the name). The default, built automatically from the connection/destination/session properties above, is org.ikasan.component.endpoint.jms.spring.listener.ArjunaIkasanMessageListenerContainer. There are no other built-in implementations to wire in - overriding this replaces the whole listener container, including how it connects and listens, so only do so if you need to plug in your own container implementation. |\n\n## Detailed configuration\n\n### trustedObjectPackages\n\n**Receiving a Java object such as Order?** ActiveMQ must be told which Java packages it may read from JMS ObjectMessage bodies. Enter the package, for example `org.example.cat.domain` (not the Order class name). Separate additional packages with commas.\n\nLeave empty for text, JSON, XML or byte messages. This adds to the default trusted packages; it does not allow all packages. It does not change the message type or create an Order object.\n\nFor an ObjectMessage-to-Object converter, keep auto content conversion off on the consumer. Regenerate and restart the module after changing this setting. Uses standard ActiveMQ Classic JNDI, or a directly supplied ActiveMQ connection factory. For a custom JNDI properties map/provider or a wrapped factory, configure trust in that custom factory instead.\n\n## JMS object messages\n\nFor ActiveMQ Classic ObjectMessage, configure only the explicit package of the actual Serializable object (for example org.example.domain), not the class name. Leave the setting empty for text, JSON, XML or bytes. Compatible classes must be on both applications’ classpaths. A supplied custom JNDI/provider or wrapped factory must configure its own trust; Studio does not add blanket trust. Apply changes, regenerate and restart. Keep consumer autoContentConversion off when using the JMS Object Message To Object Converter.\n\n## Local testing\n\nSelect the component's harness override if using the private test destination. You still need a configured, running JMS broker; Studio does not start one. Verify actual message delivery and payload type on the receiving side.\n\n## Runtime API\n\nThis pack uses `jakarta.jms` for JMS.\n"
+    },
     "endpointKey" : "Channel Endpoint",
     "generatesUserImplementedClass" : false,
     "implementationGuidance" : "Configure the component using its property help. Check userSuppliedClass properties for required implementation or bean references.",
@@ -6098,7 +6261,7 @@
       "name" : "trustedObjectPackages",
       "required" : false,
       "displayLabel" : "Trusted object packages (ActiveMQ)",
-      "helpText" : "<p><b>Receiving a Java object such as Order?</b> ActiveMQ must be told which Java packages it may read from JMS ObjectMessage bodies. Enter the package, for example <code>org.example.cat.domain</code> (not the Order class name). Separate additional packages with commas.</p><p>Leave empty for text, JSON, XML or byte messages. This adds to the default trusted packages; it does not allow all packages. It does not change the message type or create an Order object.</p><p>For an ObjectMessage-to-Object converter, keep auto content conversion off on the consumer. Regenerate and restart the module after changing this setting. Uses standard ActiveMQ Classic JNDI, or a directly supplied ActiveMQ connection factory. For a custom JNDI properties map/provider or a wrapped factory, configure trust in that custom factory instead.</p>",
+      "helpText" : "ActiveMQ Classic ObjectMessage only: enter explicit comma-separated Java package names, not class names. Leave empty for other messages. Keep auto content conversion off when using ObjectMessage To Object; regenerate and restart. Custom factories configure their own trust.",
       "userSuppliedClass" : false,
       "protectFromOverwrite" : false,
       "noStubRequired" : false,
@@ -6127,6 +6290,10 @@
     "implementingClass" : "org.ikasan.component.endpoint.jms.spring.producer.ArjunaJmsTemplateProducer",
     "helpText" : "<p>Producers end flows or routes by sending the payload to its final destination.</p><p>This Spring-based JMS producer connects to vendor-specific brokers such as ActiveMQ, HornetQ and IBM MQ. Add the libraries required by the selected broker to the integration module.</p>",
     "documentation" : "https://github.com/ikasanEIP/ikasan/blob/ikasaneip-5.1.0/ikasaneip/component/Readme.md",
+    "bundledDocumentation" : {
+      "file" : "Readme.md",
+      "markdown" : "# Spring JMS Producer\n\n## Overview\n\nThis Spring-based JMS producer connects to vendor-specific brokers such as ActiveMQ, HornetQ and IBM MQ. Add the libraries required by the selected broker to the integration module.\n\n## Configuration options\n\n| Property | Meaning |\n| --- | --- |\n| `destinationJndiName` | Destination(Topic/Queue) name, which could refer as well to JNDI name. |\n| `connectionFactoryName` | The JNDI name the ConnectionFactory is registered under, looked up via the connectionFactoryJndiProperty* settings below. Default('ConnectionFactory') matches the fixed name ActiveMQ's embedded broker auto-binds its connection factory under - only change this if you're pointing at a different/remote broker or JNDI provider that registers it under another name. |\n| `trustedObjectPackages` | ActiveMQ Classic ObjectMessage only: enter explicit comma-separated Java package names, not class names. Leave empty for other messages. Keep auto content conversion off when using ObjectMessage To Object; regenerate and restart. Custom factories configure their own trust. |\n| `deliveryMode` | This maps onto jakarta.jms.DeliveryMode i.e. NON_PERSISTENT = 1, PERSISTENT = 2. Only applied when explicitQosEnabled is true. |\n| `timeToLive` | Optional the time-to-live of the message (in milliseconds) when sending. Only applied when explicitQosEnabled is true. |\n\n## Detailed configuration\n\n### trustedObjectPackages\n\n**Receiving a Java object such as Order?** ActiveMQ must be told which Java packages it may read from JMS ObjectMessage bodies. Enter the package, for example `org.example.cat.domain` (not the Order class name). Separate additional packages with commas.\n\nLeave empty for text, JSON, XML or byte messages. This adds to the default trusted packages; it does not allow all packages. It does not change the message type or create an Order object.\n\nFor an ObjectMessage-to-Object converter, keep auto content conversion off on the consumer. Regenerate and restart the module after changing this setting. Uses standard ActiveMQ Classic JNDI, or a directly supplied ActiveMQ connection factory. For a custom JNDI properties map/provider or a wrapped factory, configure trust in that custom factory instead.\n\n## JMS object messages\n\nFor ActiveMQ Classic ObjectMessage, configure only the explicit package of the actual Serializable object (for example org.example.domain), not the class name. Leave the setting empty for text, JSON, XML or bytes. Compatible classes must be on both applications’ classpaths. A supplied custom JNDI/provider or wrapped factory must configure its own trust; Studio does not add blanket trust. Apply changes, regenerate and restart. Keep consumer autoContentConversion off when using the JMS Object Message To Object Converter.\n\n## Local testing\n\nSelect the component's harness override if using the private test destination. You still need a configured, running JMS broker; Studio does not start one. Verify actual message delivery and payload type on the receiving side.\n\n## Runtime API\n\nThis pack uses `jakarta.jms` for JMS.\n"
+    },
     "endpointKey" : "Channel Endpoint",
     "generatesUserImplementedClass" : false,
     "implementationGuidance" : "Configure the component using its property help. Check userSuppliedClass properties for required implementation or bean references.",
@@ -6562,7 +6729,7 @@
       "name" : "trustedObjectPackages",
       "required" : false,
       "displayLabel" : "Trusted object packages (ActiveMQ)",
-      "helpText" : "<p><b>Receiving a Java object such as Order?</b> ActiveMQ must be told which Java packages it may read from JMS ObjectMessage bodies. Enter the package, for example <code>org.example.cat.domain</code> (not the Order class name). Separate additional packages with commas.</p><p>Leave empty for text, JSON, XML or byte messages. This adds to the default trusted packages; it does not allow all packages. It does not change the message type or create an Order object.</p><p>For an ObjectMessage-to-Object converter, keep auto content conversion off on the consumer. Regenerate and restart the module after changing this setting. Uses standard ActiveMQ Classic JNDI, or a directly supplied ActiveMQ connection factory. For a custom JNDI properties map/provider or a wrapped factory, configure trust in that custom factory instead.</p>",
+      "helpText" : "ActiveMQ Classic ObjectMessage only: enter explicit comma-separated Java package names, not class names. Leave empty for other messages. Keep auto content conversion off when using ObjectMessage To Object; regenerate and restart. Custom factories configure their own trust.",
       "userSuppliedClass" : false,
       "protectFromOverwrite" : false,
       "noStubRequired" : false,
@@ -6602,6 +6769,10 @@
     "implementingClass" : "org.ikasan.spec.component.transformation.Translator.Custom",
     "helpText" : "<p>A <b>Translator</b> modifies the supplied payload in place and does not replace it, so its Java type remains the same. A <b>Converter</b>, by contrast, returns a conversion result and may change the Java type or structure.</p><p>Implement the required in-place transformation in the generated translator class. The payload type must be mutable.</p>",
     "documentation" : "Readme.md",
+    "bundledDocumentation" : {
+      "file" : "Readme.md",
+      "markdown" : "# Translator\n\n## Overview\n\nImplement the required in-place transformation in the generated translator class. The payload type must be mutable.\n\n## Configuration options\n\n| Property | Meaning |\n| --- | --- |\n| `userImplementedClassName` | The name of the class that contain the custom translation, the IDE will create a template for this class, the user  must provide the implementation. |\n| `configuration` | Provide the bean type that contains bespoke configurations for this component. |\n\n## Runtime behaviour\n\nThe translator changes the existing mutable payload rather than replacing it. For transformations that create a new type, use Converter. Test both the changed fields and the resulting payload contract.\n"
+    },
     "generatesUserImplementedClass" : true,
     "implementationGuidance" : "Inspect the generated user/ implementation. A class may be only a stub; a recipe may supply behaviour. Complete and test it within the requested scope, preserving existing developer logic.",
     "completionChecks" : [ "Trace a representative input through the component and test the expected output or side effect, including a relevant failure case.", "Locate the generated user/ class and inspect its method bodies. Complete throwing, empty or no-op scaffolds within the requested scope; preserve existing developer logic.", "Perform and test the intended in-place mutation of a mutable payload. Use a Converter for replacement values.", "Verify required beans and external resources independently of compilation. Report runtime delivery as unverified until exercised." ],

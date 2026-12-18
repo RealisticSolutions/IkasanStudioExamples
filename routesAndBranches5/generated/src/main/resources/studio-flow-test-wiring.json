@@ -2,19 +2,19 @@
   "sampleConsumerClasses" : [ ],
   "testFlows" : {
     "Splitter Flow" : {
+      "inputMode" : "scheduled-context",
       "consumer" : "Message Trigger",
-      "debugComponents" : [ ],
-      "inputMode" : "scheduled-context"
+      "debugComponents" : [ ]
     },
     "Filters Flow" : {
+      "inputMode" : "",
       "consumer" : "connect to previous flow",
-      "debugComponents" : [ ],
-      "inputMode" : ""
+      "debugComponents" : [ ]
     },
     "Router Flow" : {
+      "inputMode" : "",
       "consumer" : "Connect to previous flow",
-      "debugComponents" : [ ],
-      "inputMode" : ""
+      "debugComponents" : [ ]
     }
   },
   "ftpEndpoints" : [ ],

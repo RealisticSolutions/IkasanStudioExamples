@@ -56,7 +56,7 @@ repair a rejected proposal by editing the open model or generated Java directly.
 reread and reconcile; on validation/generation failure, diagnose that failure before resubmitting.
 Do not blindly replay the same proposal or report it applied merely because a file was written.
 
-Inspect required beans and generated `user/` scaffolds. Complete authorised implementations;
+Inspect required beans and generated `jar/src/main/java/` scaffolds. Complete authorised implementations;
 preserve existing developer logic. Verify registration, injection names, scanning and payload
 contracts against actual code. Keep normal flows AUTOMATIC even when external services are
 unavailable; report and resolve blockers without hiding startup failures. Set MANUAL or DISABLED

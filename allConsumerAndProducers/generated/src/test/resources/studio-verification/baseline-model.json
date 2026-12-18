@@ -228,7 +228,7 @@
         "configurationId" : "routesAndBranches_flow6_my scheduled consumer_-946268323_C"
       }
     } ],
-    "name" : "routesAndBranches",
+    "name" : "allConsumeraAndProducers",
     "port" : "12430"
   },
   "configuration" : [ {
@@ -313,6 +313,10 @@
       "name" : "cronExpression",
       "value" : "0 * * * * ? *",
       "implementingClass" : "org.ikasan.configurationService.model.ConfigurationParameterStringImpl"
+    }, {
+      "name" : "filenames",
+      "value" : [ "./myFile\\.txt", "./anotherFile\\.txt" ],
+      "implementingClass" : "org.ikasan.configurationService.model.ConfigurationParameterListImpl"
     } ],
     "implementingClass" : "org.ikasan.component.endpoint.filesystem.messageprovider.FileConsumerConfiguration"
   }, {
@@ -348,6 +352,10 @@
     }, {
       "name" : "username",
       "value" : "ikasanftptest",
+      "implementingClass" : "org.ikasan.configurationService.model.ConfigurationParameterStringImpl"
+    }, {
+      "name" : "knownHostsFilename",
+      "value" : "/home/hidavi/.ssh/known_hosts",
       "implementingClass" : "org.ikasan.configurationService.model.ConfigurationParameterStringImpl"
     } ],
     "implementingClass" : "org.ikasan.endpoint.sftp.consumer.SftpConsumerConfiguration"
@@ -401,6 +409,10 @@
       "name" : "username",
       "value" : "ikasanftptest",
       "implementingClass" : "org.ikasan.configurationService.model.ConfigurationParameterStringImpl"
+    }, {
+      "name" : "knownHostsFilename",
+      "value" : "/home/hidavi/.ssh/known_hosts",
+      "implementingClass" : "org.ikasan.configurationService.model.ConfigurationParameterStringImpl"
     } ],
     "implementingClass" : "org.ikasan.endpoint.sftp.producer.SftpProducerConfiguration"
   }, {
@@ -418,6 +430,7 @@
   } ],
   "studio" : {
     "metaPack" : "V3.3.9",
+    "metaPackRevision" : "0.1.5-SNAPSHOT",
     "properties" : {
       "applicationPackageName" : "org.example.acap",
       "flowStartupType" : "AUTOMATIC",
@@ -509,9 +522,7 @@
         "components" : {
           "my local consumer" : {
             "component" : "Local File Consumer",
-            "properties" : {
-              "filenames" : "./myFile\\.txt,./anotherFile\\.txt"
-            },
+            "properties" : { },
             "configurationIdProperty" : "configurationId"
           },
           "my generic producer" : {
@@ -529,9 +540,7 @@
         "components" : {
           "my sftp consumer" : {
             "component" : "SFTP Consumer",
-            "properties" : {
-              "knownHostFilename" : "/home/hidavi/.ssh/known_hosts"
-            },
+            "properties" : { },
             "configurationIdProperty" : "configurationId"
           },
           "my converter" : {
@@ -583,9 +592,7 @@
           },
           "my sftp producer" : {
             "component" : "SFTP Producer",
-            "properties" : {
-              "knownHostFilename" : "/home/hidavi/.ssh/known_hosts"
-            },
+            "properties" : { },
             "configurationIdProperty" : "configurationId"
           }
         },

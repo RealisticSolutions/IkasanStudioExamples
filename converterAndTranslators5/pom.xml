@@ -7,86 +7,36 @@
   <version>1.0-SNAPSHOT</version>
   <packaging>pom</packaging>
   <modules>
-    <module>generated</module>
-    <module>user</module>
+    <module>jar</module>
+    <module>distribution</module>
     <module>user-flow-tests</module>
   </modules>
   <properties>
-    <maven.compiler.target>26</maven.compiler.target>
-    <maven.compiler.source>26</maven.compiler.source>
+    <studio.distribution.springBootVersion>4.1.0</studio.distribution.springBootVersion>
+    <maven.compiler.source>25</maven.compiler.source>
+    <studio.distribution.independentH2>true</studio.distribution.independentH2>
+    <studio.distribution.name>converterAndTranslators5</studio.distribution.name>
+    <maven.compiler.target>25</maven.compiler.target>
+    <studio.application.version>1.0-SNAPSHOT</studio.application.version>
+    <studio.distribution.migrationTools>true</studio.distribution.migrationTools>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <version.ikasan>5.0.1-SNAPSHOT</version.ikasan>
+    <version.ikasan>5.1.0</version.ikasan>
+    <studio.application.groupId>org.ikasan.studio.demo.cat</studio.application.groupId>
+    <studio.distribution.profile>IKASAN_SHELL</studio.distribution.profile>
+    <studio.distribution.excludedResource>studio-local.properties</studio.distribution.excludedResource>
+    <studio.application.artifactId>converterAndTranslators5-jar</studio.application.artifactId>
   </properties>
   <dependencyManagement>
     <dependencies>
       <dependency>
         <groupId>org.ikasan</groupId>
         <artifactId>ikasan-eip-standalone-bom</artifactId>
-        <version>5.0.1-SNAPSHOT</version>
+        <version>5.1.0</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>
     </dependencies>
   </dependencyManagement>
-  <dependencies>
-    <dependency>
-      <groupId>jakarta.xml.bind</groupId>
-      <artifactId>jakarta.xml.bind-api</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>junit</groupId>
-      <artifactId>junit</artifactId>
-      <version>4.11</version>
-      <scope>test</scope>
-    </dependency>
-    <dependency>
-      <groupId>org.apache.activemq</groupId>
-      <artifactId>activemq-broker</artifactId>
-      <version>6.3.3</version>
-    </dependency>
-    <dependency>
-      <groupId>org.apache.activemq</groupId>
-      <artifactId>activemq-client</artifactId>
-      <version>6.3.3</version>
-    </dependency>
-    <dependency>
-      <groupId>org.glassfish.jaxb</groupId>
-      <artifactId>jaxb-runtime</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>org.ikasan</groupId>
-      <artifactId>ikasan-component-converter</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>org.ikasan</groupId>
-      <artifactId>ikasan-eip-standalone</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>org.ikasan</groupId>
-      <artifactId>ikasan-email-endpoint</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>org.ikasan</groupId>
-      <artifactId>ikasan-ftp-endpoint</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>org.ikasan</groupId>
-      <artifactId>ikasan-h2-standalone-persistence</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>org.ikasan</groupId>
-      <artifactId>ikasan-jms-spring-arjuna</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>org.ikasan</groupId>
-      <artifactId>ikasan-test</artifactId>
-      <scope>test</scope>
-    </dependency>
-    <dependency>
-      <groupId>org.ikasan</groupId>
-      <artifactId>ikasan-test-endpoint</artifactId>
-    </dependency>
-  </dependencies>
   <build>
     <pluginManagement>
       <plugins>
@@ -104,7 +54,7 @@
         </plugin>
         <plugin>
           <artifactId>maven-surefire-plugin</artifactId>
-          <version>2.22.1</version>
+          <version>3.2.5</version>
         </plugin>
         <plugin>
           <artifactId>maven-install-plugin</artifactId>
@@ -116,5 +66,21 @@
         </plugin>
       </plugins>
     </pluginManagement>
+    <plugins>
+      <plugin>
+        <artifactId>maven-jar-plugin</artifactId>
+        <version>3.4.1</version>
+        <configuration>
+          <excludes>
+            <exclude>**/studio-local.properties</exclude>
+            <exclude>**/studio-harness.properties</exclude>
+            <exclude>**/local-execution-overrides.properties</exclude>
+            <exclude>**/studio-flow-test-wiring.json</exclude>
+            <exclude>config/local/**</exclude>
+            <exclude>${studio.distribution.excludedResource}</exclude>
+          </excludes>
+        </configuration>
+      </plugin>
+    </plugins>
   </build>
 </project>

@@ -358,7 +358,7 @@
   } ],
   "studio" : {
     "metaPack" : "V3.3.9",
-    "metaPackRevision" : "0.1.4-SNAPSHOT",
+    "metaPackRevision" : "0.1.5-SNAPSHOT",
     "properties" : {
       "applicationPackageName" : "org.example.cat",
       "flowStartupType" : "AUTOMATIC",

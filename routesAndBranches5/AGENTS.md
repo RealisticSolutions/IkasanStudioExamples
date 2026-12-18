@@ -32,7 +32,7 @@ read `generated/IKASAN_STUDIO.md` and
 `model.json` is the version-neutral source of truth. Make minimal changes, preserve unknown
 fields, validate the result, and let Ikasan Studio regenerate its owned files. Do not directly
 edit files under `generated/` other than `model.json`. Developer-owned implementations belong
-under `user/`. When the requested task includes working behaviour, completing a newly generated,
+under `jar/src/main/java/`. When the requested task includes working behaviour, completing a newly generated,
 unmodified stub for that task is authorised; use focused edits and tests. Inspect the file and
 its diff first. Preserve existing developer logic and ask before replacing it or regenerating
 its implementation. If ownership or intent is unclear, ask rather than assume a file is a stub.

@@ -133,9 +133,9 @@
         "componentName" : "output 2",
         "configurationId" : "routesAndBranches4_Router flow_output 2_477563693_C"
       }, {
-        "componentName" : "String to email 3",
         "componentType" : "org.ikasan.spec.component.transformation.Converter",
-        "implementingClass" : "org.example.cat4.routerflow.StringToEmail"
+        "implementingClass" : "org.example.cat4.routerflow.StringToEmail",
+        "componentName" : "String to email 3"
       }, {
         "componentType" : "org.ikasan.spec.component.endpoint.Producer",
         "implementingClass" : "org.ikasan.component.endpoint.email.producer.EmailProducer",
@@ -262,6 +262,10 @@
       "name" : "mailSmtpPort",
       "value" : 1025,
       "implementingClass" : "org.ikasan.configurationService.model.ConfigurationParameterIntegerImpl"
+    }, {
+      "name" : "subject",
+      "value" : "odd",
+      "implementingClass" : "org.ikasan.configurationService.model.ConfigurationParameterStringImpl"
     } ],
     "implementingClass" : "org.ikasan.component.endpoint.email.producer.EmailProducerConfiguration"
   }, {
@@ -278,6 +282,10 @@
       "name" : "mailSmtpPort",
       "value" : 1025,
       "implementingClass" : "org.ikasan.configurationService.model.ConfigurationParameterIntegerImpl"
+    }, {
+      "name" : "subject",
+      "value" : "even",
+      "implementingClass" : "org.ikasan.configurationService.model.ConfigurationParameterStringImpl"
     } ],
     "implementingClass" : "org.ikasan.component.endpoint.email.producer.EmailProducerConfiguration"
   }, {
@@ -298,12 +306,16 @@
       "name" : "mailSmtpPort",
       "value" : 1025,
       "implementingClass" : "org.ikasan.configurationService.model.ConfigurationParameterIntegerImpl"
+    }, {
+      "name" : "subject",
+      "value" : "Both",
+      "implementingClass" : "org.ikasan.configurationService.model.ConfigurationParameterStringImpl"
     } ],
     "implementingClass" : "org.ikasan.component.endpoint.email.producer.EmailProducerConfiguration"
   } ],
   "studio" : {
     "metaPack" : "V4.1.6",
-    "metaPackRevision" : "0.1.0-SNAPSHOT",
+    "metaPackRevision" : "0.1.2-SNAPSHOT",
     "properties" : {
       "applicationPackageName" : "org.example.cat4",
       "flowStartupType" : "AUTOMATIC",
@@ -427,7 +439,6 @@
           "output 1" : {
             "component" : "Email Producer",
             "properties" : {
-              "mailSubject" : "odd",
               "toRecipient" : "foo@bar.com"
             }
           },
@@ -442,7 +453,6 @@
           "output 2" : {
             "component" : "Email Producer",
             "properties" : {
-              "mailSubject" : "even",
               "toRecipient" : "bar@bar.com"
             }
           },
@@ -456,9 +466,7 @@
           },
           "output 3" : {
             "component" : "Email Producer",
-            "properties" : {
-              "mailSubject" : "Both"
-            }
+            "properties" : { }
           }
         },
         "properties" : { }

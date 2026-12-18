@@ -13,7 +13,7 @@ public abstract class GeneratedVerificationSupport {
      * Identifies the model snapshot, not Java sources or compiled classes.
      * Refresh Verification Tests updates this value; running tests and migration do not.
      */
-    private static final String BASELINE_MODEL_SHA256 = "14cc1dfab1d8d82da1cf7d3b5191d9a05e73988ea34f4ac273dc51c9b0f0ae4f";
+    private static final String BASELINE_MODEL_SHA256 = "ad2209a0906a0e9d834110a68e69c41b3d0a4815e965c6b33d0297f3e16860d2";
 
     @BeforeClass
     public static void reportBaselineStatus() throws Exception {
@@ -36,8 +36,8 @@ public abstract class GeneratedVerificationSupport {
 
     /** The factory must expose a public no-argument method returning the declared interface. */
     protected final void assertFactory(String factory, String method, String contract) throws Exception {
-        var type = load(factory);
-        var factoryMethod = type.getMethod(method);
+        Class<?> type = load(factory);
+        java.lang.reflect.Method factoryMethod = type.getMethod(method);
         assertTrue("Factory return contract: " + factory + "." + method,
                 load(contract).isAssignableFrom(factoryMethod.getReturnType()));
     }

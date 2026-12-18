@@ -105,43 +105,43 @@
         "componentName" : "Connect to previous flow",
         "configurationId" : "routesAndBranches5_Router Flow_Connect to previous flow_-1381381888_C"
       }, {
-        "componentName" : "Both routes get it",
         "componentType" : "org.ikasan.spec.component.routing.MultiRecipientRouter",
-        "implementingClass" : "org.ikasan.studio.demo.cat.routerflow.BothRoutesGetIt"
+        "implementingClass" : "org.ikasan.studio.demo.cat.routerflow.BothRoutesGetIt",
+        "componentName" : "Both routes get it"
       }, {
-        "componentName" : "Either Or Router",
         "componentType" : "org.ikasan.spec.component.routing.SingleRecipientRouter",
-        "implementingClass" : "org.ikasan.studio.demo.cat.routerflow.EitherOrRouter"
+        "implementingClass" : "org.ikasan.studio.demo.cat.routerflow.EitherOrRouter",
+        "componentName" : "Either Or Router"
       }, {
-        "componentName" : "String to email 1",
         "componentType" : "org.ikasan.spec.component.transformation.Converter",
-        "implementingClass" : "org.ikasan.studio.demo.cat.routerflow.StringToEmail1"
+        "implementingClass" : "org.ikasan.studio.demo.cat.routerflow.StringToEmail1",
+        "componentName" : "String to email 1"
       }, {
+        "componentType" : "org.ikasan.spec.component.endpoint.Producer",
+        "implementingClass" : "org.ikasan.component.endpoint.email.producer.EmailProducer",
+        "configurable" : true,
         "componentName" : "output 1",
+        "configurationId" : "routesAndBranches5_Router Flow_output 1_477563693_C"
+      }, {
+        "componentType" : "org.ikasan.spec.component.transformation.Converter",
+        "implementingClass" : "org.ikasan.studio.demo.cat.routerflow.StringToEmail2",
+        "componentName" : "String to email 2"
+      }, {
         "componentType" : "org.ikasan.spec.component.endpoint.Producer",
         "implementingClass" : "org.ikasan.component.endpoint.email.producer.EmailProducer",
-        "configurationId" : "routesAndBranches5_Router Flow_output 1_477563693_C",
-        "configurable" : true
-      }, {
-        "componentName" : "String to email 2",
-        "componentType" : "org.ikasan.spec.component.transformation.Converter",
-        "implementingClass" : "org.ikasan.studio.demo.cat.routerflow.StringToEmail2"
-      }, {
+        "configurable" : true,
         "componentName" : "output 2",
-        "componentType" : "org.ikasan.spec.component.endpoint.Producer",
-        "implementingClass" : "org.ikasan.component.endpoint.email.producer.EmailProducer",
-        "configurationId" : "routesAndBranches5_Router Flow_output 2_477563693_C",
-        "configurable" : true
+        "configurationId" : "routesAndBranches5_Router Flow_output 2_477563693_C"
       }, {
-        "componentName" : "String to email 3",
         "componentType" : "org.ikasan.spec.component.transformation.Converter",
-        "implementingClass" : "org.ikasan.studio.demo.cat.routerflow.StringToEmail3"
+        "implementingClass" : "org.ikasan.studio.demo.cat.routerflow.StringToEmail3",
+        "componentName" : "String to email 3"
       }, {
-        "componentName" : "output 3",
         "componentType" : "org.ikasan.spec.component.endpoint.Producer",
         "implementingClass" : "org.ikasan.component.endpoint.email.producer.EmailProducer",
-        "configurationId" : "routesAndBranches5_Router Flow_output 3_477563693_C",
-        "configurable" : true
+        "configurable" : true,
+        "componentName" : "output 3",
+        "configurationId" : "routesAndBranches5_Router Flow_output 3_477563693_C"
       } ],
       "name" : "Router Flow",
       "transitions" : [ {
@@ -283,7 +283,7 @@
   } ],
   "studio" : {
     "metaPack" : "V5.1.0",
-    "metaPackRevision" : "1.0.8",
+    "metaPackRevision" : "1.0.10",
     "properties" : {
       "applicationPackageName" : "org.ikasan.studio.demo.cat",
       "flowStartupType" : "AUTOMATIC",

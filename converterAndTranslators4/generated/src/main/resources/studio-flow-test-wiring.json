@@ -2,24 +2,24 @@
   "sampleConsumerClasses" : [ ],
   "testFlows" : {
     "create an order flow" : {
-      "debugComponents" : [ "Artifically Create orderDebug" ],
+      "inputMode" : "scheduled-context",
       "consumer" : "at a recurring",
-      "inputMode" : "scheduled-context"
+      "debugComponents" : [ "Artifically Create orderDebug" ]
     },
     "move from Java Object to XML to String flow" : {
-      "debugComponents" : [ ],
+      "inputMode" : "",
       "consumer" : "my order consumer",
-      "inputMode" : ""
+      "debugComponents" : [ ]
     },
     "Payload To JMS Map Demo" : {
-      "debugComponents" : [ ],
+      "inputMode" : "",
       "consumer" : "Read Demo Files",
-      "inputMode" : ""
+      "debugComponents" : [ ]
     },
     "JMS Map To Payload Demo" : {
-      "debugComponents" : [ "Map Message To PayloadDebug" ],
+      "inputMode" : "",
       "consumer" : "Receive Map Message",
-      "inputMode" : ""
+      "debugComponents" : [ "Map Message To PayloadDebug" ]
     }
   },
   "ftpEndpoints" : [ {
@@ -35,8 +35,8 @@
     "directory" : "payloadtojmsmapdemo.ftp.consumer.source-directory"
   } ],
   "smtpEndpoints" : [ {
-    "flow" : "move from Java Object to XML to String flow",
-    "component" : "Sent to email"
+    "component" : "Sent to email",
+    "flow" : "move from Java Object to XML to String flow"
   } ],
   "sftpEndpoints" : [ ],
   "modulePropertyKeys" : [ "createanorderflow.scheduled.consumer.cron-expression", "jms.converterandtranslators4.createanorderflow.myordergenerator.connection.factory.jndi.initial", "jms.converterandtranslators4.createanorderflow.myordergenerator.connection.factory.jndi.provider.url", "jms.converterandtranslators4.createanorderflow.myordergenerator.connection.factory.name", "jms.converterandtranslators4.createanorderflow.myordergenerator.destination", "jms.converterandtranslators4.jmsmaptopayloaddemo.receivemapmessage.connection.factory.jndi.initial", "jms.converterandtranslators4.jmsmaptopayloaddemo.receivemapmessage.connection.factory.jndi.provider.url", "jms.converterandtranslators4.jmsmaptopayloaddemo.receivemapmessage.connection.factory.name", "jms.converterandtranslators4.jmsmaptopayloaddemo.receivemapmessage.destination", "jms.converterandtranslators4.movefromjavaobjecttoxmltostringflow.myorderconsumer.connection.factory.jndi.initial", "jms.converterandtranslators4.movefromjavaobjecttoxmltostringflow.myorderconsumer.connection.factory.jndi.provider.url", "jms.converterandtranslators4.movefromjavaobjecttoxmltostringflow.myorderconsumer.connection.factory.name", "jms.converterandtranslators4.movefromjavaobjecttoxmltostringflow.myorderconsumer.destination", "jms.converterandtranslators4.payloadtojmsmapdemo.sendmapmessage.connection.factory.jndi.initial", "jms.converterandtranslators4.payloadtojmsmapdemo.sendmapmessage.connection.factory.jndi.provider.url", "jms.converterandtranslators4.payloadtojmsmapdemo.sendmapmessage.connection.factory.name", "jms.converterandtranslators4.payloadtojmsmapdemo.sendmapmessage.destination", "jmsmaptopayloaddemo.logrestoredpayload.log.producer.logEveryNth", "jmsmaptopayloaddemo.mapmessagetopayload.map.converter.contentAttributeName", "jmsmaptopayloaddemo.mapmessagetopayload.map.converter.fileNameAttributeName", "jmsmaptopayloaddemo.mapmessagetopayload.map.converter.idAttributeName", "jmsmaptopayloaddemo.receivemapmessage.jms.consumer.autoContentConversion", "movefromjavaobjecttoxmltostringflow.senttoemail.email.producer.emailFormat", "movefromjavaobjecttoxmltostringflow.senttoemail.email.producer.from", "movefromjavaobjecttoxmltostringflow.senttoemail.email.producer.mailSmtpPort", "movefromjavaobjecttoxmltostringflow.senttoemail.email.producer.mailSubject", "movefromjavaobjecttoxmltostringflow.senttoemail.email.producer.toRecipients", "payloadtojmsmapdemo.ftp.consumer.clientID", "payloadtojmsmapdemo.ftp.consumer.cron-expression", "payloadtojmsmapdemo.ftp.consumer.filename-pattern", "payloadtojmsmapdemo.ftp.consumer.password", "payloadtojmsmapdemo.ftp.consumer.remote-host", "payloadtojmsmapdemo.ftp.consumer.remote-port", "payloadtojmsmapdemo.ftp.consumer.source-directory", "payloadtojmsmapdemo.ftp.consumer.username", "payloadtojmsmapdemo.readdemofiles.ftp.consumer.destructive", "payloadtojmsmapdemo.readdemofiles.ftp.consumer.minAge", "payloadtojmsmapdemo.readdemofiles.ftp.consumer.renameOnSuccess", "payloadtojmsmapdemo.readdemofiles.ftp.consumer.renameOnSuccessExtension" ],

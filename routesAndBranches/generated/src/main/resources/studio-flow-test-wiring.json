@@ -3,30 +3,30 @@
   "testFlows" : {
     "Splitter Flow" : {
       "inputMode" : "scheduled-context",
-      "debugComponents" : [ "Message Batch GeneratorDebug", "Default Split list into individualsDebug", "Standard split list to stringDebug" ],
-      "consumer" : "Periodic Event Initiator"
+      "consumer" : "Periodic Event Initiator",
+      "debugComponents" : [ "Message Batch GeneratorDebug", "Default Split list into individualsDebug", "Standard split list to stringDebug" ]
     },
     "Filters Flow" : {
       "inputMode" : "",
-      "debugComponents" : [ ],
-      "consumer" : "connect to previous flow"
+      "consumer" : "connect to previous flow",
+      "debugComponents" : [ ]
     },
     "Router Flow" : {
       "inputMode" : "",
-      "debugComponents" : [ ],
-      "consumer" : "connect to previous flow"
+      "consumer" : "connect to previous flow",
+      "debugComponents" : [ ]
     }
   },
   "ftpEndpoints" : [ ],
   "smtpEndpoints" : [ {
-    "flow" : "Router Flow",
-    "component" : "output1"
+    "component" : "output1",
+    "flow" : "Router Flow"
   }, {
-    "flow" : "Router Flow",
-    "component" : "output2"
+    "component" : "output2",
+    "flow" : "Router Flow"
   }, {
-    "flow" : "Router Flow",
-    "component" : "output 3"
+    "component" : "output 3",
+    "flow" : "Router Flow"
   } ],
   "sftpEndpoints" : [ ],
   "modulePropertyKeys" : [ "filtersflow.connecttopreviousflow.jms.consumer.autoContentConversion", "jms.routesandbranches.filtersflow.connecttonextflow.connection.factory.jndi.initial", "jms.routesandbranches.filtersflow.connecttonextflow.connection.factory.jndi.provider.url", "jms.routesandbranches.filtersflow.connecttonextflow.connection.factory.name", "jms.routesandbranches.filtersflow.connecttonextflow.destination", "jms.routesandbranches.filtersflow.connecttopreviousflow.connection.factory.jndi.initial", "jms.routesandbranches.filtersflow.connecttopreviousflow.connection.factory.jndi.provider.url", "jms.routesandbranches.filtersflow.connecttopreviousflow.connection.factory.name", "jms.routesandbranches.filtersflow.connecttopreviousflow.destination", "jms.routesandbranches.routerflow.connecttopreviousflow.connection.factory.jndi.initial", "jms.routesandbranches.routerflow.connecttopreviousflow.connection.factory.jndi.provider.url", "jms.routesandbranches.routerflow.connecttopreviousflow.connection.factory.name", "jms.routesandbranches.routerflow.connecttopreviousflow.destination", "jms.routesandbranches.splitterflow.connecttonextflow.connection.factory.jndi.initial", "jms.routesandbranches.splitterflow.connecttonextflow.connection.factory.jndi.provider.url", "jms.routesandbranches.splitterflow.connecttonextflow.connection.factory.name", "jms.routesandbranches.splitterflow.connecttonextflow.destination", "routerflow.connecttopreviousflow.jms.consumer.autoContentConversion", "routerflow.output1.email.producer.emailFormat", "routerflow.output1.email.producer.mailSmtpPort", "routerflow.output1.email.producer.mailSubject", "routerflow.output1.email.producer.toRecipient", "routerflow.output2.email.producer.emailFormat", "routerflow.output2.email.producer.mailSmtpPort", "routerflow.output2.email.producer.mailSubject", "routerflow.output2.email.producer.toRecipient", "routerflow.output3.email.producer.emailFormat", "routerflow.output3.email.producer.mailSmtpPort", "routerflow.output3.email.producer.mailSubject", "routerflow.output3.email.producer.toRecipient", "splitterflow.scheduled.consumer.cron-expression" ],

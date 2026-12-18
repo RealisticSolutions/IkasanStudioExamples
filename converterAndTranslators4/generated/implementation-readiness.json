@@ -1,11 +1,11 @@
 {
-  "checkedAt" : "2026-11-19T14:55:04.402948454Z",
+  "checkedAt" : "2026-12-18T09:35:53.991982308Z",
   "scope" : "Saved model property rules, primary user implementation files and simple saved flow-test expected paths; unsaved edits, external property overrides and provider/helper beans are not inspected. No findings is not proof of working behaviour. Exercise actual components and flow paths.",
   "runtimeVerified" : false,
   "findings" : [ {
     "flow" : "move from Java Object to XML to String flow",
     "component" : "String to email",
-    "file" : "user/src/main/java/org/example/cat4/movefromjavaobjecttoxmltostringflow/StringToEmail.java",
+    "file" : "jar/src/main/java/org/example/cat4/movefromjavaobjecttoxmltostringflow/StringToEmail.java",
     "line" : 33,
     "code" : "REVIEW_SCAFFOLD",
     "message" : "A TODO marker remains in the implementation. Inspect the method; this warning alone does not prove it is unfinished.",

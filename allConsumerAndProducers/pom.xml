@@ -7,15 +7,23 @@
   <version>1.0-SNAPSHOT</version>
   <packaging>pom</packaging>
   <modules>
-    <module>generated</module>
-    <module>user</module>
+    <module>jar</module>
+    <module>distribution</module>
     <module>user-flow-tests</module>
   </modules>
   <properties>
-    <maven.compiler.target>11</maven.compiler.target>
     <maven.compiler.source>11</maven.compiler.source>
+    <studio.distribution.independentH2>false</studio.distribution.independentH2>
+    <studio.distribution.name>allConsumerAndProducers</studio.distribution.name>
+    <maven.compiler.target>11</maven.compiler.target>
+    <studio.application.version>1.0-SNAPSHOT</studio.application.version>
+    <studio.distribution.migrationTools>false</studio.distribution.migrationTools>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <version.ikasan>3.3.9</version.ikasan>
+    <studio.application.groupId>org.example.acap</studio.application.groupId>
+    <studio.distribution.profile>STUDIO_STANDALONE</studio.distribution.profile>
+    <studio.distribution.excludedResource>studio-local.properties</studio.distribution.excludedResource>
+    <studio.application.artifactId>allConsumerAndProducers-jar</studio.application.artifactId>
   </properties>
   <dependencyManagement>
     <dependencies>
@@ -28,61 +36,6 @@
       </dependency>
     </dependencies>
   </dependencyManagement>
-  <dependencies>
-    <dependency>
-      <groupId>junit</groupId>
-      <artifactId>junit</artifactId>
-      <version>4.11</version>
-      <scope>test</scope>
-    </dependency>
-    <dependency>
-      <groupId>org.apache.activemq</groupId>
-      <artifactId>activemq-broker</artifactId>
-      <version>5.19.12</version>
-    </dependency>
-    <dependency>
-      <groupId>org.apache.activemq</groupId>
-      <artifactId>activemq-client</artifactId>
-      <version>5.19.12</version>
-    </dependency>
-    <dependency>
-      <groupId>org.bouncycastle</groupId>
-      <artifactId>bcprov-jdk18on</artifactId>
-      <version>1.85.2</version>
-    </dependency>
-    <dependency>
-      <groupId>org.ikasan</groupId>
-      <artifactId>ikasan-component-converter</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>org.ikasan</groupId>
-      <artifactId>ikasan-eip-standalone</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>org.ikasan</groupId>
-      <artifactId>ikasan-email-endpoint</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>org.ikasan</groupId>
-      <artifactId>ikasan-ftp-endpoint</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>org.ikasan</groupId>
-      <artifactId>ikasan-h2-standalone-persistence</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>org.ikasan</groupId>
-      <artifactId>ikasan-jms-spring-arjuna</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>org.ikasan</groupId>
-      <artifactId>ikasan-sftp-endpoint</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>org.ikasan</groupId>
-      <artifactId>ikasan-test-endpoint</artifactId>
-    </dependency>
-  </dependencies>
   <build>
     <pluginManagement>
       <plugins>
@@ -100,7 +53,7 @@
         </plugin>
         <plugin>
           <artifactId>maven-surefire-plugin</artifactId>
-          <version>2.22.1</version>
+          <version>3.2.5</version>
         </plugin>
         <plugin>
           <artifactId>maven-install-plugin</artifactId>
@@ -112,5 +65,21 @@
         </plugin>
       </plugins>
     </pluginManagement>
+    <plugins>
+      <plugin>
+        <artifactId>maven-jar-plugin</artifactId>
+        <version>3.4.1</version>
+        <configuration>
+          <excludes>
+            <exclude>**/studio-local.properties</exclude>
+            <exclude>**/studio-harness.properties</exclude>
+            <exclude>**/local-execution-overrides.properties</exclude>
+            <exclude>**/studio-flow-test-wiring.json</exclude>
+            <exclude>config/local/**</exclude>
+            <exclude>${studio.distribution.excludedResource}</exclude>
+          </excludes>
+        </configuration>
+      </plugin>
+    </plugins>
   </build>
 </project>

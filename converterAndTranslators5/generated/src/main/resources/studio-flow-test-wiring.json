@@ -2,24 +2,24 @@
   "sampleConsumerClasses" : [ ],
   "testFlows" : {
     "Create New Order" : {
+      "inputMode" : "scheduled-context",
       "consumer" : "Poll for Orders",
-      "debugComponents" : [ ],
-      "inputMode" : "scheduled-context"
+      "debugComponents" : [ ]
     },
     "Transform The Order" : {
+      "inputMode" : "",
       "consumer" : "order consumer",
-      "debugComponents" : [ "order consumerDebug" ],
-      "inputMode" : ""
+      "debugComponents" : [ "order consumerDebug" ]
     },
     "Payload To JMS Map Demo" : {
+      "inputMode" : "",
       "consumer" : "Read Demo Files",
-      "debugComponents" : [ ],
-      "inputMode" : ""
+      "debugComponents" : [ ]
     },
     "JMS Map To Payload Demo" : {
+      "inputMode" : "",
       "consumer" : "Receive Map Message",
-      "debugComponents" : [ ],
-      "inputMode" : ""
+      "debugComponents" : [ ]
     }
   },
   "ftpEndpoints" : [ {

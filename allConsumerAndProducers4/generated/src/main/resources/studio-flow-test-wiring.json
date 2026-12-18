@@ -2,38 +2,38 @@
   "sampleConsumerClasses" : [ "org.example.acap4.generictoftpflow.MyGenericConsumer" ],
   "testFlows" : {
     "EGC To DevNull Flow" : {
-      "consumer" : "my egc",
       "inputMode" : "self-generating",
+      "consumer" : "my egc",
       "debugComponents" : [ ]
     },
     "Generic To FTP Flow" : {
-      "consumer" : "my generic consumer",
       "inputMode" : "sample-submission",
+      "consumer" : "my generic consumer",
       "debugComponents" : [ ]
     },
     "Ftp to Email Flow" : {
-      "consumer" : "my ftp consumer",
       "inputMode" : "",
+      "consumer" : "my ftp consumer",
       "debugComponents" : [ ]
     },
     "Local File to Generic Flow" : {
-      "consumer" : "my local file consumer",
       "inputMode" : "",
+      "consumer" : "my local file consumer",
       "debugComponents" : [ "my local file consumerDebug" ]
     },
     "Sftp to JMS Flow" : {
-      "consumer" : "my sftp consumer",
       "inputMode" : "",
+      "consumer" : "my sftp consumer",
       "debugComponents" : [ ]
     },
     "JMS to SFTP flow" : {
-      "consumer" : "my JSM consumer",
       "inputMode" : "",
+      "consumer" : "my JSM consumer",
       "debugComponents" : [ ]
     },
     "Scheduled to Logging Flow" : {
-      "consumer" : "my scheduler consumer",
       "inputMode" : "scheduled-context",
+      "consumer" : "my scheduler consumer",
       "debugComponents" : [ ]
     }
   },
@@ -65,12 +65,12 @@
     "flow" : "Ftp to Email Flow"
   } ],
   "sftpEndpoints" : [ {
-    "flow" : "Sftp to JMS Flow",
     "component" : "my sftp consumer",
+    "flow" : "Sftp to JMS Flow",
     "consumer" : "true"
   }, {
-    "flow" : "JMS to SFTP flow",
     "component" : "my sftp producer",
+    "flow" : "JMS to SFTP flow",
     "consumer" : "false"
   } ],
   "modulePropertyKeys" : [ "ftptoemailflow.ftp.consumer.clientID", "ftptoemailflow.ftp.consumer.cron-expression", "ftptoemailflow.ftp.consumer.filename-pattern", "ftptoemailflow.ftp.consumer.password", "ftptoemailflow.ftp.consumer.remote-host", "ftptoemailflow.ftp.consumer.remote-port", "ftptoemailflow.ftp.consumer.source-directory", "ftptoemailflow.ftp.consumer.username", "ftptoemailflow.myemailproducer.email.producer.emailFormat", "ftptoemailflow.myemailproducer.email.producer.mailSmtpPort", "ftptoemailflow.myemailproducer.email.producer.toRecipient", "ftptoemailflow.myftpconsumer.ftp.consumer.minAge", "generictoftpflow.ftp.consumer.password", "generictoftpflow.ftp.consumer.remote-host", "generictoftpflow.ftp.consumer.remote-port", "generictoftpflow.ftp.consumer.username", "generictoftpflow.ftp.producer.clientID", "generictoftpflow.ftp.producer.outputDirectory", "jms.allconsumerandproducers4.jmstosftpflow.myjsmconsumer.connection.factory.jndi.initial", "jms.allconsumerandproducers4.jmstosftpflow.myjsmconsumer.connection.factory.jndi.provider.url", "jms.allconsumerandproducers4.jmstosftpflow.myjsmconsumer.connection.factory.name", "jms.allconsumerandproducers4.jmstosftpflow.myjsmconsumer.destination", "jms.allconsumerandproducers4.sftptojmsflow.myfileproducer.connection.factory.jndi.initial", "jms.allconsumerandproducers4.sftptojmsflow.myfileproducer.connection.factory.jndi.provider.url", "jms.allconsumerandproducers4.sftptojmsflow.myfileproducer.connection.factory.name", "jms.allconsumerandproducers4.sftptojmsflow.myfileproducer.destination", "jmstosftpflow.sftp.consumer.remote-host", "jmstosftpflow.sftp.consumer.remote-port", "jmstosftpflow.sftp.consumer.username", "jmstosftpflow.sftp.producer.clientID", "jmstosftpflow.sftp.producer.known-hosts-filename", "jmstosftpflow.sftp.producer.outputDirectory", "jmstosftpflow.sftp.producer.private-key-filename", "localfiletogenericflow.file.consumer.cron-expression", "localfiletogenericflow.file.consumer.filenames", "scheduledtologgingflow.scheduled.consumer.cron-expression", "sftptojmsflow.mysftpconsumer.sftp.consumer.minAge", "sftptojmsflow.sftp.consumer.clientID", "sftptojmsflow.sftp.consumer.cron-expression", "sftptojmsflow.sftp.consumer.filename-pattern", "sftptojmsflow.sftp.consumer.known-hosts-filename", "sftptojmsflow.sftp.consumer.private-key-filename", "sftptojmsflow.sftp.consumer.remote-host", "sftptojmsflow.sftp.consumer.remote-port", "sftptojmsflow.sftp.consumer.source-directory", "sftptojmsflow.sftp.consumer.username" ],
@@ -78,6 +78,6 @@
   "jmsBrokerPropertyKeys" : [ "jms.allconsumerandproducers4.sftptojmsflow.myfileproducer.connection.factory.jndi.provider.url", "jms.allconsumerandproducers4.jmstosftpflow.myjsmconsumer.connection.factory.jndi.provider.url" ],
   "flowNames" : [ "EGC To DevNull Flow", "Generic To FTP Flow", "Ftp to Email Flow", "Local File to Generic Flow", "Sftp to JMS Flow", "JMS to SFTP flow", "Scheduled to Logging Flow" ],
   "schemaVersion" : 1,
-  "modelFingerprint" : "1db5b40e81308c2ab6efacc79c12773d0594368a79f2105594fd2fb98b10b9ea",
+  "modelFingerprint" : "6df603529033b65a29bd2b942b8b76092ce22526d0af0e77f67f7b6038076b9d",
   "modelFields" : [ "active", "ageOfFiles", "autoContentConversion", "autoSplitBatch", "batchMode", "batchSize", "bccRecipient", "bccRecipients", "cacheLevel", "ccRecipient", "ccRecipients", "checksum", "checksumDelivered", "chronological", "chunkSize", "chunking", "cleanUpChunks", "cleanupJournalOnComplete", "clientID", "concurrentConsumers", "connectionFactoryJndiProperties", "connectionFactoryJndiPropertyFactoryInitial", "connectionFactoryJndiPropertyProviderUrl", "connectionFactoryJndiPropertySecurityCredentials", "connectionFactoryJndiPropertySecurityPrincipal", "connectionFactoryJndiPropertyUrlPkgPrefixes", "connectionFactoryName", "connectionFactoryPassword", "connectionFactoryUsername", "connectionPassword", "connectionTimeout", "connectionUsername", "createParentDirectory", "criticalOnStartup", "cronExpression", "dataTimeout", "deliveryMode", "deliveryPersistent", "destinationJndiName", "destinationJndiProperties", "destinationJndiPropertyFactoryInitial", "destinationJndiPropertyProviderUrl", "destinationJndiPropertySecurityCredentials", "destinationJndiPropertySecurityPrincipal", "destinationJndiPropertyUrlPkgPrefixes", "destructive", "directoryDepth", "durable", "durableSubscriptionName", "eager", "emailBody", "emailFormat", "encoding", "endpointEventProvider", "explicitQosEnabled", "extendedMailSessionProperties", "filenamePattern", "filenames", "filterDuplicates", "filterOnFilename", "filterOnLastModifiedDate", "from", "ftps", "ftpsIsImplicit", "ftpsKeyStoreFilePassword", "ftpsKeyStoreFilePath", "ftpsPort", "ftpsProtocol", "hasAttachment", "ignoreFileRenameWhilstScanning", "ignoreMisfire", "includeHeader", "includeTrailer", "isRecursive", "knownHostsFilename", "logEveryNth", "logMatchedFilenames", "mailDebug", "mailMimeAddressStrict", "mailPassword", "mailPopClass", "mailPopHost", "mailPopPort", "mailPopUser", "mailRuntimeEnvironment", "mailSmtpClass", "mailSmtpHost", "mailSmtpPort", "mailSmtpUser", "mailStoreProtocol", "mailSubject", "mailhost", "managedEventIdentifierService", "maxConcurrentConsumers", "maxEagerCallbacks", "maxRetryAttempts", "maxRows", "messageIdEnabled", "messageProvider", "messageTimestampEnabled", "minAge", "moveOnSuccess", "moveOnSuccessNewPath", "outputDirectory", "overwrite", "password", "passwordFilePath", "preferredKeyExchangeAlgorithm", "priority", "privateKeyFilename", "pubSubDomain", "pubSubNoLocal", "receiveTimeout", "regExpPattern", "remoteHost", "remotePort", "renameExtension", "renameOnSuccess", "renameOnSuccessExtension", "replacementText", "sessionAcknowledgeMode", "sessionAcknowledgeModeName", "sessionTransacted", "socketTimeout", "sortAscending", "sortByModifiedDateTime", "sourceDirectory", "systemKey", "tempFileName", "timeToLive", "timezone", "toRecipient", "toRecipients", "transportProtocol", "unzip", "user", "username" ]
 }

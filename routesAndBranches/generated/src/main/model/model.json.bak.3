@@ -286,6 +286,10 @@
       "name" : "mailSmtpPort",
       "value" : 1025,
       "implementingClass" : "org.ikasan.configurationService.model.ConfigurationParameterIntegerImpl"
+    }, {
+      "name" : "subject",
+      "value" : "odd messages",
+      "implementingClass" : "org.ikasan.configurationService.model.ConfigurationParameterStringImpl"
     } ],
     "implementingClass" : "org.ikasan.component.endpoint.email.producer.EmailProducerConfiguration"
   }, {
@@ -298,6 +302,10 @@
       "name" : "mailSmtpPort",
       "value" : 1025,
       "implementingClass" : "org.ikasan.configurationService.model.ConfigurationParameterIntegerImpl"
+    }, {
+      "name" : "subject",
+      "value" : "even messages",
+      "implementingClass" : "org.ikasan.configurationService.model.ConfigurationParameterStringImpl"
     } ],
     "implementingClass" : "org.ikasan.component.endpoint.email.producer.EmailProducerConfiguration"
   }, {
@@ -310,11 +318,16 @@
       "name" : "mailSmtpPort",
       "value" : 1025,
       "implementingClass" : "org.ikasan.configurationService.model.ConfigurationParameterIntegerImpl"
+    }, {
+      "name" : "subject",
+      "value" : "all messages",
+      "implementingClass" : "org.ikasan.configurationService.model.ConfigurationParameterStringImpl"
     } ],
     "implementingClass" : "org.ikasan.component.endpoint.email.producer.EmailProducerConfiguration"
   } ],
   "studio" : {
     "metaPack" : "V3.3.9",
+    "metaPackRevision" : "0.1.4-SNAPSHOT",
     "properties" : {
       "applicationPackageName" : "org.example.rab",
       "flowStartupType" : "AUTOMATIC",
@@ -459,7 +472,6 @@
           "output1" : {
             "component" : "Email Producer",
             "properties" : {
-              "mailSubject" : "odd messages",
               "toRecipient" : "foor@bar.com"
             }
           },
@@ -474,7 +486,6 @@
           "output2" : {
             "component" : "Email Producer",
             "properties" : {
-              "mailSubject" : "even messages",
               "toRecipient" : "bar@bar.com"
             }
           },
@@ -489,7 +500,6 @@
           "output 3" : {
             "component" : "Email Producer",
             "properties" : {
-              "mailSubject" : "all messages",
               "toRecipient" : "x@yy.com"
             }
           }

@@ -5,12 +5,11 @@ target/
 .kotlin
 
 ### IntelliJ IDEA ###
-.idea/workspace.xml
-.idea/shelf/
-.idea/modules.xml
-.idea/jarRepositories.xml
-.idea/compiler.xml
-.idea/libraries/
+.idea/
+.idea_modules/
+.run/
+*.run.xml
+/out/
 *.iws
 *.iml
 *.ipr
@@ -45,9 +44,18 @@ Thumbs.db
 /temporary-files/
 /scheduler-recovery/
 /persistence/
+/jar/persistence/
+/jar/transaction-logs/
 /logs/
 /tomcat-tmp/
 /config/local/
+
+# Keep project settings and flow ownership in Git, even with broader ignore rules.
+!/ikasan-studio.properties
+!/ikasan-studio-flow-owners.json
+
+# Local Studio history and recovery copies
+/.ikasan-studio/
 
 # Studio regeneration backups
 /generated/src/test.bak*/

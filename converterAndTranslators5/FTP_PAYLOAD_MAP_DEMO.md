@@ -8,7 +8,7 @@ and the project regenerated. The two original flows and their tests are retained
 - **Payload To JMS Map Demo:** Read Demo Files (FTP) → Payload To Map → Send Map Message.
 - **JMS Map To Payload Demo:** Receive Map Message → Require Map Message → Map Message To Payload → Log Restored Payload.
 
-This project uses Ikasan 5.0.1-SNAPSHOT and jakarta.jms. Its dedicated JMS queue is
+This project uses Ikasan 5.1.0 and jakarta.jms. Its dedicated JMS queue is
 studio.payload.map.demo.v5. FTP supplies a genuine file-transfer Payload; Spring JMS turns
 the resulting Java Map into a real JMS MapMessage. The receiver keeps autoContentConversion=false
 and uses idAttributeName=id, preserving the original Payload ID separately from its filename.
@@ -38,7 +38,7 @@ The new developer-owned tests are:
 - JMSMapToPayloadDemoFlowTest: sends actual JMS MapMessages with content/id/fileName entries
   using sendMap, then compares the restored Payload content.
 
-Run from IntelliJ, or from the project root using the appropriate 26:
+Run from IntelliJ, or from the project root using JDK 25.
 
 ```sh
 mvn -pl user-flow-tests -am -Dtest=PayloadToJMSMapDemoFlowTest,JMSMapToPayloadDemoFlowTest -Dsurefire.failIfNoSpecifiedTests=false test
@@ -47,9 +47,9 @@ mvn -pl user-flow-tests -am -Dtest=PayloadToJMSMapDemoFlowTest,JMSMapToPayloadDe
 These tests use isolated local fixtures and leave saved module settings unchanged. Unrelated
 SMTP/SFTP test servers are disabled only for these scenarios. Existing helper logic was preserved;
 missing sendMap support and the two component fingerprint entries were added with backups in
-demo-input/. The new message-kind guard lives in user/.
+demo-input/. The message-kind guard lives in jar/src/main/java/.
 
-## Verification
+## Earlier verification on Ikasan 5.0.1-SNAPSHOT and Java 26
 
 The proposal passed Studio's current validation pipeline and applied successfully. An isolated
 Studio-rendered application passed four checks: both per-flow scenarios, the full real FTP/JMS

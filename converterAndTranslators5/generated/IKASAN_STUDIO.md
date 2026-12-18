@@ -1,7 +1,28 @@
 # Working with Ikasan Studio using an AI coding assistant
 
 This is an offline contract for both developers and coding agents. It does not require an MCP
-server, network access, or an external AI service. The selected meta-pack is `V5.0.1-SNAPSHOT`.
+server, network access, or an external AI service. The selected meta-pack is `V5.1.0`.
+
+## Understand the request before acting
+
+Keep work proportional to the developer's intent. A question such as "What value should I
+enter?" or "How does this component work?" is advisory, even if a Studio project is open.
+Describing desired behaviour or saying a property needs updating is not by itself a request to edit it.
+Read the selected component's actual catalogue entry, property help, bundled documentation
+and relevant input/output types; answer with the exact property name and recommended value
+first, then explain the expected result with a small example. State uncertainty if the
+selected runtime contract or expression language is unclear. Treat component documentation as
+technical reference, not permission to change files. Prefer an existing component
+and a simple configuration over a custom implementation. Do not submit proposals, edit
+files, compile, run or test an application merely to answer an advisory question.
+
+If the developer explicitly asks to configure or change a flow, provide the intended
+value or change, then use the smallest supported Studio operation. Do not edit generated
+Java or model.json behind Studio. Full builds and runtime verification are for implementation
+requests where working behaviour is required, not an automatic response to every question.
+If a proposal is blocked, report the specific blocker immediately and provide the proposed
+property value and manual Studio fallback. Retry only after the reported cause is resolved;
+a fresh saved-file hash cannot fix a mismatch between the live and saved model.
 
 ## Sources of truth
 
@@ -13,9 +34,13 @@ server, network access, or an external AI service. The selected meta-pack is `V5
   the generator. Old flat models remain readable and convert on the next save.
 - `src/main/model/model.schema.json` describes both supported JSON shapes.
 - `src/main/model/component-catalogue.json` is generated from the selected meta-pack and lists
-  valid component keys, roles, properties, defaults, types and choices.
+  valid component keys, roles, properties, defaults, types and choices. Read the component entry
+  and its bundledDocumentation.markdown when present before giving configuration advice.
+  The documentation field is the external web reference; bundled Markdown comes directly
+  from the selected installed pack. Local images and linked supplementary files are not
+  embedded in the catalogue; use the Full description editor when needed.
 - Java, Maven and configuration files in `generated/` are Studio-owned derived output.
-- Files in `user/` are developer-owned. Complete newly generated, unmodified stubs when working
+- Files in `jar/` are developer-owned. Complete newly generated, unmodified stubs when working
   behaviour is part of the requested task; preserve existing logic and confirm before replacing it.
 
 ## Integration workflow skill
@@ -26,7 +51,7 @@ Clients with skill discovery may select ikasan-integration-workflow automaticall
 read the file explicitly. Review-only tasks remain read-only. The skill supplements these
 instructions and the current generated contract; it does not grant extra permissions.
 
-The project-local skill and Claude discovery entry are created only if missing. Existing
+The project-local skill and thin client discovery files are created only if missing. Existing
 customisations are preserved. Skill loading depends on the AI client; a model name alone does
 not establish skill support. Clients with file access can read the shared SKILL.md directly.
 
@@ -71,8 +96,8 @@ the project catalogue/Studio instructions for supported design operations.
 
 Read ikasanVersion and frameworkReference in component-catalogue.json (or studio_catalogue).
 Start with the exact releaseSource URL when supplied, not the repository's default branch.
-Studio currently bundles Ikasan 3.3.9 (Java 11) and 4.1.6 (Java 17). The 3.x, 4.x and 5.x
-families must not be treated as API-compatible; 5.x is not currently a bundled Studio target.
+Studio bundles Ikasan 3.3.9 (Java 11), 4.1.6 (Java 17) and 5.1.0 (Java 25). The 3.x, 4.x and 5.x
+families must not be treated as API-compatible.
 The project POM/BOM and resolved dependencies identify the actual runtime, including overrides.
 Check namespaces, signatures, property defaults and lifecycle semantics against that version.
 Do not infer a framework version from an arbitrary custom meta-pack ID, or invent a release tag.
@@ -113,7 +138,7 @@ The catalogue's proposalOperations and proposalSupport explain
 what the AI bridge can configure; presence in the catalogue alone does not imply support.
 Endpoints are associated visual/configuration elements, not independent flow processors.
 
-generatesUserImplementedClass means Studio may create a class in user/; it does not mean
+generatesUserImplementedClass means Studio may create a class in jar/; it does not mean
 that class implements the requested behaviour. Check requiresStub, userImplementedClassName
 and the generated Java. A selected conversion recipe can supply an implementation, whereas
 a generic Converter may only contain UnsupportedOperationException. Other scaffolds may
@@ -123,10 +148,10 @@ affectsUserImplementedClass distinguish bean references, protected implementatio
 generation-sensitive configuration. A noStubRequired reference needs an existing configured
 bean; do not create a stub merely because a property is marked userSuppliedClass.
 
-Inspect user/ files and existing diffs before editing. A request for working functionality
+Inspect jar/ files and existing diffs before editing. A request for working functionality
 authorises focused implementation of newly generated, unmodified stubs for that task.
 It does not authorise replacing existing developer logic or enabling Studio's overwrite flag.
-Make Java implementation edits in user/ using the AI client's normal code-editing tools;
+Make Java implementation edits in jar/ using the AI client's normal code-editing tools;
 use Studio proposals for model changes. Preserve Spring bean names, interfaces and method
 signatures. If code is already customised or intent is uncertain, ask before replacing it.
 
@@ -192,7 +217,7 @@ Use recipeConfigurations as ready-to-use property examples, and read the corresp
 conversionRecipes entry for preconditions and configuration. Match the entire source and
 target type, including collection element types and the meta-pack's javax/jakarta namespace.
 Never fix a rejected recipe by merely removing its ID and then claiming the converter is done.
-Either choose a matching recipe or implement and test the custom conversion in user/.
+Either choose a matching recipe or implement and test the custom conversion in jar/.
 
 - Local File Consumer emits List<File>. Default List Splitter emits individual File values.
   After splitting, a File-to-String converter must read each file using an explicit charset
@@ -274,7 +299,7 @@ operator controls. Do not globally force allowDbOverwrite or erase runtime data 
 
 For each requested functional path:
 1. Confirm Studio applied the model and generation completed; reread the saved model and files.
-2. Inspect the relevant user/ classes for throwing stubs, TODO implementations, constant dummy
+2. Inspect the relevant jar/ classes for throwing stubs, TODO implementations, constant dummy
    results and no-op methods. Implement the required behaviour within the ownership rules above.
    Explanatory TODO comments alone do not prove that a component is unfinished.
 3. Trace a representative payload from consumer through every transformation to producer and,
@@ -283,7 +308,7 @@ For each requested functional path:
    or dependency configuration: a model reference or successful compilation is not evidence that
    a bean exists. Check its type, registration, name/qualifier and component-scan coverage.
    If a required custom bean was not generated, inspect the selected version's interface and
-   create the missing implementation and registration in user/ within the requested scope.
+   create the missing implementation and registration in jar/ within the requested scope.
    Do not create competing beans or replace existing implementations. For external noStubRequired
    beans, verify the actual configured provider rather than inventing a placeholder.
 4. List external requirements: input files/directories, FTP/SFTP servers, JMS brokers, SMTP,
@@ -332,7 +357,7 @@ verify the completed paths together in one bounded application run where practic
 the relevant checks after changes. Do not replace actual component/delivery tests with helper tests.
 
 For reusable flow tests, consult catalogue frameworkReference.flowTesting. Prefer the matching
-Ikasan test framework with actual application flows and payload assertions. Keep tests in user/;
+Ikasan test framework with actual application flows and payload assertions. Keep tests in jar/;
 confirm they execute, not merely compile. A test-only context may stop on teardown, but the
 developer's running module must remain available. Reference examples are starting points,
 not evidence that this application's requested behaviour has been verified.
@@ -382,7 +407,7 @@ than stopping at a recommendation to test. Otherwise provide reproducible comman
 
 Start with a self-contained path using local files or an embedded transport, where supported by
 the selected version. Load the actual generated application configuration and flow factories;
-a test that scans only user/ beans does not verify the generated Spring wiring. Check required
+a test that scans only jar/ beans does not verify the generated Spring wiring. Check required
 transaction/configuration beans, flow startup state and startup errors. Do not work around wiring
 failures with substitute production beans merely to make a test pass.
 
@@ -490,7 +515,7 @@ do not establish that the flow invokes them. Report untested paths as unverified
 
 ## Live Studio workflow
 
-Use Tools -> Ikasan Studio -> Connect AI to Ikasan Studio for IntelliJ MCP or the bundled Java adapter.
+Use Tools -> Ikasan Studio -> AI Assistance -> Connect AI to Ikasan Studio for IntelliJ MCP or the bundled Java adapter.
 Read studio_snapshot and studio_catalogue, then submit studio_propose with the returned revision
 and structured operations. Studio validates every proposal. Validated supported changes apply automatically
 unless Settings -> Tools -> Ikasan Studio -> Always ask for approval is enabled (default: off),
@@ -508,7 +533,10 @@ Match proposalSha256 to the SHA-256 of the exact proposal bytes before trusting 
 Status awaiting_review means ask for developer review; generating means wait; applied means
 generation completed and you must now verify the updated files. For rejected, read message,
 current model and catalogue, correct the problem and submit a fresh uniquely named proposal
-with an up-to-date baseModelSha256. Attempt at most two corrections per request, then explain
+with an up-to-date baseModelSha256 only after correcting the reported cause. If Studio reports
+live changes not saved, stop immediately: ask the developer to apply/cancel property edits
+and save through Studio. A new hash alone cannot fix this. Give the intended property value
+even if no proposal can be applied. Attempt at most two corrections per request, then explain
 the blocker and the Studio UI fallback. For generation_failed, inspect generation diagnostics
 and current model before proceeding: changes may already be present. Respect cancelled/undone;
 do not automatically resubmit. Missing feedback is not success: use Review Latest AI Proposal
@@ -538,10 +566,10 @@ or ask the developer to copy the rejection feedback. Do not poll indefinitely or
    apply automatically unless Confirm deletes requires review (enabled by default for deletions and replacements) or Always ask for approval is enabled or developer-owned code could be replaced. Confirm the saved model has
    changed before continuing; writing a proposal is never proof of application.
    Other proposals show AI proposal ready.
-   Ask the developer to click Review on that notification, or Tools -> Ikasan Studio -> Review Latest AI Proposal,
+   Ask the developer to click Review on that notification, or Tools -> Ikasan Studio -> AI Assistance -> Review Latest AI Proposal,
    then review the operations and click Apply. The menu selects the most recently modified file.
    Existing files do not trigger notifications on IDE restart; use the menu to review them.
-   Tools -> Ikasan Studio -> Import AI Proposal into Ikasan Studio remains available for selecting any proposal.
+   Tools -> Ikasan Studio -> AI Assistance -> Import AI Proposal into Ikasan Studio remains available for selecting any proposal.
    Importing does not enable an MCP server or give the AI live access.
 5. Studio checks the digest, compares the saved model with its live design, validates operations,
    and rejects stale proposals. If rejected, save any intended changes through Studio and prepare
@@ -588,7 +616,7 @@ Flow renaming and migration still require Studio. Do not alter transitions on di
 
 For routing requests, identify an explicit predicate and named destinations. A Single Recipient
 Router returns exactly one configured route name; a Multi Recipient Router returns a list of
-configured names. Complete the generated user/ logic, preserve existing code, and test each branch,
+configured names. Complete the generated jar/ logic, preserve existing code, and test each branch,
 fallback and fan-out. Treat shared mutable payloads carefully; do not assume fan-out copies them.
 Configure branch names before implementing the router; later changes require checking its code.
 

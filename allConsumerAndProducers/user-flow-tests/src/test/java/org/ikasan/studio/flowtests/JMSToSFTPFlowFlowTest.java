@@ -148,7 +148,7 @@ public class JMSToSFTPFlowFlowTest extends ModuleFlowTestSupport {
         // and matching isolated flow broker/destinations in module-test.properties.
         try (JmsFlowTestSupport jms = JmsFlowTestSupport.from(context)) {
             // Text is a starting fixture; review the first processing component's required JMS message type.
-            jms.sendText(context.getEnvironment().getRequiredProperty("jms.routesandbranches.jmstosftpflow.myspringconsumer.destination"),
+            jms.sendText(context.getEnvironment().getRequiredProperty("jms.allconsumeraandproducers.jmstosftpflow.myspringconsumer.destination"),
                     input);
         }
     }

@@ -1,30 +1,17 @@
-WELCOME TO IKASAN STUDIO
-========================
+allConsumerAndProducers4  |  Ikasan 4.1.6  |  JDK 17
 
-This project was created using the Maven archetype for studio with the following configurations:
+Open this folder as a Maven project in IntelliJ IDEA. Use JDK 17 for the
+project and Maven. After import, select Tools > Ikasan Studio > Open Ikasan Studio.
+For local services and fixtures, see LOCAL_TEST_ENVIRONMENT.md and
+user-flow-tests/README.md.
 
-* artifactId: allConsumerAndProducers4
-* groupId: org.example.acap4
-* package: org.example.acap4
-* version: 1.0-SNAPSHOT
+Run mvn clean verify here to build the application, create the ZIP in
+distribution/target/ and run the generated checks and business flow tests.
 
-'generated' Submodule
-=====================
+Studio maintains generated/ and saves the design in generated/src/main/model/model.json.
+Edit application code in jar/src/main/java/. Maven compiles the two source trees
+into one application JAR. Keep business flow tests in user-flow-tests/.
 
-The code in the generated submodule will be automatically updated by the Ikasan Studio Designer, it is unlikely you
-will need to edit these files directly.
-
-'user' Submodule
-================
-
-The 'user' submodule holds the users's code, and can be edited directly. There wre times when Studio can auto generate
-code stubs into the 'user' submodule but it will only do so if permitted by the user.
-
-Getting Started
-===============
-
-To get started, select the Ikasan Studio panel on the far right of the IDE. Choose the metapack you wish to base this
-module on then click the 'click here' button.
-
-If you can't see the Ikasan Studio designer window, or require further explination, please refer to the online
-documentation for Ikasan Studio.
+Shared settings live in config/allConsumerAndProducers4.properties. Local runs also use
+jar/src/test/resources/allConsumerAndProducers4-override.properties.
+Put private overrides in config/local/local-execution-overrides.properties.

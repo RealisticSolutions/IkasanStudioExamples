@@ -1,11 +1,11 @@
 {
-  "checkedAt" : "2026-11-23T22:08:12.595239632Z",
+  "checkedAt" : "2026-12-18T09:35:55.724690648Z",
   "scope" : "Saved model property rules, primary user implementation files and simple saved flow-test expected paths; unsaved edits, external property overrides and provider/helper beans are not inspected. No findings is not proof of working behaviour. Exercise actual components and flow paths.",
   "runtimeVerified" : false,
   "findings" : [ {
     "flow" : "Router Flow",
     "component" : "String to email 1",
-    "file" : "user/src/main/java/org/ikasan/studio/demo/cat/routerflow/StringToEmail1.java",
+    "file" : "jar/src/main/java/org/ikasan/studio/demo/cat/routerflow/StringToEmail1.java",
     "line" : 34,
     "code" : "REVIEW_SCAFFOLD",
     "message" : "A TODO marker remains in the implementation. Inspect the method; this warning alone does not prove it is unfinished.",
@@ -15,7 +15,7 @@
   }, {
     "flow" : "Router Flow",
     "component" : "String to email 2",
-    "file" : "user/src/main/java/org/ikasan/studio/demo/cat/routerflow/StringToEmail2.java",
+    "file" : "jar/src/main/java/org/ikasan/studio/demo/cat/routerflow/StringToEmail2.java",
     "line" : 34,
     "code" : "REVIEW_SCAFFOLD",
     "message" : "A TODO marker remains in the implementation. Inspect the method; this warning alone does not prove it is unfinished.",
@@ -25,7 +25,7 @@
   }, {
     "flow" : "Router Flow",
     "component" : "String to email 3",
-    "file" : "user/src/main/java/org/ikasan/studio/demo/cat/routerflow/StringToEmail3.java",
+    "file" : "jar/src/main/java/org/ikasan/studio/demo/cat/routerflow/StringToEmail3.java",
     "line" : 34,
     "code" : "REVIEW_SCAFFOLD",
     "message" : "A TODO marker remains in the implementation. Inspect the method; this warning alone does not prove it is unfinished.",

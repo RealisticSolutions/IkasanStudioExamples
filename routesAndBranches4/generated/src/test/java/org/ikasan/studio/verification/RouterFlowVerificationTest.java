@@ -37,7 +37,7 @@ public class RouterFlowVerificationTest extends GeneratedVerificationSupport {
         assertFactory("org.ikasan.studio.boot.flow.routerflow.ComponentFactoryRouterFlow",
                 "getOutput2", "org.ikasan.spec.component.endpoint.Producer");
         // route2
-        // String to email3
+        // String to email 3
         assertImplementation("org.example.cat4.routerflow.StringToEmail", "org.ikasan.spec.component.transformation.Converter");
         // output 3
         assertFactory("org.ikasan.studio.boot.flow.routerflow.ComponentFactoryRouterFlow",

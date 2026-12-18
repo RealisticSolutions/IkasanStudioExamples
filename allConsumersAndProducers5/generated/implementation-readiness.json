@@ -1,11 +1,11 @@
 {
-  "checkedAt" : "2026-11-14T15:52:30.798122662Z",
+  "checkedAt" : "2026-12-18T09:35:53.597338927Z",
   "scope" : "Saved model property rules, primary user implementation files and simple saved flow-test expected paths; unsaved edits, external property overrides and provider/helper beans are not inspected. No findings is not proof of working behaviour. Exercise actual components and flow paths.",
   "runtimeVerified" : false,
   "findings" : [ {
     "flow" : "Generic to FTP Flow",
     "component" : "My generic Consumer",
-    "file" : "user/src/main/java/org/ikasan/studio/demo/cat/generictoftpflow/MyGenericConsumer.java",
+    "file" : "jar/src/main/java/org/ikasan/studio/demo/cat/generictoftpflow/MyGenericConsumer.java",
     "line" : 154,
     "code" : "REVIEW_SCAFFOLD",
     "message" : "A TODO marker remains in the implementation. Inspect the method; this warning alone does not prove it is unfinished.",
@@ -15,7 +15,7 @@
   }, {
     "flow" : "Generic to FTP Flow",
     "component" : "My generic Consumer",
-    "file" : "user/src/main/java/org/ikasan/studio/demo/cat/generictoftpflow/MyGenericConsumer.java",
+    "file" : "jar/src/main/java/org/ikasan/studio/demo/cat/generictoftpflow/MyGenericConsumer.java",
     "line" : 232,
     "code" : "REVIEW_SCAFFOLD",
     "message" : "A TODO marker remains in the implementation. Inspect the method; this warning alone does not prove it is unfinished.",

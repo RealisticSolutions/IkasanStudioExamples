@@ -7,4 +7,4 @@ read `generated/IKASAN_STUDIO.md` and
 `model.json` is the version-neutral source of truth. Make minimal changes, preserve unknown
 fields, validate the result, and let Ikasan Studio regenerate its owned files. Do not directly
 edit files under `generated/` other than `model.json`. Developer-owned implementations belong
-under `user/` and must never be overwritten without explicit permission.
+under `jar/src/main/java/` and must never be overwritten without explicit permission.

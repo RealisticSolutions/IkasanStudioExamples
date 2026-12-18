@@ -44,10 +44,12 @@ Run from IntelliJ, or from the project root using the appropriate 17 (Java 11 ta
 mvn -pl user-flow-tests -am -Dtest=PayloadToJMSMapDemoFlowTest,JMSMapToPayloadDemoFlowTest -Dsurefire.failIfNoSpecifiedTests=false test
 ```
 
-These tests use isolated local fixtures and leave saved module settings unchanged. Unrelated
+These tests use isolated local fixtures and leave saved module settings unchanged.
+In user-flow-tests, module-test.properties directs the FTP flow's output to a
+separate test queue so the receiving test reads only the messages it supplies. Unrelated
 SMTP/SFTP test servers are disabled only for these scenarios. Existing helper logic was preserved;
 missing sendMap support and the two component fingerprint entries were added with backups in
-demo-input/. The new message-kind guard lives in user/.
+demo-input/. The message-kind guard lives in jar/src/main/java/.
 
 ## Verification
 

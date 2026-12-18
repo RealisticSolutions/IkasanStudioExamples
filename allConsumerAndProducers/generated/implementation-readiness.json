@@ -1,11 +1,11 @@
 {
-  "checkedAt" : "2026-11-25T20:42:32.917189641Z",
+  "checkedAt" : "2026-12-18T09:35:52.542938646Z",
   "scope" : "Saved model property rules, primary user implementation files and simple saved flow-test expected paths; unsaved edits, external property overrides and provider/helper beans are not inspected. No findings is not proof of working behaviour. Exercise actual components and flow paths.",
   "runtimeVerified" : false,
   "findings" : [ {
     "flow" : "Generic To FTP Flow",
     "component" : "my generic consumer",
-    "file" : "user/src/main/java/org/example/acap/generictoftpflow/MyGenericConsumer.java",
+    "file" : "jar/src/main/java/org/example/acap/generictoftpflow/MyGenericConsumer.java",
     "line" : 154,
     "code" : "REVIEW_SCAFFOLD",
     "message" : "A TODO marker remains in the implementation. Inspect the method; this warning alone does not prove it is unfinished.",
@@ -15,7 +15,7 @@
   }, {
     "flow" : "Generic To FTP Flow",
     "component" : "my generic consumer",
-    "file" : "user/src/main/java/org/example/acap/generictoftpflow/MyGenericConsumer.java",
+    "file" : "jar/src/main/java/org/example/acap/generictoftpflow/MyGenericConsumer.java",
     "line" : 232,
     "code" : "REVIEW_SCAFFOLD",
     "message" : "A TODO marker remains in the implementation. Inspect the method; this warning alone does not prove it is unfinished.",
@@ -25,7 +25,7 @@
   }, {
     "flow" : "Local File to Generic Flow",
     "component" : "my generic producer",
-    "file" : "user/src/main/java/org/example/acap/localfiletogenericflow/MyGenericProducer.java",
+    "file" : "jar/src/main/java/org/example/acap/localfiletogenericflow/MyGenericProducer.java",
     "line" : 34,
     "code" : "REVIEW_SCAFFOLD",
     "message" : "A TODO marker remains in the implementation. Inspect the method; this warning alone does not prove it is unfinished.",

@@ -105,9 +105,9 @@
         "componentName" : "Connect to previous flow",
         "configurationId" : "routesAndBranches4_Router flow_Connect to previous flow_-1381381888_C"
       }, {
-        "componentName" : "Both routes get it",
         "componentType" : "org.ikasan.spec.component.routing.MultiRecipientRouter",
-        "implementingClass" : "org.example.cat4.routerflow.BouthRoutesGetIt"
+        "implementingClass" : "org.example.cat4.routerflow.BouthRoutesGetIt",
+        "componentName" : "Both routes get it"
       }, {
         "componentType" : "org.ikasan.spec.component.routing.SingleRecipientRouter",
         "implementingClass" : "org.example.cat4.routerflow.EitherOrRouter",
@@ -135,7 +135,7 @@
       }, {
         "componentType" : "org.ikasan.spec.component.transformation.Converter",
         "implementingClass" : "org.example.cat4.routerflow.StringToEmail",
-        "componentName" : "String to email3"
+        "componentName" : "String to email 3"
       }, {
         "componentType" : "org.ikasan.spec.component.endpoint.Producer",
         "implementingClass" : "org.ikasan.component.endpoint.email.producer.EmailProducer",
@@ -170,10 +170,10 @@
         "name" : "default"
       }, {
         "from" : "Both routes get it",
-        "to" : "String to email3",
+        "to" : "String to email 3",
         "name" : "route2"
       }, {
-        "from" : "String to email3",
+        "from" : "String to email 3",
         "to" : "output 3",
         "name" : "default"
       } ],
@@ -262,6 +262,10 @@
       "name" : "mailSmtpPort",
       "value" : 1025,
       "implementingClass" : "org.ikasan.configurationService.model.ConfigurationParameterIntegerImpl"
+    }, {
+      "name" : "subject",
+      "value" : "odd",
+      "implementingClass" : "org.ikasan.configurationService.model.ConfigurationParameterStringImpl"
     } ],
     "implementingClass" : "org.ikasan.component.endpoint.email.producer.EmailProducerConfiguration"
   }, {
@@ -278,6 +282,10 @@
       "name" : "mailSmtpPort",
       "value" : 1025,
       "implementingClass" : "org.ikasan.configurationService.model.ConfigurationParameterIntegerImpl"
+    }, {
+      "name" : "subject",
+      "value" : "even",
+      "implementingClass" : "org.ikasan.configurationService.model.ConfigurationParameterStringImpl"
     } ],
     "implementingClass" : "org.ikasan.component.endpoint.email.producer.EmailProducerConfiguration"
   }, {
@@ -298,11 +306,16 @@
       "name" : "mailSmtpPort",
       "value" : 1025,
       "implementingClass" : "org.ikasan.configurationService.model.ConfigurationParameterIntegerImpl"
+    }, {
+      "name" : "subject",
+      "value" : "Both",
+      "implementingClass" : "org.ikasan.configurationService.model.ConfigurationParameterStringImpl"
     } ],
     "implementingClass" : "org.ikasan.component.endpoint.email.producer.EmailProducerConfiguration"
   } ],
   "studio" : {
     "metaPack" : "V4.1.6",
+    "metaPackRevision" : "0.1.6-SNAPSHOT",
     "properties" : {
       "applicationPackageName" : "org.example.cat4",
       "flowStartupType" : "AUTOMATIC",
@@ -426,7 +439,6 @@
           "output 1" : {
             "component" : "Email Producer",
             "properties" : {
-              "mailSubject" : "odd",
               "toRecipient" : "foo@bar.com"
             }
           },
@@ -441,11 +453,10 @@
           "output 2" : {
             "component" : "Email Producer",
             "properties" : {
-              "mailSubject" : "even",
               "toRecipient" : "bar@bar.com"
             }
           },
-          "String to email3" : {
+          "String to email 3" : {
             "component" : "Email Converter",
             "properties" : {
               "fromType" : "java.lang.String",
@@ -455,9 +466,7 @@
           },
           "output 3" : {
             "component" : "Email Producer",
-            "properties" : {
-              "mailSubject" : "Both"
-            }
+            "properties" : { }
           }
         },
         "properties" : { }

@@ -80,12 +80,16 @@ public final class FlowTestSupportFingerprint {
         if (!extra.path("properties").isObject()) throw new IOException("Missing Studio component metadata");
         ObjectNode result = extra.path("properties").deepCopy();
         if (extra.path("pendingConfiguration").isObject()) result.setAll((ObjectNode) extra.path("pendingConfiguration"));
+        JsonNode identity = variant(documents.path("studio").path("metaPack").asText(), extra.path("component").asText(), mapper);
         for (JsonNode record : documents.path("configuration")) {
             if (component.hasNonNull("configurationId") && component.path("configurationId").equals(record.path("configurationId")))
-                for (JsonNode parameter : record.path("parameters")) result.set(parameter.path("name").asText(), parameter.path("value"));
+                for (JsonNode parameter : record.path("parameters")) {
+                    String name = parameter.path("name").asText();
+                    String property = identity.path("configurationMappings").path(name).asText(name);
+                    result.set(property, parameter.path("value"));
+                }
         }
         for (String field : List.of("componentName", "componentType", "implementingClass")) result.set(field, component.path(field));
-        JsonNode identity = variant(documents.path("studio").path("metaPack").asText(), extra.path("component").asText(), mapper);
         result.set("implementingClass", identity.path("implementingClass"));
         if (identity.hasNonNull("additionalKey")) result.set("additionalKey", identity.get("additionalKey"));
         if (extra.path("properties").has("requiresStub") && !extra.path("properties").path("requiresStub").asBoolean(true))
@@ -126,8 +130,18 @@ public final class FlowTestSupportFingerprint {
                 .put("implementingClass", "org.ikasan.spec.component.transformation.Converter.Custom").put("additionalKey", "EmailConverter");
         if ("Email Endpoint".equals(key)) return mapper.createObjectNode()
                 .put("implementingClass", "EmailEndpoint");
-        if ("Email Producer".equals(key)) return mapper.createObjectNode()
-                .put("implementingClass", "org.ikasan.component.endpoint.email.producer.EmailProducer");
+        if ("Email Producer".equals(key)) {
+            ObjectNode identity = mapper.createObjectNode()
+                    .put("implementingClass", "org.ikasan.component.endpoint.email.producer.EmailProducer");
+            identity.putObject("configurationMappings")
+                    .put("mailHost", "mailhost")
+                    .put("password", "mailPassword")
+                    .put("runtimeEnvironment", "mailRuntimeEnvironment")
+                    .put("subject", "mailSubject")
+                    .put("mailFrom", "from")
+                    .put("mailTransportProtocol", "transportProtocol");
+            return identity;
+        }
         if ("Event Generating Consumer".equals(key)) return mapper.createObjectNode()
                 .put("implementingClass", "org.ikasan.component.endpoint.consumer.EventGeneratingConsumer");
         if ("Exception Resolver".equals(key)) return mapper.createObjectNode()
@@ -161,7 +175,7 @@ public final class FlowTestSupportFingerprint {
         if ("Multi Recipient Router".equals(key)) return mapper.createObjectNode()
                 .put("implementingClass", "org.ikasan.component.router.multirecipient.RecipientListRouter");
         if ("Object To XML String Converter".equals(key)) return mapper.createObjectNode()
-                .put("implementingClass", "org.ikasan.builder.component.converter.ObjectToXmlStringConverterBuilder");
+                .put("implementingClass", "org.ikasan.component.converter.xml.ObjectToXMLStringConverter");
         if ("Router Endpoint".equals(key)) return mapper.createObjectNode()
                 .put("implementingClass", "RouterEndpoint");
         if ("SFTP Consumer".equals(key)) return mapper.createObjectNode()

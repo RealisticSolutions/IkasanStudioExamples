@@ -67,8 +67,10 @@
         "componentName" : "From JMS Obj to Java Obj"
       }, {
         "componentType" : "org.ikasan.spec.component.transformation.Converter",
-        "implementingClass" : "org.ikasan.builder.component.converter.ObjectToXmlStringConverterBuilder",
-        "componentName" : "Java Obj to String"
+        "implementingClass" : "org.ikasan.component.converter.xml.ObjectToXMLStringConverter",
+        "componentName" : "Java Obj to String",
+        "configurationId" : "converterAndTranslators4_move from Java Object to XML to String flow_Java Obj to String_-58110440_C",
+        "configurable" : true
       }, {
         "componentType" : "org.ikasan.spec.component.transformation.Converter",
         "implementingClass" : "org.example.cat4.movefromjavaobjecttoxmltostringflow.StringToEmail",
@@ -107,11 +109,11 @@
       }
     }, {
       "flowElements" : [ {
-        "componentName" : "Read Demo Files",
         "componentType" : "org.ikasan.spec.component.endpoint.Consumer",
         "implementingClass" : "org.ikasan.component.endpoint.quartz.consumer.ScheduledConsumer",
-        "configurationId" : "converterAndTranslators4_Payload To JMS Map Demo_Read Demo Files_-1894644140_C",
-        "configurable" : true
+        "configurable" : true,
+        "componentName" : "Read Demo Files",
+        "configurationId" : "converterAndTranslators4_Payload To JMS Map Demo_Read Demo Files_-1894644140_C"
       }, {
         "componentType" : "org.ikasan.spec.component.transformation.Converter",
         "implementingClass" : "org.ikasan.component.converter.filetransfer.PayloadToMapConverter",
@@ -134,11 +136,11 @@
         "name" : "default"
       } ],
       "consumer" : {
-        "componentName" : "Read Demo Files",
         "componentType" : "org.ikasan.spec.component.endpoint.Consumer",
         "implementingClass" : "org.ikasan.component.endpoint.quartz.consumer.ScheduledConsumer",
-        "configurationId" : "converterAndTranslators4_Payload To JMS Map Demo_Read Demo Files_-1894644140_C",
-        "configurable" : true
+        "configurable" : true,
+        "componentName" : "Read Demo Files",
+        "configurationId" : "converterAndTranslators4_Payload To JMS Map Demo_Read Demo Files_-1894644140_C"
       }
     }, {
       "flowElements" : [ {
@@ -158,9 +160,9 @@
         "componentName" : "Map Message To Payload",
         "configurationId" : "studioPayloadMapDemoRestore"
       }, {
-        "componentName" : "Map Message To PayloadDebug",
         "componentType" : "org.ikasan.spec.component.filter.Filter",
-        "implementingClass" : "org.example.cat4.jmsmaptopayloaddemo.JMSMapToPayloadDemoMapMessageToPayloadDebug"
+        "implementingClass" : "org.example.cat4.jmsmaptopayloaddemo.JMSMapToPayloadDemoMapMessageToPayloadDebug",
+        "componentName" : "Map Message To PayloadDebug"
       }, {
         "componentType" : "org.ikasan.spec.component.endpoint.Producer",
         "implementingClass" : "org.ikasan.component.endpoint.util.producer.LogProducer",
@@ -243,6 +245,14 @@
       "name" : "mailSmtpPort",
       "value" : 1025,
       "implementingClass" : "org.ikasan.configurationService.model.ConfigurationParameterIntegerImpl"
+    }, {
+      "name" : "subject",
+      "value" : "From CAT 4",
+      "implementingClass" : "org.ikasan.configurationService.model.ConfigurationParameterStringImpl"
+    }, {
+      "name" : "mailFrom",
+      "value" : "may@you.com",
+      "implementingClass" : "org.ikasan.configurationService.model.ConfigurationParameterStringImpl"
     } ],
     "implementingClass" : "org.ikasan.component.endpoint.email.producer.EmailProducerConfiguration"
   }, {
@@ -357,10 +367,14 @@
       "implementingClass" : "org.ikasan.configurationService.model.ConfigurationParameterStringImpl"
     } ],
     "implementingClass" : "org.ikasan.endpoint.ftp.consumer.FtpConsumerConfiguration"
+  }, {
+    "configurationId" : "converterAndTranslators4_move from Java Object to XML to String flow_Java Obj to String_-58110440_C",
+    "parameters" : [ ],
+    "implementingClass" : "org.ikasan.component.converter.xml.XmlConfiguration"
   } ],
   "studio" : {
     "metaPack" : "V4.1.6",
-    "metaPackRevision" : "0.1.0-SNAPSHOT",
+    "metaPackRevision" : "0.1.6-SNAPSHOT",
     "properties" : {
       "applicationPackageName" : "org.example.cat4",
       "flowStartupType" : "AUTOMATIC",
@@ -439,10 +453,7 @@
           },
           "Sent to email" : {
             "component" : "Email Producer",
-            "properties" : {
-              "from" : "may@you.com",
-              "mailSubject" : "From CAT 4"
-            }
+            "properties" : { }
           }
         },
         "properties" : { }
